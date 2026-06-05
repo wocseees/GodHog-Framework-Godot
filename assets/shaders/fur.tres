@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dmw3n3n5h7mcu"]
+
+[ext_resource type="Texture2D" uid="uid://c4dji0ttxaude" path="res://assets/textures/chr_sonic_fur_abd.png" id="1_rymw7"]
+[ext_resource type="Texture2D" uid="uid://qklyhxt7gea1" path="res://assets/models/Rig/Anims2_chr_sonic_fur_nrm.png" id="2_tex"]
+
+[resource]
+albedo_texture = ExtResource("1_rymw7")
+normal_enabled = true
+normal_texture = ExtResource("2_tex")

@@ -1,0 +1,56 @@
+extends BaseObject
+class_name DashRing
+
+@export var power: float = 80.0
+@export var nocon_time: float = 0.5
+
+var debounce: int = 0
+
+# ready
+func _ready() -> void:
+	super._ready()
+
+# physics process
+func _physics_process(_delta: float) -> void:
+	if debounce > 0:
+		debounce = max(debounce - 1, 0)
+
+	if debounce <= 0:
+		var player = get_tree().get_first_node_in_group("Player")
+		if player:
+			_check_collision_with_player(player)
+
+# player touching ring
+func _check_collision_with_player(player) -> void:
+	var player_center = player.global_position
+	if player.has_method("GetMiddle"):
+		player_center = player.GetMiddle()
+
+	var dist = global_position.distance_to(player_center)
+	if dist <= 2.5:
+		touch_player(player)
+
+# handle dash ring
+func touch_player(player) -> void:
+	if debounce <= 0:
+		player.SetAngle(player.AngleFromRbx(global_basis))
+		player.pos = global_position - (player.GetUp() * (player.p.height * player.p.scale))
+
+		player.spd = Vector3((power / 60.0) / player.p.scale, 0, 0)
+
+		player.state = Constants.State.airborne
+		player.flag.grounded = false
+		if player.has_method("ExitBall"):
+			player.ExitBall()
+		if player.has_method("ResetObjectState"):
+			player.ResetObjectState()
+		player.dashring_timer = nocon_time * Constants.FRAMERATE
+		player.animation = "DashRing"
+		player.reset_anim = true
+
+		SoundManager.PlaySound(player, "DashRing")
+
+		if has_node("AnimationPlayer"):
+			$AnimationPlayer.play("Dash")
+
+		debounce = 6

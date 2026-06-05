@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bd8yptrtkp05w"]
+
+[node name="Control" type="Control" unique_id=155500283]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="." unique_id=260126671]
+layout_mode = 0
+offset_left = 1868.0
+offset_top = 605.0
+offset_right = 1919.0
+offset_bottom = 628.0
+text = "HELLO"

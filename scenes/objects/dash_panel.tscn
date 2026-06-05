@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dla4sbsqrtewj"]
+
+[ext_resource type="Script" uid="uid://bpgmnb1kuw56f" path="res://scripts/objects/dash_panel.gd" id="1_script"]
+[ext_resource type="ArrayMesh" uid="uid://ccbhdvxwwdei4" path="res://assets/models/dashpanel/Dash Panel.obj" id="2_3ra0k"]
+
+[sub_resource type="Animation" id="Animation_idle"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_dash"]
+resource_name = "Touch"
+length = 0.3
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dash"]
+_data = {
+&"RESET": SubResource("Animation_idle"),
+&"Touch": SubResource("Animation_dash")
+}
+
+[node name="DashPanel" type="Node3D" unique_id=163872746 groups=["DSE_Object"]]
+script = ExtResource("1_script")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=218714766]
+libraries/ = SubResource("AnimationLibrary_dash")
+
+[node name="DashPanel" type="MeshInstance3D" parent="." unique_id=674531888]
+transform = Transform3D(4.5896957e-09, 0, -0.035, 0, 0.035, 0, 0.035, 0, 4.5896957e-09, 0, 0, 0)
+mesh = ExtResource("2_3ra0k")

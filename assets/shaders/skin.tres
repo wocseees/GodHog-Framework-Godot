@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://8ljsc2a3itwv"]
+
+[ext_resource type="Texture2D" uid="uid://hwh83uxpebtn" path="res://assets/textures/chr_sonic_skin_abd.png" id="1_c804g"]
+[ext_resource type="Texture2D" uid="uid://bv0l5xtu8rkgw" path="res://assets/models/Rig/Anims2_chr_sonic_skin_nrm.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://cg02j864xe2ff" path="res://assets/models/Rig/Anims2_chr_sonic_skin_prm_12.png" id="3_tex"]
+
+[resource]
+albedo_texture = ExtResource("1_c804g")
+roughness_texture = ExtResource("3_tex")
+normal_enabled = true
+normal_texture = ExtResource("2_tex")

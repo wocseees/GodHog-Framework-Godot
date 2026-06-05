@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://wem4br21x08t"]
+
+[ext_resource type="Texture2D" uid="uid://hwh83uxpebtn" path="res://assets/textures/chr_sonic_skin_abd.png" id="1_0jqfw"]
+
+[resource]
+albedo_texture = ExtResource("1_0jqfw")
