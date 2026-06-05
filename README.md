@@ -81,3 +81,6 @@ Open Godot Engine and import the project folder. Open scenes/levels/level.tscn o
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for details.
+
+
+# DISCORD : https://discord.gg/EEE6NQh6YX
