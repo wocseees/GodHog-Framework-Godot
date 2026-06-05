@@ -1,43 +1,83 @@
-# Godhog Framework
+# GodHog Framework
 
-A momentum-based 3D platformer physics framework built in **Godot 4**. Designed for high-speed gameplay inspired by classic and modern 3D Sonic physics, featuring robust wall-running, grinding, and combat mechanics.
+A momentum-based 3D platformer physics framework for Godot Engine 4, built around the movement feel of classic and modern Sonic the Hedgehog games. Designed as a developer foundation to help you quickly build high-speed 3D platformers.
 
-## 🚀 Key Features
+## Overview
 
-* **Slope & Momentum Physics**: Run 360 degrees around loops, walls, and ceilings. The player automatically aligns with the ground normal based on momentum.
-* **Classic Action Objects**:
-  * **Springs** (standard and wide) with custom strength.
-  * **Dash Panels** and **Dash Ramps** for speed boosts.
-  * **Dash Rings** and **Rainbow Rings** for aerial speed boosts.
-  * **Grind Rails**: Easy-to-use spline-based grinding system.
-  * **Item Boxes**: Breakable containers with various power-ups.
-* **Decoupled Global UI System**:
-  * Clean, responsive **HUD** displaying time, rings, and score.
-  * Global autoloaded **ItemCardUI** overlay for displaying power-up cards with smooth animations, fully decoupled from the HUD to prevent game-state dependencies.
-  * **Mobile Controls**: Built-in virtual joystick and buttons for touch-screen support.
-* **Homing Attack**: Auto-targeting system that scans and locks onto targets in a forward cone.
-* **Asynchronous Preloader (`DSEResourcePreloader`)**: Runs preloader tasks to cache shaders, materials, and audio files, preventing stuttering and FPS drops when items (like rings) are collected.
+GodHog is an open-source Godot 4 framework that implements a complete Sonic-style physics pipeline from the ground up. The movement system is inspired by Sonic Adventure DX, Sonic Adventure 2, and Sonic Frontiers. All game object scripts are written to be standalone and easy to extend.
 
-## 🛠️ Getting Started
+## Features
 
-### Prerequisites
-* **Godot Engine 4.x** (Standard version)
+### Physics and Movement
+- Full slope physics: the player aligns to wall and ceiling normals at speed, enabling loop-de-loops, wall runs, and inverted sections.
+- Smooth acceleration, deceleration, and skidding on all ground types.
+- Airborne physics with directional control and momentum carry-over.
+- Speed cap system, configurable per character via @export variables.
+- Rolling and Spindash with charge buildup.
+- Light Speed Dash along ring trails.
+- Air Kick and Bounce attack.
 
-### Installation & Launch
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/yourusername/godhog-framework.git
-   ```
-2. Open Godot Engine and import the project folder.
-3. The default main scene is configured to run automatically. You can also open and run [level.tscn](level.tscn) directly to test the sandbox environment.
+### Action Objects
+- Springs (standard and wide) with configurable launch strength.
+- Dash Panels for instant speed boosts on the ground.
+- Dash Ramps for launching the player into the air at an angle.
+- Dash Rings and Rainbow Rings for mid-air boosts.
+- Grind Rails: spline-based rail system with smooth attachment, grinding physics, and jump-off.
+- Item Boxes: breakable containers with power-up distribution and animated card display.
+- Spike Traps: hazard objects that trigger the player hurt state.
+- Homing Attack Targets: any node in the Homing group is automatically scannable.
 
-## 🎮 Controls
+### Combat
+- Homing Attack: scans a forward cone for valid targets and locks on to the closest one. Chains between multiple targets.
 
-* **Move**: `W` / `A` / `S` / `D` (or Left Joystick on Gamepad/Mobile)
-* **Jump**: `Space` (or Jump Button)
-* **Homing Attack**: Press `Jump` in mid-air near a target.
-* **Camera Orbit**: Mouse Movement (or Right Stick on Gamepad / Drag on Touchscreen)
+### HUD and UI
+- HUD displaying real-time ring count, score, and elapsed time.
+- Global ItemCardUI autoload: displays animated power-up cards on item box break. Fully decoupled from the HUD.
+- Ring flash effect on ring collection.
+- Mobile Controls: built-in virtual joystick and on-screen buttons with touch input support.
 
-## 📄 License
+### Performance and Architecture
+- Asynchronous resource preloader (DSEResourcePreloader): caches shaders, audio, and scene resources at startup to eliminate stuttering during gameplay.
+- Group-based UI communication: UI components register via Godot groups, removing hard-coded node path dependencies.
+- Modular player script architecture: physics, input, animation, sound, homing, and collision are each managed by dedicated sub-scripts.
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+## Requirements
+
+- Godot Engine 4.x (standard build, not Mono/C#)
+
+## Getting Started
+
+Clone the repository:
+
+    git clone https://github.com/yourusername/godhog-framework.git
+
+Open Godot Engine and import the project folder. Open scenes/levels/level.tscn or run the project directly.
+
+## Controls
+
+| Action           | Keyboard               | Gamepad              |
+|------------------|------------------------|----------------------|
+| Move             | W / A / S / D          | Left Stick           |
+| Camera           | Mouse                  | Right Stick          |
+| Jump             | Space                  | A / Cross            |
+| Homing Attack    | Space (in air, near target) | A / Cross (in air) |
+| Spindash         | S + Space (hold)       | Down + A (hold)      |
+
+## Project Structure
+
+    assets/         - Audio, textures, shaders, and fonts
+    scenes/         - Godot scene files (.tscn)
+      hud/          - HUD and UI scenes
+      levels/       - Demo and sandbox levels
+      objects/      - Action object scenes
+      player/       - Player and mobile control scenes
+    scripts/        - GDScript source files
+      autoload/     - Global autoloaded singletons
+      core/         - Shared math and collision helpers
+      hud/          - HUD and ItemCardUI logic
+      objects/      - Action object scripts
+      player/       - Player physics, input, animation, and state machine
+
+## License
+
+This project is licensed under the MIT License. See the LICENSE file for details.

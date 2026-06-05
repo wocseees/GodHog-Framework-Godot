@@ -989,4 +989,4 @@ unique_name_in_owner = true
 transform = Transform3D(0, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 0, -1.6923952, 0.6841836, -29.472906)
 camera_distance = 12.0
 camera_offset = Vector3(0, 1, 0)
-char_max_x_spd = 10.0
+char_max_x_spd = 3.0

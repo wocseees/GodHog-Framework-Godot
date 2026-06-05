@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://ci7ayuvxpl4ye"]
 
 [ext_resource type="Texture2D" uid="uid://862e2p7urih6" path="res://assets/textures/HUD/ItemCards.png" id="1_sr7g1"]
-[ext_resource type="Script" path="res://scripts/hud/item_cards.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://n6yv47bifwc2" path="res://scripts/hud/item_cards.gd" id="2_script"]
 
 [node name="ItemCardUI" type="CanvasLayer" unique_id=1127995320]
-script = ExtResource("2_script")
 auto_translate_mode = 2
 scale = Vector2(1.7, 1.7)
 transform = Transform2D(1.7, 0, 0, 1.7, 0, 0)
-groups = ["ItemCardUI"]
+script = ExtResource("2_script")
 
 [node name="Control" type="Control" parent="." unique_id=741496870]
 layout_mode = 3
