@@ -15,13 +15,13 @@ static func GetAcceleration(player) -> void:
 		if player.dotp >= 0.1 or abs(tnorm_cross_velocity.y) <= 0.6 or player.spd.x < 1.16:
 			if player.dotp >= -0.4 or player.spd.x <= 1.16:
 				if player.dotp < 0.5 and abs(player.spd.x) < player.p.run_speed:
-					acc = VectorHelpers.MulX(acc, 4.225)
-					acc = VectorHelpers.MulZ(acc, 4.225)
+					acc.x *= 4.225
+					acc.z *= 4.225
 				elif player.dotp >= 0.7 or abs(player.spd.x) > player.p.run_speed:
 					if not (player.dotp >= 0.87 or player.p.jog_speed <= abs(player.spd.x)):
-						acc = VectorHelpers.MulZ(acc, 1.4)
+						acc.z *= 1.4
 				else:
-					acc = VectorHelpers.MulZ(acc, 2)
+					acc.z *= 2
 		else:
 			acc = Vector3(0, -weight, 0)
 	else:
@@ -38,18 +38,18 @@ static func GetAcceleration(player) -> void:
 	if has_control:
 		if spd_x <= max_x_spd or player.dotp <= 0.96:
 			if spd_x > max_x_spd:
-				acc = VectorHelpers.AddX(acc, (spd_x - max_x_spd) * player.p.air_resist)
+				acc.x += (spd_x - max_x_spd) * player.p.air_resist
 			elif spd_x < 0:
-				acc = VectorHelpers.AddX(acc, spd_x * player.p.air_resist)
+				acc.x += spd_x * player.p.air_resist
 		else:
-			acc = VectorHelpers.AddX(acc, (spd_x - max_x_spd) * (player.p.air_resist * 1.7))
+			acc.x += (spd_x - max_x_spd) * (player.p.air_resist * 1.7)
 	else:
 		if spd_x > player.p.run_speed:
-			acc = VectorHelpers.AddX(acc, spd_x * player.p.air_resist)
+			acc.x += spd_x * player.p.air_resist
 		elif spd_x > max_x_spd:
-			acc = VectorHelpers.AddX(acc, (spd_x - max_x_spd) * player.p.air_resist)
+			acc.x += (spd_x - max_x_spd) * player.p.air_resist
 		elif spd_x < 0:
-			acc = VectorHelpers.AddX(acc, spd_x * player.p.air_resist)
+			acc.x += spd_x * player.p.air_resist
 
 	player.spd += player.spd * Vector3(0, player.GetAirResistY(), player.p.air_resist_z)
 
@@ -104,7 +104,7 @@ static func GetAcceleration(player) -> void:
 	else:
 		move_accel = PlayerMovement.GetDecel(player.spd.x + acc.x, player.p.slow_down)
 
-	acc = VectorHelpers.AddX(acc, move_accel * frict_mult)
+	acc.x += move_accel * frict_mult
 
 	player.spd += acc
 
@@ -131,7 +131,7 @@ static func GetAirAcceleration(player) -> void:
 
 	if (player.rail_trick > 0) or (player.jump_timer > 0 and player.flag.ball_aura and player.input.button.get("jump", false)):
 		player.jump_timer = max(player.jump_timer - 1, 0)
-		player.spd = VectorHelpers.AddY(player.spd, player.p.jmp_addit * 0.8 * (1.0 + player.rail_trick / 2.0))
+		player.spd.y += player.p.jmp_addit * 0.8 * (1.0 + player.rail_trick / 2.0)
 
 	var accel: float
 	if player.rail_trick > 0:
@@ -153,4 +153,4 @@ static func GetAirAcceleration(player) -> void:
 		else:
 			accel = player.p.air_break * analogue_mag
 
-	player.spd = VectorHelpers.AddX(player.spd, accel)
+	player.spd.x += accel

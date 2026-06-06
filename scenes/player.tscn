@@ -1,33 +1,15 @@
 [gd_scene format=4 uid="uid://b1qgfh1fltmx8"]
 
 [ext_resource type="Script" uid="uid://v5ftekoryy25" path="res://scripts/player/player.gd" id="1_ojesr"]
-[ext_resource type="Texture2D" path="res://HUD/Effects/star_04.png" id="2_ke2ow"]
-[ext_resource type="Shader" path="res://Shaders/shield.gdshader" id="3_8ct05"]
-[ext_resource type="Shader" path="res://Shaders/magnet.gdshader" id="4_6j4ak"]
-[ext_resource type="Shader" path="res://Shaders/airkick.gdshader" id="5_hda1g"]
 [ext_resource type="Material" uid="uid://dtjwcjd20y2sj" path="res://assets/shaders/cloth.tres" id="6_i4ail"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_cloth_nrm.png" id="7_60mlk"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_cloth_prm_2.png" id="8_i4ail"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_eye_abd.png" id="10_a38lo"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_eye_spt.png" id="11_4ni07"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_eye_prm_metal-chr_sonic_eye_prm.png" id="12_l71n6"]
 [ext_resource type="Material" uid="uid://dmw3n3n5h7mcu" path="res://assets/shaders/fur.tres" id="13_a38lo"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_eye_nra.png" id="13_ke2ow"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_fur_nrm.png" id="15_ujl30"]
 [ext_resource type="Material" uid="uid://8ljsc2a3itwv" path="res://assets/shaders/skin.tres" id="16_4ni07"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_fur_prm_9.png" id="16_31cv2"]
 [ext_resource type="Material" uid="uid://wem4br21x08t" path="res://assets/shaders/mouth.tres" id="16_a38lo"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_skin_nrm.png" id="18_pf23h"]
-[ext_resource type="Texture2D" path="res://player/Models/Rig/Anims2_chr_sonic_skin_prm_12.png" id="19_dt7fs"]
-[ext_resource type="Texture2D" path="res://player/Models/Balls/ball_New Project (15).png" id="22_4ni07"]
-[ext_resource type="Shader" path="res://Shaders/jumpball.gdshader" id="23_ke2ow"]
-[ext_resource type="Texture2D" path="res://player/Models/Balls/New Project (42).png" id="23_l71n6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l71n6"]
 transparency = 1
 blend_mode = 1
 albedo_color = Color(0.95632213, 0.65083563, 1, 1)
-albedo_texture = ExtResource("2_ke2ow")
 billboard_mode = 3
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
@@ -38,59 +20,27 @@ material = SubResource("StandardMaterial3D_l71n6")
 size = Vector2(0.5, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qlg0r"]
-render_priority = 0
-shader = ExtResource("3_8ct05")
-shader_parameter/base_color = Color(0, 0.627451, 0, 1)
-shader_parameter/rim_color = Color(0, 0.843138, 0.3003866, 1)
-shader_parameter/rim_power = 1.358000040755
-shader_parameter/shield_opacity = 1.0
-shader_parameter/rim_intensity = 3.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_qlg0r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tuyoq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fjrip"]
-render_priority = 0
-shader = ExtResource("4_6j4ak")
-shader_parameter/base_color = Color(0, 0.5, 1, 1)
-shader_parameter/rim_color = Color(0.5, 0.8, 1, 1)
-shader_parameter/rim_power = 1.358000040755
-shader_parameter/shield_opacity = 1.0
-shader_parameter/rim_intensity = 3.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_qlg0r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_smehm"]
-render_priority = 0
-shader = ExtResource("5_hda1g")
-shader_parameter/color = Color(2.5027991e-06, 0.7182975, 0.89526385, 1)
-shader_parameter/arc_angle = 360.0
-shader_parameter/glow_intensity = 0.0
-shader_parameter/rim_width = 0.0
-shader_parameter/inner_radius = 0.0
-shader_parameter/thickness = 0.10000000149012
-shader_parameter/rotation_offset = 0.0
-shader_parameter/rotation_speed = 100.0
-shader_parameter/cutoff_top = 0.2170000103075
-shader_parameter/cutoff_bottom = 0.2750000130625
-shader_parameter/electric_intensity = 2.0
-shader_parameter/electric_speed = 8.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70fyw"]
 resource_name = "chr_sonic_cloth"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("7_60mlk")
 metallic = 1.0
-metallic_texture = ExtResource("8_i4ail")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("8_i4ail")
 roughness_texture_channel = 1
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 normal_enabled = true
-normal_texture = ExtResource("7_60mlk")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_03ugp"]
 resource_name = "Anims2_Mesh_018"
@@ -657,18 +607,13 @@ bind/178/pose = Transform3D(0, -9.064744e-08, 0.9999999, 1.0000001, 0, 0, 0, 0.9
 resource_name = "chr_sonic_eyeL"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("10_a38lo")
 metallic = 1.0
-metallic_texture = ExtResource("12_l71n6")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("12_l71n6")
 roughness_texture_channel = 1
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_operator = 1
-emission_texture = ExtResource("11_4ni07")
 normal_enabled = true
-normal_texture = ExtResource("13_ke2ow")
 texture_repeat = false
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_c14vh"]
@@ -695,18 +640,13 @@ blend_shape_mode = 0
 resource_name = "chr_sonic_eyeR"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("10_a38lo")
 metallic = 1.0
-metallic_texture = ExtResource("12_l71n6")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("12_l71n6")
 roughness_texture_channel = 1
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_operator = 1
-emission_texture = ExtResource("11_4ni07")
 normal_enabled = true
-normal_texture = ExtResource("13_ke2ow")
 texture_repeat = false
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_745s0"]
@@ -730,28 +670,17 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l71n6"]
-render_priority = 0
-shader = ExtResource("4_6j4ak")
-shader_parameter/base_color = Color(0, 0.5, 1, 1)
-shader_parameter/rim_color = Color(0.5, 0.8, 1, 1)
-shader_parameter/rim_power = 3.0
-shader_parameter/shield_opacity = 0.4
-shader_parameter/rim_intensity = 1.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o26wf"]
 resource_name = "chr_sonic_fur"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("15_ujl30")
 metallic = 1.0
-metallic_texture = ExtResource("16_31cv2")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("16_31cv2")
 roughness_texture_channel = 1
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 normal_enabled = true
-normal_texture = ExtResource("15_ujl30")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_q4slv"]
 resource_name = "Anims2_Mesh_014"
@@ -777,16 +706,12 @@ blend_shape_mode = 0
 resource_name = "chr_sonic_mouth"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("18_pf23h")
 metallic = 1.0
-metallic_texture = ExtResource("19_dt7fs")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("19_dt7fs")
 roughness_texture_channel = 1
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 normal_enabled = true
-normal_texture = ExtResource("18_pf23h")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_w4dxq"]
 resource_name = "Anims2_Mesh_019"
@@ -812,16 +737,12 @@ blend_shape_mode = 0
 resource_name = "chr_sonic_skin"
 cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("18_pf23h")
 metallic = 1.0
-metallic_texture = ExtResource("19_dt7fs")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("19_dt7fs")
 roughness_texture_channel = 1
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 normal_enabled = true
-normal_texture = ExtResource("18_pf23h")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ni0ig"]
 resource_name = "Anims2_Mesh_015"
@@ -56267,19 +56188,12 @@ _data = {
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ujl30"]
-albedo_texture = ExtResource("22_4ni07")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_31cv2"]
-render_priority = 0
-shader = ExtResource("23_ke2ow")
-shader_parameter/fresnel_color = Color(0, 0.5, 1, 1)
-shader_parameter/fresnel_power = 1.5000000475
-shader_parameter/fresnel_intensity = 1.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tgcw"]
 resource_name = "Material.001"
 cull_mode = 2
-albedo_texture = ExtResource("22_4ni07")
 roughness = 0.5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_edmgq"]
@@ -56320,26 +56234,20 @@ shadow_mesh = SubResource("ArrayMesh_edmgq")
 transparency = 1
 cull_mode = 2
 albedo_color = Color(0.45817274, 0.68963265, 1, 1)
-albedo_texture = ExtResource("23_l71n6")
 emission_enabled = true
 emission = Color(0, 1, 1, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ujl30"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pf23h"]
-albedo_texture = ExtResource("22_4ni07")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dt7fs"]
-render_priority = 0
-shader = ExtResource("23_ke2ow")
-shader_parameter/fresnel_color = Color(0, 0.5, 1, 1)
-shader_parameter/fresnel_power = 1.5000000475
-shader_parameter/fresnel_intensity = 1.5
 
 [node name="Player" type="Node3D" unique_id=485965587 groups=["Player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16264582, 0)
 script = ExtResource("1_ojesr")
 camera_distance = 9.365
+show_homing_reticle = true
 
 [node name="Visual" type="Node3D" parent="." unique_id=778574319]
 

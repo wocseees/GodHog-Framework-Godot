@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://cquobe3qvigd1"]
 
-[ext_resource type="Material" path="res://Shaders/Texture.tres" id="1_0b4ue"]
-[ext_resource type="ArrayMesh" path="res://models/other/loop.obj" id="1_vonw3"]
-[ext_resource type="Shader" path="res://Shaders/water.gdshader" id="3_n6hdu"]
-[ext_resource type="Texture2D" path="res://Shaders/b2aa4754704797.5966325798857.jpg" id="4_km5ld"]
+[ext_resource type="Material" uid="uid://d0lh2y4lik8cq" path="res://assets/shaders/Texture.tres" id="1_5pxul"]
 [ext_resource type="PackedScene" uid="uid://by8nbokmujvut" path="res://scenes/hud/hud.tscn" id="5_f2txt"]
 [ext_resource type="PackedScene" uid="uid://cecd4jbnt6vku" path="res://scenes/objects/ring.tscn" id="5_km5ld"]
 [ext_resource type="PackedScene" uid="uid://65rckgnat0m4" path="res://scenes/objects/dash_ring.tscn" id="7_8cye3"]
@@ -12,13 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://2hmeuhc5w3wb" path="res://scenes/objects/spike_trap.tscn" id="10_fedht"]
 [ext_resource type="PackedScene" uid="uid://djsalj5wygqsj" path="res://scenes/objects/itembox.tscn" id="12_4c15r"]
 [ext_resource type="PackedScene" uid="uid://cqxo2jx6fo5mk" path="res://scenes/objects/homing_test.tscn" id="12_aicyk"]
+[ext_resource type="Texture2D" uid="uid://cuevmx5o63e7g" path="res://assets/shaders/Panorama_Sky_04-512x512.png" id="13_fedht"]
 [ext_resource type="PackedScene" uid="uid://dla4sbsqrtewj" path="res://scenes/objects/dash_panel.tscn" id="14_4c15r"]
 [ext_resource type="PackedScene" uid="uid://dyjvbapct2gcv" path="res://scenes/objects/dash_ramp.tscn" id="15_dashramp"]
 [ext_resource type="Script" uid="uid://cs6btvuuwgfuj" path="res://scripts/objects/object_manager.gd" id="15_manager"]
 [ext_resource type="PackedScene" uid="uid://ckievubvgeadb" path="res://scenes/objects/wide_spring.tscn" id="18_4c15r"]
 [ext_resource type="PackedScene" uid="uid://b1qgfh1fltmx8" path="res://scenes/player.tscn" id="19_42xju"]
 [ext_resource type="PackedScene" uid="uid://6r51lfrnepvu" path="res://scenes/objects/rail.tscn" id="19_ait7k"]
-[ext_resource type="Texture2D" path="res://Shaders/Panorama_Sky_04-512x512.png" id="42_k1ecl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(500, 1, 500)
@@ -195,18 +192,6 @@ size = Vector3(0.4, 0.4, 1.6663144)
 size = Vector3(200, 15.173828, 200)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i2t4f"]
-render_priority = 0
-shader = ExtResource("3_n6hdu")
-shader_parameter/water_color = Color(0.07758295, 0.11370041, 0.1618574, 1)
-shader_parameter/water_noise_1 = ExtResource("4_km5ld")
-shader_parameter/water_noise_2 = ExtResource("4_km5ld")
-shader_parameter/depth_distance = 0.0
-shader_parameter/water_color_ratio = 0.5000000074506
-shader_parameter/beers_law = 20.0
-shader_parameter/normal_scale = 1.0
-shader_parameter/roughness_scale = 0.0
-shader_parameter/time_scale = 10.0
-shader_parameter/uv_scale = 0.20000000298024
 
 [sub_resource type="BoxMesh" id="BoxMesh_waterarea"]
 size = Vector3(200, 20, 200)
@@ -214,7 +199,7 @@ size = Vector3(200, 20, 200)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8cye3"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v7sqt"]
-panorama = ExtResource("42_k1ecl")
+panorama = ExtResource("13_fedht")
 
 [sub_resource type="Sky" id="Sky_1ainy"]
 sky_material = SubResource("PanoramaSkyMaterial_v7sqt")
@@ -238,7 +223,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_floor")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Map/Collision/Floor" unique_id=89846883]
-material_override = ExtResource("1_0b4ue")
+material_override = ExtResource("1_5pxul")
 mesh = SubResource("BoxMesh_floor")
 surface_material_override/0 = SubResource("StandardMaterial3D_floor")
 metadata/Material = "Plastic"
@@ -288,7 +273,6 @@ transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 36.137806, 0, -48.15435
 
 [node name="Loop" type="MeshInstance3D" parent="Level/Map/Collision/StaticBody3D4" unique_id=2095655377]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 7.0331, 6.1797085, -0.0166111)
-mesh = ExtResource("1_vonw3")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Level/Map/Collision/StaticBody3D4" unique_id=253721261]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 7.0331, 6.1797085, -0.0166111)
@@ -344,7 +328,6 @@ transform = Transform3D(2.395, 0, 0, 0, 2.395, 0, 0, 0, 2.395, 86.82388, 0, 49.6
 
 [node name="Loop" type="MeshInstance3D" parent="Level/Map/Collision/StaticBody3D5" unique_id=931681938]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 7.0331, 6.1797085, -0.0166111)
-mesh = ExtResource("1_vonw3")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Level/Map/Collision/StaticBody3D5" unique_id=1198871781]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 7.0331, 6.1797085, -0.0166111)

@@ -401,13 +401,13 @@ static func Movement(player) -> bool:
 	else:
 		drag_factor = 0.95
 
-	player.spd = VectorHelpers.AddX(player.spd, gravity)
-	player.spd = VectorHelpers.AddX(player.spd, player.spd.x * player.p.air_resist * (0.675 if crouch else 0.875) * drag_factor)
+	player.spd.x += gravity
+	player.spd.x += player.spd.x * player.p.air_resist * (0.675 if crouch else 0.875) * drag_factor
 
 	if player.spd.x == 0:
-		player.spd = VectorHelpers.SetX(player.spd, player.p.jog_speed)
+		player.spd.x = player.p.jog_speed
 	elif abs(player.dotp) > 0.95:
-		player.spd = VectorHelpers.SetX(player.spd, max(abs(player.spd.x), player.p.jog_speed) * sign(player.spd.x))
+		player.spd.x = max(abs(player.spd.x), player.p.jog_speed) * sign(player.spd.x)
 
 	if abs(player.spd.x) >= 8.0:
 		player.rail_bonus_time += 1

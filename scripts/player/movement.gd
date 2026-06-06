@@ -18,12 +18,12 @@ static func RotatedByGravity(player) -> float:
 
 		if a2a.y <= 0 and a2a.y > -0.87:
 			if a2a.x < 0:
-				a2a = VectorHelpers.MulX(a2a, -1)
+				a2a.x *= -1
 
 			var turn = -atan2(a2a.z, a2a.x)
 
 			if a2a.z < 0:
-				a2a = VectorHelpers.MulZ(a2a, -1)
+				a2a.z *= -1
 
 			var max_turn: float
 			if player.flag.ball_aura:
@@ -89,13 +89,13 @@ static func GetInertia(player) -> void:
 	var acc = player.ToLocal(player.gravity) * weight
 
 	if player.flag.grounded and player.spd.x > player.p.run_speed and player.dotp < 0:
-		acc = VectorHelpers.MulY(acc, -8)
+		acc.y *= -8
 
 	if player.flag.ball_aura and player.dotp < 0.98:
-		acc = VectorHelpers.AddX(acc, player.spd.x * -0.0002)
+		acc.x += player.spd.x * -0.0002
 	else:
-		acc = VectorHelpers.AddX(acc, player.spd.x * player.p.air_resist)
-	acc = VectorHelpers.AddY(acc, player.spd.y * player.p.air_resist_y)
-	acc = VectorHelpers.AddZ(acc, player.spd.z * player.p.air_resist_z)
+		acc.x += player.spd.x * player.p.air_resist
+	acc.y += player.spd.y * player.p.air_resist_y
+	acc.z += player.spd.z * player.p.air_resist_z
 
 	player.spd += acc

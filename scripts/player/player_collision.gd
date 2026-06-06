@@ -224,7 +224,7 @@ static func Run(player) -> void:
 				player.flag.grounded = true
 				AlignNormal(player, f_result.normal)
 
-			player.spd = VectorHelpers.SetY(player.spd, 0)
+			player.spd.y = 0
 		else:
 			player.pos += player.GetUp() * player.spd.y * player.p.scale
 			player.flag.grounded = false

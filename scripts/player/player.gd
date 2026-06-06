@@ -19,7 +19,7 @@ enum DeviceType { PC, PHONE, TABLET, CONSOLE }
 @export var show_player_during_jumpball: bool = false
 @export var show_player_during_spindash: bool = false
 @export var allow_air_kick: bool = true
-@export var show_homing_reticle: bool = false
+@export var show_homing_reticle: bool = true
 @export var character_id: String = "sonic"
 
 @export_group("Animation Settings")
@@ -731,7 +731,7 @@ func _GetWalkState() -> int:
 func _CheckJump() -> bool:
 	jump_action = "Jump"
 	if input.button_press.get("jump", false):
-		spd = VectorHelpers.SetY(spd, p.jmp_y_spd)
+		spd.y = p.jmp_y_spd
 		UseFloorMove()
 		jump_timer = p.jump2_timer
 		flag.grounded = false
@@ -789,7 +789,7 @@ func _CheckHomingAttack(_object_instance) -> bool:
 				EnterBall()
 				flag.dash_aura = false
 			else:
-				spd = VectorHelpers.SetX(spd, 5.0)
+				spd.x = 5.0
 				animation = "Fall"
 				ExitBall()
 				flag.dash_aura = true
@@ -809,11 +809,11 @@ func _CheckBounce() -> bool:
 		if input.button_press.get("roll", false):
 			state = Constants.State.bounce
 			animation = "Roll"
-			spd = VectorHelpers.MulX(spd, 0.75)
+			spd.x *= 0.75
 			if flag.bounce2 == true:
-				spd = VectorHelpers.SetY(spd, -7)
+				spd.y = -7
 			else:
-				spd = VectorHelpers.SetY(spd, -5)
+				spd.y = -5
 			anim_speed = -spd.y
 			return true
 	return false
@@ -907,7 +907,7 @@ func _CheckMoves(object_instance) -> bool:
 			else:
 				if spd.x < p.run_speed:
 					if flag.ceiling_clip:
-						spd = VectorHelpers.SetX(spd, p.run_speed)
+						spd.x = p.run_speed
 					else:
 						state = _GetWalkState()
 						ExitBall()
@@ -924,7 +924,7 @@ func _CheckMoves(object_instance) -> bool:
 				else:
 					state = Constants.State.roll
 					EnterBall()
-					spd = VectorHelpers.SetX(spd, spindash_speed)
+					spd.x = spindash_speed
 					SoundManager.StopSound(self, "SpindashCharged")
 					SoundManager.PlaySound(self, "SpindashRelease")
 					return true
@@ -1013,9 +1013,9 @@ func Update() -> void:
 			SoundManager.PlaySound(self, "LoseShields")
 	if flag.underwater:
 		if state == Constants.State.roll:
-			spd = VectorHelpers.AddX(spd, spd.x * -0.06)
+			spd.x += spd.x * -0.06
 		else:
-			spd = VectorHelpers.AddX(spd, spd.x * -0.03)
+			spd.x += spd.x * -0.03
 	if spring_timer > 0:
 		spring_timer -= 1
 		if spring_timer <= 0:
@@ -1125,7 +1125,7 @@ func Update() -> void:
 							animation = "Land"
 						else:
 							animation = "Idle"
-						spd = VectorHelpers.SetX(spd, 0)
+						spd.x = 0
 						state = Constants.State.idle
 					else:
 						state = _GetWalkState()
@@ -1163,9 +1163,9 @@ func Update() -> void:
 					jump_timer = 0
 					var fac = 1 + (abs(spd.x) / 16.0)
 					if flag.bounce2 == true:
-						spd = VectorHelpers.SetY(spd, 3.575 * fac)
+						spd.y = 3.575 * fac
 					else:
-						spd = VectorHelpers.SetY(spd, 2.825 * fac)
+						spd.y = 2.825 * fac
 						flag.bounce2 = true
 					UseFloorMove()
 		Constants.State.rail:
@@ -1256,14 +1256,22 @@ func Update() -> void:
 		homing_obj = null
 
 	if show_homing_reticle and reticle_hud:
-		if homing_obj and is_instance_valid(homing_obj):
+		if homing_obj and is_instance_valid(homing_obj) and camera_node:
 			reticle_hud.visible = true
-			var target_pos = homing_obj.global_position
+			var target_pos: Vector3
 			if homing_obj.has_method("GetMiddle"):
 				target_pos = homing_obj.GetMiddle()
+			elif homing_obj.has_property("root") and homing_obj.root:
+				target_pos = homing_obj.root.global_position
+			else:
+				target_pos = homing_obj.global_position
 
 			var screen_pos = camera_node.unproject_position(target_pos)
-			reticle_hud.global_position = screen_pos
+			# Account for CanvasLayer scale (0.7)
+			var hud_layer = reticle_hud.get_parent()
+			if hud_layer is CanvasLayer:
+				screen_pos /= hud_layer.scale
+			reticle_hud.position = screen_pos
 
 			if homing_obj != prev_homing_obj:
 				SoundManager.PlaySound(self, "Reticle")
