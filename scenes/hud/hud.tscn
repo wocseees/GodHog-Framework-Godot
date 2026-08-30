@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://by8nbokmujvut"]
+
+[ext_resource type="Script" uid="uid://bryo1np2mwjh8" path="res://scripts/hud/hud.gd" id="1_0bx4p"]
+[ext_resource type="Texture2D" uid="uid://clk7qo4hyhguh" path="res://assets/textures/HUD/HudFrame.png" id="1_37p78"]
+[ext_resource type="Texture2D" uid="uid://dlaa0qp8ke881" path="res://assets/textures/HUD/LivesFrame.png" id="2_7u7h5"]
+[ext_resource type="Texture2D" uid="uid://tw3wonkf8u80" path="res://assets/textures/HUD/RingIcon.png" id="3_hkl3l"]
+[ext_resource type="Texture2D" uid="uid://7wkkttvfiafc" path="res://assets/textures/HUD/RingFlash.png" id="6_mq0y1"]
+[ext_resource type="FontFile" uid="uid://seixmjbkdrc2" path="res://assets/textures/HUD/Fonts/Vipnagorgialla Bd It.otf" id="7_mq0y1"]
+[ext_resource type="Texture2D" uid="uid://d2widp84xprjc" path="res://assets/textures/HUD/Reticle.png" id="9_reticle"]
+
+[sub_resource type="GDScript" id="GDScript_n56i7"]
+script/source = "extends CanvasLayer
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta: float) -> void:
+#	pass
+"
+
+[sub_resource type="Shader" id="Shader_n56i7"]
+code = "shader_type canvas_item;
+uniform vec4 top_color : source_color = vec4(1.0);
+uniform vec4 bottom_color : source_color = vec4(0.8, 0.8, 0.8, 1.0);
+uniform float rotation = 0.0;
+uniform float offset = 0.0;
+void fragment() {
+	vec2 uv = UV;
+	if (rotation != 0.0) {
+		float r = radians(rotation);
+		vec2 center = vec2(0.5, 0.5);
+		uv -= center;
+		float s = sin(r);
+		float c = cos(r);
+		uv = vec2(uv.x * c - uv.y * s, uv.x * s + uv.y * c);
+		uv += center;
+	}
+	vec4 tex = texture(TEXTURE, UV);
+	vec4 final_color = COLOR;
+	if (max(COLOR.r, max(COLOR.g, COLOR.b)) > 0.1) {
+		float t = clamp(uv.y + offset, 0.0, 1.0);
+		vec4 grad = mix(top_color, bottom_color, t);
+		final_color *= grad;
+	}
+	COLOR = tex * final_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mq0y1"]
+shader = SubResource("Shader_n56i7")
+shader_parameter/top_color = Color(0.87058824, 0.87058824, 0.87058824, 1)
+shader_parameter/bottom_color = Color(1, 1, 1, 1)
+shader_parameter/rotation = 0.0
+shader_parameter/offset = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mgtrf"]
+font = ExtResource("7_mq0y1")
+font_size = 3496
+outline_size = 300
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_go0ap"]
+shader = SubResource("Shader_n56i7")
+shader_parameter/top_color = Color(0.86898494, 0.8689849, 0.8689849, 1)
+shader_parameter/bottom_color = Color(1, 1, 1, 1)
+shader_parameter/rotation = 0.0
+shader_parameter/offset = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_v7mo4"]
+font = ExtResource("7_mq0y1")
+font_size = 3496
+outline_size = 300
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nhd55"]
+shader = SubResource("Shader_n56i7")
+shader_parameter/top_color = Color(0.87058824, 0.87058824, 0.87058824, 1)
+shader_parameter/bottom_color = Color(1, 1, 1, 1)
+shader_parameter/rotation = 0.0
+shader_parameter/offset = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_n56i7"]
+font = ExtResource("7_mq0y1")
+font_size = 3496
+outline_size = 300
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_offset = Vector2(0, 0)
+
+[node name="HUD" type="CanvasLayer" unique_id=73087115]
+scale = Vector2(0.7, 0.7)
+transform = Transform2D(0.7, 0, 0, 0.7, 0, 0)
+script = SubResource("GDScript_n56i7")
+
+[node name="Reticle" type="Sprite2D" parent="." unique_id=1220460456]
+visible = false
+scale = Vector2(0.107407406, 0.10740741)
+texture = ExtResource("9_reticle")
+
+[node name="Control" type="Control" parent="." unique_id=2073083319]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1052.0
+offset_bottom = 545.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=635940321]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 16.0
+offset_right = 117.0
+offset_bottom = 80.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Holder" type="ReferenceRect" parent="Control/MarginContainer" unique_id=1938244246]
+layout_mode = 2
+mouse_filter = 2
+border_color = Color(0.9967784, 0, 0.14957425, 1)
+script = ExtResource("1_0bx4p")
+score_digits = 8
+time_separator = ":"
+ring_outline_size = 300
+ring_use_gradient = true
+ring_gradient_top = Color(0.87058824, 0.87058824, 0.87058824, 1)
+ring_gradient_bottom = Color(1, 1, 1, 1)
+time_outline_size = 300
+time_use_gradient = true
+time_gradient_top = Color(0.86898494, 0.8689849, 0.8689849, 1)
+time_gradient_bottom = Color(1, 1, 1, 1)
+score_outline_size = 300
+score_use_gradient = true
+score_gradient_top = Color(0.87058824, 0.87058824, 0.87058824, 1)
+score_gradient_bottom = Color(1, 1, 1, 1)
+
+[node name="HudFrame" type="TextureRect" parent="Control/MarginContainer/Holder" unique_id=980777897]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 1.0
+offset_right = 1999.0
+offset_bottom = 810.0
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("1_37p78")
+
+[node name="LivesFrame" type="TextureRect" parent="Control/MarginContainer/Holder/HudFrame" unique_id=1262216409]
+layout_mode = 0
+offset_left = -652.50964
+offset_top = 45.173737
+offset_right = 2577.2495
+offset_bottom = 1435.135
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_7u7h5")
+
+[node name="RingIcon" type="TextureRect" parent="Control/MarginContainer/Holder/HudFrame" unique_id=1349004445]
+layout_mode = 0
+offset_left = 291.89188
+offset_top = 516.21625
+offset_right = 2623.9387
+offset_bottom = 2848.2632
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_hkl3l")
+
+[node name="RingFlash" type="TextureRect" parent="Control/MarginContainer/Holder/HudFrame" unique_id=2047936357]
+visible = false
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+layout_mode = 0
+offset_left = 63.0
+offset_top = 129.00003
+offset_right = 1143.0
+offset_bottom = 1209.0
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_mq0y1")
+
+[node name="RingText" type="Label" parent="Control/MarginContainer/Holder/HudFrame" unique_id=1944976560]
+material = SubResource("ShaderMaterial_mq0y1")
+layout_mode = 0
+offset_left = 569.3694
+offset_top = 566.6666
+offset_right = 10019.369
+offset_bottom = 5426.3853
+scale = Vector2(0.05, 0.05)
+theme_override_font_sizes/font_size = 1000
+text = "000"
+label_settings = SubResource("LabelSettings_mgtrf")
+uppercase = true
+metadata/dse_unique_label_settings = true
+
+[node name="TimeText" type="Label" parent="Control/MarginContainer/Holder/HudFrame" unique_id=2101395210]
+material = SubResource("ShaderMaterial_go0ap")
+layout_mode = 0
+offset_left = 609.00903
+offset_top = 321.62164
+offset_right = 22435.01
+offset_bottom = 4707.6216
+scale = Vector2(0.05, 0.05)
+theme_override_font_sizes/font_size = 1000
+text = "00:00:00"
+label_settings = SubResource("LabelSettings_v7mo4")
+uppercase = true
+metadata/dse_unique_label_settings = true
+
+[node name="ScoreText" type="Label" parent="Control/MarginContainer/Holder/HudFrame" unique_id=782637163]
+material = SubResource("ShaderMaterial_nhd55")
+layout_mode = 0
+offset_left = 708.10803
+offset_top = 70.27028
+offset_right = 29057.107
+offset_bottom = 4456.2705
+scale = Vector2(0.05, 0.05)
+theme_override_font_sizes/font_size = 1000
+text = "00000000"
+label_settings = SubResource("LabelSettings_n56i7")
+uppercase = true
+metadata/dse_unique_label_settings = true

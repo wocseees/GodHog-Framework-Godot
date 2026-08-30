@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d0lh2y4lik8cq"]
+
+[ext_resource type="Texture2D" uid="uid://bfbipnvsgtu38" path="res://assets/shaders/Новый проект (5).png" id="1_mmc5r"]
+
+[resource]
+albedo_color = Color(0.43519226, 0.4351923, 0.43519217, 1)
+albedo_texture = ExtResource("1_mmc5r")
+uv1_scale = Vector3(500, 400, 50)
+uv1_offset = Vector3(150, 150, 150)

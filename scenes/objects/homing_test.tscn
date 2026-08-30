@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cqxo2jx6fo5mk"]
+
+[ext_resource type="Script" uid="uid://dsqawal1vt6y1" path="res://scripts/objects/homing_test.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_target"]
+shading_mode = 0
+albedo_color = Color(1, 0.2, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_target"]
+material = SubResource("StandardMaterial3D_target")
+radius = 1.0
+height = 2.0
+
+[sub_resource type="Animation" id="Animation_mtytf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pwa1a"]
+resource_name = "Touch"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_28lpo"]
+_data = {
+&"RESET": SubResource("Animation_mtytf"),
+&"Touch": SubResource("Animation_pwa1a")
+}
+
+[node name="HomingTest" type="Node3D" unique_id=505972919 groups=["DSE_Object"]]
+script = ExtResource("1_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1059949120]
+mesh = SubResource("SphereMesh_target")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=843170009]
+libraries/ = SubResource("AnimationLibrary_28lpo")

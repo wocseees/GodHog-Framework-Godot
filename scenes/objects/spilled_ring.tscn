@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://beils7uo5o785"]
+
+[ext_resource type="Script" uid="uid://wfe3xvqkh1qq" path="res://scripts/objects/spilled_ring.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d3e144g1ukxia" path="res://assets/textures/HUD/Effects/star_04.png" id="2_h1bqx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xs67x"]
+albedo_color = Color(1, 0.8039216, 0, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 0.82, 0.15, 1)
+metallic = 0.9
+roughness = 0.15
+emission_enabled = true
+emission = Color(1, 0.82, 0.2, 1)
+emission_energy_multiplier = 3.0
+rim_enabled = true
+rim = 0.8
+clearcoat_enabled = true
+clearcoat_roughness = 0.05
+
+[sub_resource type="TorusMesh" id="TorusMesh_1"]
+material = SubResource("StandardMaterial3D_1")
+inner_radius = 0.4
+outer_radius = 0.54
+rings = 48
+ring_segments = 24
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.7
+
+[sub_resource type="Animation" id="Animation_eg8t3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xs67x"]
+resource_name = "new_animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0), Vector3(-1.5707964, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6kc18"]
+_data = {
+&"RESET": SubResource("Animation_eg8t3"),
+&"new_animation": SubResource("Animation_xs67x")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kc18"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(17.105885, 16.9025, 0, 1)
+albedo_texture = ExtResource("2_h1bqx")
+albedo_texture_force_srgb = true
+albedo_texture_msdf = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_qr0ht"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.496063, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_6f8o3"]
+curve = SubResource("Curve_qr0ht")
+
+[sub_resource type="Curve" id="Curve_xs67x"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1esiv"]
+curve = SubResource("Curve_xs67x")
+
+[sub_resource type="Curve" id="Curve_uyhpm"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_sn0t7"]
+curve = SubResource("Curve_uyhpm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bhunq"]
+lifetime_randomness = 0.76
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = 180.00002
+angle_max = 180.00002
+angle_curve = SubResource("CurveTexture_1esiv")
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 0, 0)
+rotation_3d_max = Vector3(0, 0, 0)
+direction = Vector3(0, 0, 0)
+angular_velocity_min = -90.000015
+angular_velocity_max = 89.999985
+orbit_velocity_min = -90.00001
+orbit_velocity_max = 90.00001
+gravity = Vector3(0, 1, 0)
+scale_curve = SubResource("CurveTexture_sn0t7")
+alpha_curve = SubResource("CurveTexture_6f8o3")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_riqys"]
+size = Vector2(0.5, 0.5)
+orientation = 2
+
+[node name="SpilledRing" type="Node3D" unique_id=1468754130 groups=["DSE_Object"]]
+script = ExtResource("1_script")
+
+[node name="RingMesh" type="MeshInstance3D" parent="." unique_id=1217717149]
+transform = Transform3D(0.99999976, 0, 0, 0, -4.3711385e-08, 0.99999976, 0, -0.9999999, -4.3711378e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_xs67x")
+mesh = SubResource("TorusMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1134899228]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_1")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1505551810]
+libraries/ = SubResource("AnimationLibrary_6kc18")
+autoplay = &"new_animation"
+
+[node name="Effects" type="Node3D" parent="." unique_id=776073594]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0, 0)
+
+[node name="RingLight" type="OmniLight3D" parent="Effects" unique_id=400000000]
+light_color = Color(1, 0.85, 0.35, 1)
+light_size = 0.5
+light_specular = 2.0
+omni_range = 0.913
+
+[node name="Particle1" type="GPUParticles3D" parent="Effects" unique_id=2105785310]
+transform = Transform3D(-0.689872, 5.7299378e-08, -7.1054274e-15, 6.031057e-08, 0.65542805, -5.311251e-08, 1.4210855e-14, -5.7299335e-08, -0.60753644, 0, -0.08092928, 0)
+material_override = SubResource("StandardMaterial3D_6kc18")
+emitting = false
+amount = 50
+one_shot = true
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_bhunq")
+draw_pass_1 = SubResource("PlaneMesh_riqys")

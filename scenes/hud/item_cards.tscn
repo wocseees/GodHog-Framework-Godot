@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ci7ayuvxpl4ye"]
+
+[ext_resource type="Texture2D" uid="uid://862e2p7urih6" path="res://assets/textures/HUD/ItemCards.png" id="1_sr7g1"]
+[ext_resource type="Script" uid="uid://n6yv47bifwc2" path="res://scripts/hud/item_cards.gd" id="2_script"]
+
+[node name="ItemCardUI" type="CanvasLayer" unique_id=1127995320]
+auto_translate_mode = 2
+scale = Vector2(1.7, 1.7)
+transform = Transform2D(1.7, 0, 0, 1.7, 0, 0)
+script = ExtResource("2_script")
+
+[node name="Control" type="Control" parent="." unique_id=741496870]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1773784497]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1086.0
+mouse_filter = 2
+
+[node name="ItemCards" type="Sprite2D" parent="Control/MarginContainer" unique_id=303684928]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_sr7g1")
+hframes = 6
+vframes = 2
+frame = 8
