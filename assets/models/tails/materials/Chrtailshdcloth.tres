@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cja71tvpabkyi"]
+
+[ext_resource type="Texture2D" uid="uid://dovqhnxquheim" path="res://assets/models/tails/Tailschrsonicclothdif.png" id="1_rfrom"]
+
+[resource]
+resource_name = "chr_tails_HD_cloth"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_rfrom")
+normal_enabled = true
+metadata/_gltf_primary_texture_coord = 0

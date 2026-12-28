@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://kysrbf0nodk4"
-path="res://.godot/imported/DashRamp.wav-a9dcc2b5377b7378b856c9404bc85111.sample"
+uid="uid://cau1sbnhf5mw2"
+path="res://.godot/imported/Dashramp.wav-bef667e625e31446463dcd2798bbe865.sample"
 
 [deps]
 
-source_file="res://assets/audio/sound/objects/dashramp/DashRamp.wav"
-dest_files=["res://.godot/imported/DashRamp.wav-a9dcc2b5377b7378b856c9404bc85111.sample"]
+source_file="res://assets/audio/sound/objects/dashramp/Dashramp.wav"
+dest_files=["res://.godot/imported/Dashramp.wav-bef667e625e31446463dcd2798bbe865.sample"]
 
 [params]
 

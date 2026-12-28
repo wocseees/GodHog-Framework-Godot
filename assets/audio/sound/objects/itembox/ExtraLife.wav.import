@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dc1httiji0fke"
-path="res://.godot/imported/ExtraLife.wav-517dadd07ce665bf74ad69edea5b0f26.sample"
+uid="uid://jg050nxt8u50"
+path="res://.godot/imported/Extralife.wav-1959e01b463f0817714abda3573b226b.sample"
 
 [deps]
 
-source_file="res://assets/audio/sound/objects/itembox/ExtraLife.wav"
-dest_files=["res://.godot/imported/ExtraLife.wav-517dadd07ce665bf74ad69edea5b0f26.sample"]
+source_file="res://assets/audio/sound/objects/itembox/Extralife.wav"
+dest_files=["res://.godot/imported/Extralife.wav-1959e01b463f0817714abda3573b226b.sample"]
 
 [params]
 

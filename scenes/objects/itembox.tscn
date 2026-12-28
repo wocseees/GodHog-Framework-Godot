@@ -1,173 +1,122 @@
 [gd_scene format=4 uid="uid://djsalj5wygqsj"]
 
-[ext_resource type="Texture2D" uid="uid://862e2p7urih6" path="res://assets/textures/HUD/ItemCards.png" id="2_sf13u"]
-[ext_resource type="Script" uid="uid://dc1dsafug4xxw" path="res://scripts/objects/item_box.gd" id="2_t4pah"]
-[ext_resource type="Texture2D" uid="uid://ctv6qx1r52iv" path="res://assets/models/itembox/boxbtm1.png" id="3_8bwei"]
-[ext_resource type="Texture2D" uid="uid://s5wnfjn2gb84" path="res://assets/models/itembox/baneside.png" id="4_sf13u"]
-[ext_resource type="Material" uid="uid://lfov6x36wgdm" path="res://assets/models/itembox/glass.tres" id="5_j7oa4"]
-[ext_resource type="Texture2D" uid="uid://cunepj8lth0oq" path="res://assets/models/itembox/fine_sky_ref.png" id="6_1m283"]
-[ext_resource type="Texture2D" uid="uid://b5rnte8uwbd1b" path="res://assets/models/itembox/boxside1.png" id="7_gg0rf"]
-[ext_resource type="Texture2D" uid="uid://bwnu5tmr8ehmr" path="res://assets/models/itembox/boxfoot.png" id="8_gxeij"]
-[ext_resource type="Texture2D" uid="uid://c7am0oj1tt7fs" path="res://assets/models/itembox/board_ura.png" id="9_qrdfd"]
-[ext_resource type="Texture2D" uid="uid://cye3vueqi415g" path="res://assets/textures/effects/kenney_puff.png" id="fx_dust"]
-[ext_resource type="Texture2D" uid="uid://cyb83npkuoxvx" path="res://assets/textures/effects/kenney_explosion.png" id="fx_fire"]
-[ext_resource type="Texture2D" uid="uid://b4xc2uii536cl" path="res://assets/textures/effects/kenney_flash.png" id="fx_flash"]
-[ext_resource type="Texture2D" uid="uid://du6lnaownyblb" path="res://assets/textures/effects/kenney_smoke.png" id="fx_smoke"]
+[ext_resource type="Texture2D" uid="uid://dygn2jik42l2t" path="res://assets/textures/HUD/Itemcards.png" id="2_sf13u"]
+[ext_resource type="Script" uid="uid://dc1dsafug4xxw" path="res://scripts/objects/Itembox.gd" id="2_t4pah"]
+[ext_resource type="Texture2D" uid="uid://dhuakxo3vqwum" path="res://assets/models/itembox/Boxbtm1.png" id="3_8bwei"]
+[ext_resource type="Texture2D" uid="uid://caw0lssp2as4d" path="res://assets/models/itembox/Baneside.png" id="4_sf13u"]
+[ext_resource type="Material" uid="uid://ra021fhqtweb" path="res://assets/models/itembox/Glass.tres" id="5_j7oa4"]
+[ext_resource type="Texture2D" uid="uid://dvlkxk6koabq3" path="res://assets/models/itembox/Fineskyref.png" id="6_1m283"]
+[ext_resource type="Texture2D" uid="uid://ca7rihnpnjsa2" path="res://assets/models/itembox/Boxside1.png" id="7_gg0rf"]
+[ext_resource type="Texture2D" uid="uid://p60epu6as0p6" path="res://assets/models/itembox/Boxfoot.png" id="8_gxeij"]
+[ext_resource type="Texture2D" uid="uid://c0qm8l34b6f1y" path="res://assets/models/itembox/Boardura.png" id="9_qrdfd"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/Efhitflash.png" id="fx_flash"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/Efshockwavering.png" id="fx_ring"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/Efsmokeplume.png" id="fx_smoke"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/Efstarsparkle.png" id="fx_star"]
+[ext_resource type="Shader" uid="uid://cqv3hg3hgjd50" path="res://assets/shaders/Vfxsoftdust.gdshader" id="fx_sh_dust"]
 
 [sub_resource type="StandardMaterial3D" id="mat_fire"]
 transparency = 1
 blend_mode = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.55, 0.05, 1)
-albedo_texture = ExtResource("fx_fire")
+albedo_color = Color(1.6, 0.9, 0.2, 1)
+albedo_texture = ExtResource("fx_star")
+texture_filter = 5
 billboard_mode = 3
 billboard_keep_scale = true
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
-
-[sub_resource type="Curve" id="Curve_uyhpm"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.90559447, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_6kc18"]
-curve = SubResource("Curve_uyhpm")
-
-[sub_resource type="Gradient" id="grad_fire"]
-colors = PackedColorArray(1, 0.55, 0.05, 1, 1, 0.3, 0, 0)
-
-[sub_resource type="GradientTexture1D" id="gradtex_fire"]
-gradient = SubResource("grad_fire")
-
-[sub_resource type="Curve" id="Curve_gg0rf"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_xs67x"]
-curve = SubResource("Curve_gg0rf")
-
-[sub_resource type="ParticleProcessMaterial" id="proc_fire"]
-angle_min = -60.0
-angle_max = 60.0
-direction = Vector3(0, 1, 0)
-spread = 35.0
-initial_velocity_min = 0.5
-initial_velocity_max = 1.5
-gravity = Vector3(0, 0.3, 0)
-damping_min = 1.5
-damping_max = 3.0
-scale_min = 0.7
-scale_max = 1.4
-scale_curve = SubResource("CurveTexture_xs67x")
-color_ramp = SubResource("gradtex_fire")
-alpha_curve = SubResource("CurveTexture_6kc18")
+proximity_fade_enabled = true
+proximity_fade_distance = 0.35
 
 [sub_resource type="QuadMesh" id="mesh_fire"]
+material = SubResource("mat_fire")
+size = Vector2(0.9, 0.9)
 
-[sub_resource type="StandardMaterial3D" id="mat_smoke"]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.18, 0.15, 0.12, 0.85)
-albedo_texture = ExtResource("fx_smoke")
-billboard_mode = 3
-billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
+[sub_resource type="Curve" id="Curve_gg0rf"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.4, 1.4), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
-[sub_resource type="Gradient" id="grad_smoke"]
-colors = PackedColorArray(0.18, 0.15, 0.12, 0.85, 0.12, 0.1, 0.08, 0)
+[sub_resource type="Gradient" id="grad_fire"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1.8, 1.4, 0.3, 1, 1.5, 0.75, 0.1, 0.9, 1.2, 0.35, 0.05, 0.5, 1, 0.1, 0, 0)
 
-[sub_resource type="GradientTexture1D" id="gradtex_smoke"]
-gradient = SubResource("grad_smoke")
-
-[sub_resource type="ParticleProcessMaterial" id="proc_smoke"]
-emission_shape = 1
-emission_sphere_radius = 0.15
-angle_min = -180.0
-angle_max = 180.0
-direction = Vector3(0, 1, 0)
-spread = 55.0
-initial_velocity_min = 0.3
-initial_velocity_max = 0.9
-gravity = Vector3(0, 0.15, 0)
-damping_min = 0.1
-damping_max = 0.4
-scale_max = 2.0
-color_ramp = SubResource("gradtex_smoke")
+[sub_resource type="ShaderMaterial" id="mat_smoke"]
+render_priority = 0
+shader = ExtResource("fx_sh_dust")
+shader_parameter/albedo_tex = ExtResource("fx_smoke")
+shader_parameter/top_tint = Color(0.95, 0.93, 0.9, 1)
+shader_parameter/bottom_tint = Color(0.68, 0.7, 0.75, 1)
+shader_parameter/proximity_fade = 0.55
+shader_parameter/erosion_softness = 0.42
+shader_parameter/alpha_boost = 0.95
 
 [sub_resource type="QuadMesh" id="mesh_smoke"]
+material = SubResource("mat_smoke")
+size = Vector2(1.4, 1.4)
+
+[sub_resource type="Curve" id="Curve_smoke_scale"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(0.4, 1.18), 0.0, 0.0, 0, 0, Vector2(1, 1.85), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="grad_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 0.58, 1)
+colors = PackedColorArray(0.92, 0.88, 0.82, 0, 0.86, 0.84, 0.82, 0.62, 0.74, 0.76, 0.8, 0.28, 0.65, 0.68, 0.72, 0)
 
 [sub_resource type="StandardMaterial3D" id="mat_dust"]
 transparency = 1
+blend_mode = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
-albedo_color = Color(0.72, 0.62, 0.48, 0.7)
-albedo_texture = ExtResource("fx_dust")
+albedo_color = Color(1.8, 1.4, 0.4, 1)
+albedo_texture = ExtResource("fx_ring")
 albedo_texture_force_srgb = true
-albedo_texture_msdf = true
+texture_filter = 5
 billboard_mode = 3
 billboard_keep_scale = true
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
-
-[sub_resource type="Gradient" id="grad_dust"]
-colors = PackedColorArray(0.72, 0.62, 0.48, 0.7, 0.6, 0.52, 0.4, 0)
-
-[sub_resource type="GradientTexture1D" id="gradtex_dust"]
-gradient = SubResource("grad_dust")
-
-[sub_resource type="ParticleProcessMaterial" id="proc_dust"]
-emission_shape = 1
-emission_sphere_radius = 0.2
-angle_min = -180.0
-angle_max = 180.0
-direction = Vector3(0, 1, 0)
-spread = 90.0
-initial_velocity_min = 0.4
-initial_velocity_max = 1.2
-gravity = Vector3(0, -0.05, 0)
-damping_min = 0.5
-damping_max = 1.2
-scale_min = 0.6
-scale_max = 1.4
-color_ramp = SubResource("gradtex_dust")
+proximity_fade_enabled = true
+proximity_fade_distance = 0.4
 
 [sub_resource type="QuadMesh" id="mesh_dust"]
+material = SubResource("mat_dust")
+size = Vector2(2.2, 2.2)
+
+[sub_resource type="Curve" id="Curve_ring_scale"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(0.45, 1.15), 0.0, 0.0, 0, 0, Vector2(1, 1.9), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="grad_dust"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1.6, 1.2, 0.3, 1, 1.2, 0.65, 0.1, 0.65, 1, 0.3, 0, 0)
 
 [sub_resource type="StandardMaterial3D" id="mat_flash"]
 transparency = 1
 blend_mode = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.85, 0.4, 1)
+albedo_color = Color(2.2, 2, 1, 1)
 albedo_texture = ExtResource("fx_flash")
+texture_filter = 5
 billboard_mode = 3
 billboard_keep_scale = true
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
-
-[sub_resource type="Gradient" id="grad_flash"]
-colors = PackedColorArray(1, 0.9, 0.5, 1, 1, 0.7, 0.2, 0)
-
-[sub_resource type="GradientTexture1D" id="gradtex_flash"]
-gradient = SubResource("grad_flash")
-
-[sub_resource type="ParticleProcessMaterial" id="proc_flash"]
-angle_min = -20.0
-angle_max = 20.0
-direction = Vector3(0, 0, 0)
-spread = 0.0
-gravity = Vector3(0, 0, 0)
-scale_max = 1.5
-color_ramp = SubResource("gradtex_flash")
+proximity_fade_enabled = true
+proximity_fade_distance = 0.35
 
 [sub_resource type="QuadMesh" id="mesh_flash"]
+material = SubResource("mat_flash")
+
+[sub_resource type="Gradient" id="grad_flash"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(2.2, 2, 1, 1, 1.5, 0.95, 0.5, 0.75, 1, 0.5, 0.1, 0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gbjsk"]
 resource_name = "object_004BF28C_material_14"
@@ -176,6 +125,7 @@ albedo_texture = ExtResource("3_8bwei")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.0
+texture_filter = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d74yd"]
 resource_name = "object_004BF28C_material_9"
@@ -184,6 +134,7 @@ albedo_texture = ExtResource("4_sf13u")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.0
+texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ysr28"]
 _surfaces = [{
@@ -290,6 +241,7 @@ albedo_texture = ExtResource("7_gg0rf")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.0
+texture_filter = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mv3ip"]
 resource_name = "object_004BF28C_material_15"
@@ -298,6 +250,7 @@ albedo_texture = ExtResource("8_gxeij")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.0
+texture_filter = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71bcr"]
 resource_name = "object_004BF28C_material_12"
@@ -306,6 +259,7 @@ albedo_texture = ExtResource("9_qrdfd")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.0
+texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_odg75"]
 _surfaces = [{
@@ -412,57 +366,100 @@ size = Vector3(12.894531, 13.049683, 12.564453)
 
 [node name="Itembox" type="Node3D" unique_id=75232233]
 script = ExtResource("2_t4pah")
-homing_target = true
+HomingTarget = true
 
 [node name="Icon" type="Sprite3D" parent="." unique_id=580303419]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, -3.5527137e-15, 0, 0, 0.9999999, -0.30058098, 7.742221, 0.06854439)
-pixel_size = 0.1
+transform = Transform3D(7.5, 0, 0, 0, 7.5, 0, 0, 0, 7.5, 0, 7.95, 0)
 billboard = 1
+texture_filter = 5
 texture = ExtResource("2_sf13u")
 hframes = 6
 vframes = 2
 frame = 9
 
-[node name="ExplosionFire" type="GPUParticles3D" parent="." unique_id=1283601230]
+[node name="ExplosionFire" type="CPUParticles3D" parent="." unique_id=1283601230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.957945, 0)
-material_override = SubResource("mat_fire")
+cast_shadow = 0
 emitting = false
-amount = 6
-lifetime = 0.6
+amount = 14
+lifetime = 0.48
 one_shot = true
-explosiveness = 0.9
-process_material = SubResource("proc_fire")
-draw_pass_1 = SubResource("mesh_fire")
+explosiveness = 0.95
+randomness = 0.2
+mesh = SubResource("mesh_fire")
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 2.5
+initial_velocity_max = 5.5
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+damping_min = 2.0
+damping_max = 4.5
+scale_amount_min = 0.5
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_gg0rf")
+color_ramp = SubResource("grad_fire")
 
-[node name="ExplosionSmoke" type="GPUParticles3D" parent="." unique_id=1283601231]
+[node name="ExplosionSmoke" type="CPUParticles3D" parent="." unique_id=1283601231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.957945, 0)
-material_override = SubResource("mat_smoke")
+cast_shadow = 0
 emitting = false
-lifetime = 1.2
+amount = 8
+lifetime = 0.82
 one_shot = true
-explosiveness = 0.7
-process_material = SubResource("proc_smoke")
-draw_pass_1 = SubResource("mesh_smoke")
+explosiveness = 0.75
+mesh = SubResource("mesh_smoke")
+emission_shape = 1
+emission_sphere_radius = 0.55
+direction = Vector3(0, 1, 0)
+spread = 58.0
+gravity = Vector3(0, 0.35, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 1.4
+angular_velocity_min = -75.0
+angular_velocity_max = 75.0
+damping_min = 0.7
+damping_max = 1.5
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.1
+scale_amount_max = 2.2
+scale_amount_curve = SubResource("Curve_smoke_scale")
+color_ramp = SubResource("grad_smoke")
 
-[node name="ExplosionDust" type="GPUParticles3D" parent="." unique_id=1283601232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6579447, 0)
-material_override = SubResource("mat_dust")
-emitting = false
-one_shot = true
-explosiveness = 0.8
-process_material = SubResource("proc_dust")
-draw_pass_1 = SubResource("mesh_dust")
-
-[node name="ExplosionFlash" type="GPUParticles3D" parent="." unique_id=1283601233]
+[node name="ExplosionDust" type="CPUParticles3D" parent="." unique_id=1283601232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.957945, 0)
-material_override = SubResource("mat_flash")
+cast_shadow = 0
 emitting = false
 amount = 1
-lifetime = 0.2
+lifetime = 0.32
 one_shot = true
 explosiveness = 1.0
-process_material = SubResource("proc_flash")
-draw_pass_1 = SubResource("mesh_flash")
+mesh = SubResource("mesh_dust")
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_amount_curve = SubResource("Curve_ring_scale")
+color_ramp = SubResource("grad_dust")
+
+[node name="ExplosionFlash" type="CPUParticles3D" parent="." unique_id=1283601233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.957945, 0)
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("mesh_flash")
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 2.8
+scale_amount_max = 3.5
+color_ramp = SubResource("grad_flash")
 
 [node name="Model" type="Node3D" parent="." unique_id=200093696]
 

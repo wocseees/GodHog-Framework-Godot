@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/super_sonic/Supersonicchrsupersonicbody01dif.png" id="1_6aytk"]
+
+[resource]
+resource_name = "sonic_gm_mouth_duble"
+cull_mode = 2
+albedo_texture = ExtResource("1_6aytk")
+roughness = 0.5

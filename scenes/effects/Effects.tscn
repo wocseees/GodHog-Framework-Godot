@@ -1,0 +1,891 @@
+[gd_scene format=3 uid="uid://bl8icmeu2b7u1"]
+
+[ext_resource type="Texture2D" uid="uid://caoh3u6nwdfou" path="res://assets/textures/effects/Efdustpuff.png" id="1_puff"]
+[ext_resource type="Texture2D" uid="uid://b7tktfgis32cj" path="res://assets/textures/effects/Efexplosionfire.png" id="2_fire"]
+[ext_resource type="Texture2D" uid="uid://b1huu8vdp5ae2" path="res://assets/textures/effects/Efhitflash.png" id="3_flash"]
+[ext_resource type="Texture2D" uid="uid://cnxo3j3icxyht" path="res://assets/textures/effects/Efsmokeplume.png" id="4_smoke"]
+[ext_resource type="Texture2D" uid="uid://drj5qobcgopff" path="res://assets/textures/effects/Efstarsparkle.png" id="5_star_sparkle"]
+[ext_resource type="Shader" uid="uid://dr8irrxjncv5" path="res://assets/shaders/Shield.gdshader" id="6_shield"]
+[ext_resource type="Shader" uid="uid://s6m7p02cyhaq" path="res://assets/shaders/Magnet.gdshader" id="7_magnet"]
+[ext_resource type="Shader" uid="uid://byuuqx0jr0bns" path="res://assets/shaders/Airkick.gdshader" id="8_airkick"]
+[ext_resource type="Shader" uid="uid://b7mge3vg600vd" path="res://assets/shaders/Water.gdshader" id="10_water"]
+[ext_resource type="Texture2D" uid="uid://u2k44pcam412" path="res://assets/textures/effects/Efwaterdroplet.png" id="11_droplet"]
+[ext_resource type="Texture2D" uid="uid://ci3tmoduop5jy" path="res://assets/textures/effects/Efwaterripple.png" id="12_ripple"]
+[ext_resource type="Texture2D" uid="uid://dlg7pvw1lgat" path="res://assets/textures/effects/Efsparkstreak.png" id="13_spark"]
+[ext_resource type="Texture2D" uid="uid://cu4ele1tuovng" path="res://assets/textures/effects/Efrailglow.png" id="14_railglow"]
+[ext_resource type="Texture2D" uid="uid://dgh1o2qaw5510" path="res://assets/textures/effects/Efinvinciblestar.png" id="15_inv_star"]
+[ext_resource type="Shader" uid="uid://cqv3hg3hgjd50" path="res://assets/shaders/Vfxsoftdust.gdshader" id="16_vfx_dust"]
+[ext_resource type="Shader" uid="uid://b0hyflbxrr817" path="res://assets/shaders/Vfxliquid.gdshader" id="17_vfx_liquid"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_stage"]
+sky_top_color = Color(0.11, 0.14, 0.2, 1)
+sky_horizon_color = Color(0.18, 0.22, 0.28, 1)
+ground_bottom_color = Color(0.06, 0.07, 0.1, 1)
+ground_horizon_color = Color(0.14, 0.17, 0.22, 1)
+
+[sub_resource type="Sky" id="Sky_stage"]
+sky_material = SubResource("ProceduralSkyMaterial_stage")
+
+[sub_resource type="Environment" id="Environment_stage"]
+background_mode = 2
+sky = SubResource("Sky_stage")
+ambient_light_source = 3
+ambient_light_color = Color(0.75, 0.8, 0.88, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 4
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_intensity = 0.22
+glow_hdr_threshold = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.14, 0.16, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector2(46, 32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pedestal"]
+albedo_color = Color(0.22, 0.25, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_pedestal"]
+material = SubResource("StandardMaterial3D_pedestal")
+size = Vector3(2.8, 0.24, 2.8)
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_watersplash"]
+render_priority = 0
+shader = ExtResource("17_vfx_liquid")
+shader_parameter/albedo_tex = ExtResource("11_droplet")
+shader_parameter/core_tint = Color(1, 1, 1, 1)
+shader_parameter/edge_tint = Color(0.8, 0.94, 1, 1)
+shader_parameter/proximity_fade = 0.14
+shader_parameter/alpha_boost = 1.05
+
+[sub_resource type="QuadMesh" id="QuadMesh_watersplash"]
+material = SubResource("StandardMaterial3D_watersplash")
+size = Vector2(0.18, 0.54)
+
+[sub_resource type="Curve" id="Curve_splash_scale"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.25, 1.15), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_splash_fade"]
+offsets = PackedFloat32Array(0, 0.35, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.92, 0.98, 1, 0.88, 0.84, 0.95, 1, 0.44, 0.78, 0.92, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_watermist"]
+render_priority = 0
+shader = ExtResource("16_vfx_dust")
+shader_parameter/albedo_tex = ExtResource("1_puff")
+shader_parameter/top_tint = Color(1, 1, 1, 1)
+shader_parameter/bottom_tint = Color(0.8, 0.93, 1, 1)
+shader_parameter/proximity_fade = 0.45
+shader_parameter/erosion_softness = 0.44
+shader_parameter/alpha_boost = 0.95
+
+[sub_resource type="QuadMesh" id="QuadMesh_watermist"]
+material = SubResource("StandardMaterial3D_watermist")
+size = Vector2(0.95, 0.95)
+
+[sub_resource type="Curve" id="Curve_mist_scale"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.4, 1.3), 0.0, 0.0, 0, 0, Vector2(1, 1.95), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_mist_fade"]
+offsets = PackedFloat32Array(0, 0.16, 0.62, 1)
+colors = PackedColorArray(0.96, 0.99, 1, 0, 0.95, 0.99, 1, 0.48, 0.88, 0.96, 1, 0.24, 0.84, 0.94, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_waterspray"]
+render_priority = 0
+shader = ExtResource("17_vfx_liquid")
+shader_parameter/albedo_tex = ExtResource("12_ripple")
+shader_parameter/core_tint = Color(1, 1, 1, 1)
+shader_parameter/edge_tint = Color(0.82, 0.95, 1, 1)
+shader_parameter/proximity_fade = 0.03
+shader_parameter/alpha_boost = 0.92
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_waterspray"]
+material = SubResource("StandardMaterial3D_waterspray")
+size = Vector2(1.15, 1.15)
+
+[sub_resource type="Curve" id="Curve_ripple_scale"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.45, 1.55), 0.0, 0.0, 0, 0, Vector2(1, 2.8), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_railspark"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1.8, 1.45, 0.75, 1)
+albedo_texture = ExtResource("13_spark")
+albedo_texture_force_srgb = true
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="QuadMesh_railspark"]
+material = SubResource("StandardMaterial3D_railspark")
+size = Vector2(0.06, 0.7)
+
+[sub_resource type="Curve" id="Curve_railspark_scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.55, 0.72), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_railspark_color"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 0.92, 1, 1, 0.82, 0.25, 1, 1, 0.45, 0.05, 0.8, 1, 0.25, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_railglow"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1.5, 0.9, 0.35, 0.85)
+albedo_texture = ExtResource("14_railglow")
+albedo_texture_force_srgb = true
+texture_filter = 5
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_railglow"]
+material = SubResource("StandardMaterial3D_railglow")
+size = Vector2(0.75, 0.75)
+
+[sub_resource type="Gradient" id="Gradient_railglow_color"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.75, 0.9, 1, 0.65, 0.15, 0.55, 1, 0.35, 0.05, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ringsparkle"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(2.4, 2.1, 0.45, 1)
+albedo_texture = ExtResource("5_star_sparkle")
+albedo_texture_force_srgb = true
+texture_filter = 5
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ringsparkle"]
+material = SubResource("StandardMaterial3D_ringsparkle")
+size = Vector2(0.45, 0.45)
+
+[sub_resource type="Curve" id="Curve_ringsparkle"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.45, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ringsparkle"]
+colors = PackedColorArray(1, 0.96, 0.55, 1, 1, 0.78, 0.15, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_invinc"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.96, 0.65, 1, 1)
+albedo_texture = ExtResource("15_inv_star")
+albedo_texture_force_srgb = true
+texture_filter = 5
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.35
+
+[sub_resource type="QuadMesh" id="QuadMesh_invinc"]
+material = SubResource("StandardMaterial3D_invinc")
+size = Vector2(0.45, 0.45)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shield"]
+render_priority = 0
+shader = ExtResource("6_shield")
+shader_parameter/base_color = Color(0, 0.5019608, 0, 1)
+shader_parameter/rim_color = Color(0.5019608, 0.8, 0, 1)
+shader_parameter/rim_power = 3.0
+shader_parameter/shield_opacity = 0.4
+shader_parameter/rim_intensity = 1.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_fx"]
+radius = 0.95
+height = 1.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_magnet"]
+render_priority = 0
+shader = ExtResource("7_magnet")
+shader_parameter/base_color = Color(0, 0.5, 1, 1)
+shader_parameter/rim_color = Color(0.5, 0.8, 1, 1)
+shader_parameter/rim_power = 3.0
+shader_parameter/shield_opacity = 0.4
+shader_parameter/rim_intensity = 1.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_airkick"]
+top_radius = 0.95
+bottom_radius = 0.95
+height = 1.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_airkick"]
+render_priority = 0
+shader = ExtResource("8_airkick")
+shader_parameter/color = Color(0, 0.8, 1, 1)
+shader_parameter/arc_angle = 10.0
+shader_parameter/glow_intensity = 10.0
+shader_parameter/rim_width = 1.0
+shader_parameter/inner_radius = 0.0
+shader_parameter/thickness = 2.0
+shader_parameter/rotation_offset = 0.0
+shader_parameter/rotation_speed = 18.0
+shader_parameter/cutoff_top = 0.45
+shader_parameter/cutoff_bottom = 0.45
+shader_parameter/electric_intensity = 2.0
+shader_parameter/electric_speed = 8.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+render_priority = 0
+shader = ExtResource("10_water")
+shader_parameter/shallow_color = Color(0.1, 0.58, 0.62, 1)
+shader_parameter/deep_color = Color(0.02, 0.16, 0.34, 1)
+shader_parameter/sky_reflect_color = Color(0.48, 0.68, 0.92, 1)
+shader_parameter/horizon_color = Color(0.8, 0.86, 0.92, 1)
+shader_parameter/sun_color = Color(1, 0.95, 0.84, 1)
+shader_parameter/foam_color = Color(0.96, 0.95, 0.92, 1)
+shader_parameter/sun_dir = Vector3(0.06, 0.88, 0.46)
+shader_parameter/depth_distance = 5.5
+shader_parameter/beers_law = 0.72
+shader_parameter/wave_speed = 1.25
+shader_parameter/wave_scale = 1.35
+shader_parameter/wave_height_scale = 0.16
+shader_parameter/normal_strength = 0.36
+shader_parameter/micro_normal_strength = 1.0
+shader_parameter/foam_amount = 1.0
+shader_parameter/sss_strength = 1.0
+shader_parameter/glitter_strength = 1.5
+shader_parameter/ssr_strength = 1.0
+shader_parameter/shimmer_strength = 1.0
+shader_parameter/water_bounds_min = Vector2(-2, -2)
+shader_parameter/water_bounds_max = Vector2(2, 2)
+shader_parameter/player_ripple_pos = Vector3(0, -999, 0)
+shader_parameter/player_ripple_strength = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_watertile"]
+size = Vector3(2.4, 0.28, 2.4)
+subdivide_width = 12
+subdivide_depth = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.65, 0.15, 1)
+albedo_texture = ExtResource("2_fire")
+texture_filter = 5
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_fire"]
+material = SubResource("StandardMaterial3D_fire")
+size = Vector2(0.85, 0.85)
+
+[sub_resource type="Curve" id="Curve_fire"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+colors = PackedColorArray(1, 0.65, 0.15, 1, 1, 0.3, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_smoke"]
+render_priority = 0
+shader = ExtResource("16_vfx_dust")
+shader_parameter/albedo_tex = ExtResource("4_smoke")
+shader_parameter/top_tint = Color(0.95, 0.93, 0.9, 1)
+shader_parameter/bottom_tint = Color(0.68, 0.7, 0.75, 1)
+shader_parameter/proximity_fade = 0.5
+shader_parameter/erosion_softness = 0.42
+shader_parameter/alpha_boost = 0.95
+
+[sub_resource type="QuadMesh" id="QuadMesh_smoke"]
+material = SubResource("StandardMaterial3D_smoke")
+size = Vector2(1.05, 1.05)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.16, 0.58, 1)
+colors = PackedColorArray(0.92, 0.88, 0.82, 0, 0.86, 0.84, 0.82, 0.62, 0.74, 0.76, 0.8, 0.28, 0.65, 0.68, 0.72, 0)
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_dust"]
+render_priority = 0
+shader = ExtResource("16_vfx_dust")
+shader_parameter/albedo_tex = ExtResource("1_puff")
+shader_parameter/top_tint = Color(1, 0.99, 0.96, 1)
+shader_parameter/bottom_tint = Color(0.84, 0.86, 0.9, 1)
+shader_parameter/proximity_fade = 0.42
+shader_parameter/erosion_softness = 0.4
+shader_parameter/alpha_boost = 1.05
+
+[sub_resource type="QuadMesh" id="QuadMesh_dust"]
+material = SubResource("StandardMaterial3D_dust")
+size = Vector2(0.58, 0.58)
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 0.14, 0.58, 1)
+colors = PackedColorArray(1, 0.99, 0.97, 0, 0.96, 0.94, 0.89, 0.82, 0.9, 0.88, 0.84, 0.42, 0.86, 0.85, 0.82, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.9, 0.45, 1)
+albedo_texture = ExtResource("3_flash")
+texture_filter = 5
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_flash"]
+material = SubResource("StandardMaterial3D_flash")
+size = Vector2(0.95, 0.95)
+
+[sub_resource type="Gradient" id="Gradient_flash"]
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.7, 0.2, 0)
+
+[sub_resource type="Curve" id="Curve_footstep_scale"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.38, 1.05), 0.0, 0.0, 0, 0, Vector2(1, 1.55), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="EffectsShowcase" type="Node3D" unique_id=232142061]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2003025195]
+environment = SubResource("Environment_stage")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=682519754]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 12, 8)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1242351054]
+transform = Transform3D(1, 0, 0, 0, 0.882948, 0.469472, 0, -0.469472, 0.882948, 0, 9.5, 19.5)
+fov = 55.0
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1299842367]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="WaterSplashBurstStation" type="Node3D" parent="." unique_id=1389070592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="WaterSplashBurstStation" unique_id=273532038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="WaterSplashBurstStation" unique_id=931702676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "WaterSplashBurst + Mist"
+font_size = 42
+
+[node name="WaterSplashBurst" type="CPUParticles3D" parent="WaterSplashBurstStation" unique_id=1514641515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+cast_shadow = 0
+amount = 24
+lifetime = 0.68
+explosiveness = 0.88
+mesh = SubResource("QuadMesh_watersplash")
+emission_shape = 1
+emission_sphere_radius = 0.22
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 42.0
+gravity = Vector3(0, -18, 0)
+initial_velocity_min = 4.5
+initial_velocity_max = 8.5
+scale_amount_curve = SubResource("Curve_splash_scale")
+color_ramp = SubResource("Gradient_splash_fade")
+
+[node name="WaterSplashMist" type="CPUParticles3D" parent="WaterSplashBurstStation" unique_id=146810440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+cast_shadow = 0
+amount = 14
+lifetime = 0.65
+explosiveness = 0.85
+mesh = SubResource("QuadMesh_watermist")
+emission_shape = 1
+emission_sphere_radius = 0.32
+direction = Vector3(0, 1, 0)
+spread = 58.0
+gravity = Vector3(0, -1.2, 0)
+initial_velocity_min = 1.2
+initial_velocity_max = 2.8
+scale_amount_curve = SubResource("Curve_mist_scale")
+color_ramp = SubResource("Gradient_mist_fade")
+
+[node name="WaterSplashRingStation" type="Node3D" parent="." unique_id=1546248798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="WaterSplashRingStation" unique_id=478071377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="WaterSplashRingStation" unique_id=1396883879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "WaterSplashRing"
+font_size = 42
+
+[node name="WaterSplashRing" type="CPUParticles3D" parent="WaterSplashRingStation" unique_id=731871410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+cast_shadow = 0
+amount = 5
+lifetime = 0.78
+mesh = SubResource("PlaneMesh_waterspray")
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_amount_curve = SubResource("Curve_ripple_scale")
+color_ramp = SubResource("Gradient_splash_fade")
+
+[node name="WaterWakeSprayStation" type="Node3D" parent="." unique_id=1565622093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="WaterWakeSprayStation" unique_id=817524706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="WaterWakeSprayStation" unique_id=2060593478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "WaterWakeSpray"
+font_size = 42
+
+[node name="WaterWakeSpray" type="CPUParticles3D" parent="WaterWakeSprayStation" unique_id=846069149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+cast_shadow = 0
+amount = 20
+lifetime = 0.42
+mesh = SubResource("QuadMesh_watersplash")
+emission_shape = 1
+emission_sphere_radius = 0.28
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 55.0
+gravity = Vector3(0, -18, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 6.5
+scale_amount_curve = SubResource("Curve_splash_scale")
+color_ramp = SubResource("Gradient_splash_fade")
+
+[node name="RailSparksStation" type="Node3D" parent="." unique_id=1235618186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="RailSparksStation" unique_id=1130900616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="RailSparksStation" unique_id=1352004370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "RailSparks"
+font_size = 42
+
+[node name="RailSparks" type="CPUParticles3D" parent="RailSparksStation" unique_id=2142150250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+cast_shadow = 0
+amount = 28
+lifetime = 0.35
+mesh = SubResource("QuadMesh_railspark")
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0.4)
+spread = 50.0
+gravity = Vector3(0, -14, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+scale_amount_curve = SubResource("Curve_railspark_scale")
+color_ramp = SubResource("Gradient_railspark_color")
+
+[node name="RailGlowStation" type="Node3D" parent="." unique_id=791142546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="RailGlowStation" unique_id=1729929063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="RailGlowStation" unique_id=1847024509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "RailGlow"
+font_size = 42
+
+[node name="RailGlow" type="CPUParticles3D" parent="RailGlowStation" unique_id=631868176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+cast_shadow = 0
+amount = 16
+lifetime = 0.28
+mesh = SubResource("QuadMesh_railglow")
+direction = Vector3(0, 1, 0)
+spread = 35.0
+gravity = Vector3(0, 0.5, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+color_ramp = SubResource("Gradient_railglow_color")
+
+[node name="RingSparkleStation" type="Node3D" parent="." unique_id=826963979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="RingSparkleStation" unique_id=1916508809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="RingSparkleStation" unique_id=311101449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "RingSparkle"
+font_size = 42
+
+[node name="RingSparkle" type="CPUParticles3D" parent="RingSparkleStation" unique_id=959462854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+cast_shadow = 0
+amount = 18
+lifetime = 0.55
+explosiveness = 1.0
+lifetime_randomness = 0.5
+mesh = SubResource("QuadMesh_ringsparkle")
+emission_shape = 1
+emission_sphere_radius = 0.7
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 1.2, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 2.4
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+scale_amount_curve = SubResource("Curve_ringsparkle")
+color_ramp = SubResource("Gradient_ringsparkle")
+
+[node name="InvincibilityStation" type="Node3D" parent="." unique_id=607924165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="InvincibilityStation" unique_id=62543775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="InvincibilityStation" unique_id=1917486329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "InvincibilityStars"
+font_size = 42
+
+[node name="InvincibilityStars" type="CPUParticles3D" parent="InvincibilityStation" unique_id=2016007758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+cast_shadow = 0
+amount = 48
+preprocess = 2.0
+randomness = 1.0
+lifetime_randomness = 0.5
+mesh = SubResource("QuadMesh_invinc")
+emission_shape = 1
+emission_sphere_radius = 0.95
+gravity = Vector3(0, 1, 0)
+angular_velocity_max = 720.0
+radial_accel_min = -5.0
+radial_accel_max = 5.0
+scale_amount_curve = SubResource("Curve_ringsparkle")
+
+[node name="ShieldStation" type="Node3D" parent="." unique_id=128881452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="ShieldStation" unique_id=511990355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="ShieldStation" unique_id=1677666824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "Shield"
+font_size = 42
+
+[node name="Shield" type="MeshInstance3D" parent="ShieldStation" unique_id=900637237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+material_override = SubResource("ShaderMaterial_shield")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_fx")
+
+[node name="MagnetShieldStation" type="Node3D" parent="." unique_id=1226907115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="MagnetShieldStation" unique_id=1692391457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="MagnetShieldStation" unique_id=556233149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "MagnetShield"
+font_size = 42
+
+[node name="MagnetShield" type="MeshInstance3D" parent="MagnetShieldStation" unique_id=715632748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+material_override = SubResource("ShaderMaterial_magnet")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_fx")
+
+[node name="AirKickStation" type="Node3D" parent="." unique_id=311578038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="AirKickStation" unique_id=945509627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="AirKickStation" unique_id=2142543125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "AirKick"
+font_size = 42
+
+[node name="AirKick" type="MeshInstance3D" parent="AirKickStation" unique_id=1930166268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_airkick")
+surface_material_override/0 = SubResource("ShaderMaterial_airkick")
+
+[node name="WaterSurfaceStation" type="Node3D" parent="." unique_id=874753749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="WaterSurfaceStation" unique_id=1545001523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="WaterSurfaceStation" unique_id=1629611402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "WaterSurface"
+font_size = 42
+
+[node name="WaterSurface" type="MeshInstance3D" parent="WaterSurfaceStation" unique_id=1589214147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+material_override = SubResource("ShaderMaterial_water")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_watertile")
+
+[node name="ItemBoxExplosionStation" type="Node3D" parent="." unique_id=1716397573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 3.5)
+
+[node name="Pedestal" type="MeshInstance3D" parent="ItemBoxExplosionStation" unique_id=856269419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="ItemBoxExplosionStation" unique_id=1567269782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "ItemBoxExplosion"
+font_size = 42
+
+[node name="ExplosionFire" type="CPUParticles3D" parent="ItemBoxExplosionStation" unique_id=2102184070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+cast_shadow = 0
+amount = 14
+lifetime = 0.55
+explosiveness = 0.9
+mesh = SubResource("QuadMesh_fire")
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 1.5, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+scale_amount_curve = SubResource("Curve_fire")
+color_ramp = SubResource("Gradient_fire")
+
+[node name="ExplosionSmoke" type="CPUParticles3D" parent="ItemBoxExplosionStation" unique_id=1029772654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+cast_shadow = 0
+amount = 12
+lifetime = 0.85
+explosiveness = 0.85
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 1
+emission_sphere_radius = 0.45
+direction = Vector3(0, 1, 0)
+spread = 60.0
+gravity = Vector3(0, 0.2, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.2
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+damping_min = 0.2
+damping_max = 0.5
+scale_amount_min = 1.2
+scale_amount_max = 2.2
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="ExplosionDust" type="CPUParticles3D" parent="ItemBoxExplosionStation" unique_id=323838612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+cast_shadow = 0
+lifetime = 0.8
+explosiveness = 0.85
+mesh = SubResource("QuadMesh_dust")
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 90.0
+gravity = Vector3(0, -0.05, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 1.6
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+damping_min = 0.5
+damping_max = 1.2
+scale_amount_max = 1.8
+color_ramp = SubResource("Gradient_dust")
+
+[node name="ExplosionFlash" type="CPUParticles3D" parent="ItemBoxExplosionStation" unique_id=636581829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+cast_shadow = 0
+amount = 2
+lifetime = 0.45
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_flash")
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -20.0
+angular_velocity_max = 20.0
+scale_amount_min = 1.5
+scale_amount_max = 2.2
+color_ramp = SubResource("Gradient_flash")
+
+[node name="FootstepDustStation" type="Node3D" parent="." unique_id=56888172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 10)
+
+[node name="Pedestal" type="MeshInstance3D" parent="FootstepDustStation" unique_id=1761623973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="FootstepDustStation" unique_id=421640473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "FootstepDust"
+font_size = 42
+
+[node name="FootstepDust" type="CPUParticles3D" parent="FootstepDustStation" unique_id=869524268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+cast_shadow = 0
+amount = 6
+lifetime = 0.44
+explosiveness = 0.88
+mesh = SubResource("QuadMesh_dust")
+emission_shape = 1
+emission_sphere_radius = 0.14
+direction = Vector3(0, 0.65, 0.55)
+spread = 52.0
+gravity = Vector3(0, 0.35, 0)
+initial_velocity_min = 0.55
+initial_velocity_max = 1.45
+angular_velocity_min = -65.0
+angular_velocity_max = 65.0
+damping_min = 2.0
+damping_max = 3.6
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.35
+scale_amount_max = 0.72
+scale_amount_curve = SubResource("Curve_footstep_scale")
+color_ramp = SubResource("Gradient_dust")
+
+[node name="LandDustStation" type="Node3D" parent="." unique_id=1347059091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="Pedestal" type="MeshInstance3D" parent="LandDustStation" unique_id=720396769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="LandDustStation" unique_id=1411695007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "LandDust"
+font_size = 42
+
+[node name="LandDust" type="CPUParticles3D" parent="LandDustStation" unique_id=1957234668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+cast_shadow = 0
+amount = 16
+lifetime = 0.56
+explosiveness = 0.94
+mesh = SubResource("QuadMesh_dust")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.06
+emission_ring_radius = 0.34
+emission_ring_inner_radius = 0.14
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0.28, 0)
+spread = 180.0
+flatness = 0.88
+gravity = Vector3(0, 0.22, 0)
+initial_velocity_min = 1.4
+initial_velocity_max = 2.8
+angular_velocity_min = -55.0
+angular_velocity_max = 55.0
+damping_min = 2.4
+damping_max = 4.2
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.48
+scale_amount_max = 0.92
+scale_amount_curve = SubResource("Curve_footstep_scale")
+color_ramp = SubResource("Gradient_dust")
+
+[node name="SkidDustStation" type="Node3D" parent="." unique_id=1012278269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10)
+
+[node name="Pedestal" type="MeshInstance3D" parent="SkidDustStation" unique_id=1739217332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Label3D" type="Label3D" parent="SkidDustStation" unique_id=451080053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.45)
+billboard = 1
+text = "SkidDust"
+font_size = 42
+
+[node name="SkidDust" type="CPUParticles3D" parent="SkidDustStation" unique_id=1939592623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+cast_shadow = 0
+amount = 16
+lifetime = 0.44
+mesh = SubResource("QuadMesh_dust")
+emission_shape = 1
+emission_sphere_radius = 0.18
+direction = Vector3(0, 0.85, 0)
+spread = 68.0
+gravity = Vector3(0, 0.45, 0)
+initial_velocity_min = 0.65
+initial_velocity_max = 1.65
+angular_velocity_min = -75.0
+angular_velocity_max = 75.0
+damping_min = 1.8
+damping_max = 3.2
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.45
+scale_amount_max = 0.9
+scale_amount_curve = SubResource("Curve_footstep_scale")
+color_ramp = SubResource("Gradient_dust")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Characterabilities" format=3 uid="uid://bd5hrqvlssulu"]
+
+[ext_resource type="Script" uid="uid://nmxgkwfrrra4" path="res://scripts/player/Abilities.gd" id="1_abil"]
+
+[resource]
+script = ExtResource("1_abil")
+CanHomingAttack = false
+CanAirDash = false
+CanFly = true
+CanSuperTransform = true

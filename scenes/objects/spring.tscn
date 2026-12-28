@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bq7n6gxtq5t8t"]
 
-[ext_resource type="Script" uid="uid://cnaejcor1sb54" path="res://scripts/objects/spring.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://daiybur1rptvs" path="res://assets/models/spring/cmn_obj_springred_dif_SD.png" id="2_2h5a8"]
+[ext_resource type="Script" uid="uid://cnaejcor1sb54" path="res://scripts/objects/Spring.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ttoyk1npm65s" path="res://assets/models/spring/Cmnobjspringreddifsd.png" id="2_2h5a8"]
 
 [sub_resource type="Animation" id="Animation_bounce"]
 resource_name = "Bounce"
@@ -42,6 +42,13 @@ _data = {
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sfmc"]
 albedo_texture = ExtResource("2_2h5a8")
+metallic = 0.25
+metallic_specular = 0.8
+roughness = 0.26
+clearcoat_enabled = true
+clearcoat = 0.4
+clearcoat_roughness = 0.12
+texture_filter = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1pjw"]
 resource_name = "cmn_obj_springred_dif_SD"
@@ -84,6 +91,13 @@ shadow_mesh = SubResource("ArrayMesh_lyfbj")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h8dp2"]
 albedo_texture = ExtResource("2_2h5a8")
+metallic = 0.25
+metallic_specular = 0.8
+roughness = 0.26
+clearcoat_enabled = true
+clearcoat = 0.4
+clearcoat_roughness = 0.12
+texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_65o1g"]
 _surfaces = [{
@@ -121,6 +135,7 @@ shadow_mesh = SubResource("ArrayMesh_65o1g")
 
 [node name="Spring" type="Node3D" unique_id=1597723878 groups=["DSE_Object"]]
 script = ExtResource("1_script")
+HomingTarget = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1373067306]
 libraries/ = SubResource("AnimationLibrary_spring")

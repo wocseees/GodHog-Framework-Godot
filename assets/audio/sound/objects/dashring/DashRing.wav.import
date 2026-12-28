@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cvyo0e27u1xl7"
-path="res://.godot/imported/DashRing.wav-5cff05407261d6b6ca3e9d6c822479d9.sample"
+uid="uid://pkukke05soj6"
+path="res://.godot/imported/Dashring.wav-7131468191bb523f0a61e4134bd01341.sample"
 
 [deps]
 
-source_file="res://assets/audio/sound/objects/dashring/DashRing.wav"
-dest_files=["res://.godot/imported/DashRing.wav-5cff05407261d6b6ca3e9d6c822479d9.sample"]
+source_file="res://assets/audio/sound/objects/dashring/Dashring.wav"
+dest_files=["res://.godot/imported/Dashring.wav-7131468191bb523f0a61e4134bd01341.sample"]
 
 [params]
 

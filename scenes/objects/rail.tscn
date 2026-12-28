@@ -2,6 +2,12 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rail"]
 albedo_color = Color(0.48439807, 0.4843982, 0.48439795, 1)
+metallic = 0.85
+metallic_specular = 0.9
+roughness = 0.2
+clearcoat_enabled = true
+clearcoat = 0.35
+clearcoat_roughness = 0.12
 
 [sub_resource type="BoxMesh" id="BoxMesh_rail"]
 size = Vector3(0.4, 0.4, 4)

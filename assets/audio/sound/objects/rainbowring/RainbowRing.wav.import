@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dcdd8br5u5ipe"
-path="res://.godot/imported/RainbowRing.wav-7f171d2700428110671a4e4908bbdfc5.sample"
+uid="uid://cs275osh33xsa"
+path="res://.godot/imported/Rainbowring.wav-11a7cd3c7898aaadabcade844347a4e2.sample"
 
 [deps]
 
-source_file="res://assets/audio/sound/objects/rainbowring/RainbowRing.wav"
-dest_files=["res://.godot/imported/RainbowRing.wav-7f171d2700428110671a4e4908bbdfc5.sample"]
+source_file="res://assets/audio/sound/objects/rainbowring/Rainbowring.wav"
+dest_files=["res://.godot/imported/Rainbowring.wav-11a7cd3c7898aaadabcade844347a4e2.sample"]
 
 [params]
 

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/stage/Apotosgrass.png" id="1_grass"]
+
+[resource]
+albedo_color = Color(0.95, 0.98, 0.95, 1)
+albedo_texture = ExtResource("1_grass")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.18, 0.18, 0.18)
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 5

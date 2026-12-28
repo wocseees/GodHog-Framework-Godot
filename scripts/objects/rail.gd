@@ -1,517 +1,751 @@
-class_name PlayerRail
+class_name Playerrail
 
-# linear interpolation
-static func _lerp(x: float, y: float, z: float) -> float:
-	return x + (y - x) * z
+static var RegionQuery: PhysicsShapeQueryParameters3D = null
+static var RegionSphere: SphereShape3D = null
 
-# get rail transform
-static func _get_rail_transform(rail_node) -> Transform3D:
-	if rail_node is Path3D:
-		return rail_node.global_transform
+static func Lerp(X: float, Y: float, Z: float) -> float:
+	return X + (Y - X) * Z
 
-	for child in rail_node.get_children():
-		if child is CollisionShape3D:
-			return child.global_transform
+static func Resolverailnode(LocalNode):
+	if not is_instance_valid(LocalNode):
+		return null
+	if LocalNode is Path3D:
+		return LocalNode
+	if LocalNode.has_meta("rail_path"):
+		var Rp = LocalNode.get_meta("rail_path")
+		if is_instance_valid(Rp) and Rp is Path3D:
+			return Rp
+	var Parent = LocalNode.get_parent()
+	if is_instance_valid(Parent) and Parent is Path3D:
+		return Parent
+	return LocalNode
 
-	if rail_node is VisualInstance3D:
-		var aabb = rail_node.get_aabb()
-		return rail_node.global_transform * Transform3D(Basis.IDENTITY, aabb.get_center())
-	for child in rail_node.get_children():
-		if child is VisualInstance3D:
-			var aabb = child.get_aabb()
-			return child.global_transform * Transform3D(Basis.IDENTITY, aabb.get_center())
+static func Isvalidpathrail(LocalNode) -> bool:
+	return is_instance_valid(LocalNode) and LocalNode is Path3D and LocalNode.curve != null and LocalNode.curve.point_count >= 2 and LocalNode.curve.get_baked_length() > 0.01
 
-	return rail_node.global_transform
+static func Pathscale(PathNode: Path3D) -> float:
+	var Sx: float = PathNode.global_basis.x.length()
+	var Sy: float = PathNode.global_basis.y.length()
+	var Sz: float = PathNode.global_basis.z.length()
+	return maxf((Sx + Sy + Sz) / 3.0, 0.001)
 
-# get rail size
-static func _get_rail_size(rail_node) -> Vector3:
-	for child in rail_node.get_children():
-		if child is CollisionShape3D:
-			if child.shape is BoxShape3D:
-				return child.shape.size
-			elif child.shape is CylinderShape3D:
-				return Vector3(child.shape.radius * 2, child.shape.height, child.shape.radius * 2)
-			elif child.shape is CapsuleShape3D:
-				return Vector3(child.shape.radius * 2, child.shape.height, child.shape.radius * 2)
-			elif child.shape is SphereShape3D:
-				return Vector3(child.shape.radius * 2, child.shape.radius * 2, child.shape.radius * 2)
+static func Pathworldframe(PathNode: Path3D, Offset: float) -> Dictionary:
+	if PathNode.has_method("Sampleworldframe"):
+		return PathNode.Sampleworldframe(Offset)
+	var PathCurve: Curve3D = PathNode.curve
+	var BakedLen: float = PathCurve.get_baked_length()
+	var SOff: float = fposmod(Offset, BakedLen) if PathCurve.closed else clampf(Offset, 0.0, BakedLen)
+	var LocalXf: Transform3D = PathCurve.sample_baked_with_rotation(SOff, true, true)
+	var WorldCenter: Vector3 = PathNode.to_global(LocalXf.origin)
+	var WorldBasis: Basis = (PathNode.global_basis * LocalXf.basis).orthonormalized()
+	if not WorldBasis.is_finite():
+		WorldBasis = PathNode.global_basis.orthonormalized()
+	var WorldFwd: Vector3 = -WorldBasis.z.normalized()
+	var WorldUp: Vector3 = WorldBasis.y.normalized()
+	var WorldRight: Vector3 = WorldBasis.x.normalized()
+	var TopOff: float = 0.2 * PathNode.global_basis.y.length()
+	return {
+		"origin": WorldCenter + WorldUp * TopOff,
+		"center": WorldCenter,
+		"forward": WorldFwd,
+		"up": WorldUp,
+		"right": WorldRight
+	}
 
-	if rail_node is VisualInstance3D:
-		return rail_node.get_aabb().size
-	for child in rail_node.get_children():
-		if child is VisualInstance3D:
-			return child.get_aabb().size
+static func Railtransform(RailNode) -> Transform3D:
+	if not is_instance_valid(RailNode):
+		return Transform3D.IDENTITY
+	if RailNode is Path3D:
+		return RailNode.global_transform
 
-	if rail_node.has_meta("size"):
-		return rail_node.get_meta("size")
+	for Child in RailNode.get_children():
+		if Child is CollisionShape3D:
+			return Child.global_transform
+
+	if RailNode is VisualInstance3D:
+		var Aabb = RailNode.get_aabb()
+		return RailNode.global_transform * Transform3D(Basis.IDENTITY, Aabb.get_center())
+	for Child in RailNode.get_children():
+		if Child is VisualInstance3D:
+			var Aabb = Child.get_aabb()
+			return Child.global_transform * Transform3D(Basis.IDENTITY, Aabb.get_center())
+
+	return RailNode.global_transform
+
+static func Railsize(RailNode) -> Vector3:
+	if not is_instance_valid(RailNode):
+		return Vector3.ONE
+	for Child in RailNode.get_children():
+		if Child is CollisionShape3D:
+			if Child.shape is BoxShape3D:
+				return Child.shape.size
+			elif Child.shape is CylinderShape3D:
+				return Vector3(Child.shape.radius * 2.0, Child.shape.height, Child.shape.radius * 2.0)
+			elif Child.shape is CapsuleShape3D:
+				return Vector3(Child.shape.radius * 2.0, Child.shape.height, Child.shape.radius * 2.0)
+			elif Child.shape is SphereShape3D:
+				return Vector3(Child.shape.radius * 2.0, Child.shape.radius * 2.0, Child.shape.radius * 2.0)
+
+	if RailNode is VisualInstance3D:
+		return RailNode.get_aabb().size
+	for Child in RailNode.get_children():
+		if Child is VisualInstance3D:
+			return Child.get_aabb().size
+
+	if RailNode.has_meta("size"):
+		return RailNode.get_meta("size")
 	return Vector3.ONE
 
-# initialize rail system
-static func Initialize(player):
-	player.rail_cons = []
+static func Initialize(Player) -> void:
+	Player.RailCons = []
 
-# cleanup rail system
-static func Quit(player):
-	player.rail_cons = []
+static func Quit(Player) -> void:
+	Player.RailCons = []
 
-# get rails in region
-static func GetRailsInRegion(player, center: Vector3, radius: float) -> Array:
-	var hit_rails: Array = []
+static func Railsinregion(Player, Center: Vector3, Radius: float) -> Array:
+	var HitRails: Array = []
 
-	var space_state = player.get_world_3d().direct_space_state
-	var query = PhysicsShapeQueryParameters3D.new()
-	var shape = SphereShape3D.new()
-	shape.radius = radius
-	query.set_shape(shape)
-	query.transform = Transform3D(Basis.IDENTITY, center)
-	query.collision_mask = 4
-	query.collide_with_areas = true
-	query.collide_with_bodies = true
-	var results = space_state.intersect_shape(query)
-	for res in results:
-		hit_rails.append(res.collider)
+	var SpaceState: PhysicsDirectSpaceState3D = Player.get_world_3d().direct_space_state
+	if SpaceState:
+		if RegionQuery == null:
+			RegionQuery = PhysicsShapeQueryParameters3D.new()
+			RegionSphere = SphereShape3D.new()
+			RegionQuery.collision_mask = 4
+			RegionQuery.collide_with_areas = true
+			RegionQuery.collide_with_bodies = true
+		RegionSphere.radius = Radius
+		RegionQuery.set_shape(RegionSphere)
+		RegionQuery.transform = Transform3D(Basis.IDENTITY, Center)
+		var Results = SpaceState.intersect_shape(RegionQuery)
+		for Res in Results:
+			var Resolved = Resolverailnode(Res.collider)
+			if is_instance_valid(Resolved) and not HitRails.has(Resolved):
+				HitRails.append(Resolved)
 
-	var rails_in_group = player.get_tree().get_nodes_in_group("Rails")
-	for node in rails_in_group:
-		if node in hit_rails:
+	var RailsInGroup = Player.get_tree().get_nodes_in_group("Rails")
+	for LocalNode in RailsInGroup:
+		var Resolved = Resolverailnode(LocalNode)
+		if not is_instance_valid(Resolved) or HitRails.has(Resolved):
 			continue
-		var r_size = _get_rail_size(node)
-		var r_transform = _get_rail_transform(node)
+		if Isvalidpathrail(Resolved):
+			var LocalCenter: Vector3 = Resolved.to_local(Center)
+			var ClosestLocal: Vector3 = Resolved.curve.get_closest_point(LocalCenter)
+			var ClosestWorld: Vector3 = Resolved.to_global(ClosestLocal)
+			var Pad: float = Resolved.Topoffset() if Resolved.has_method("Topoffset") else 0.2
+			if Center.distance_to(ClosestWorld) <= Radius + Pad:
+				HitRails.append(Resolved)
+		elif not (Resolved is Path3D):
+			if Resolved is Node3D and Resolved.global_position.distance_squared_to(Center) > 400.0:
+				continue
+			var RSize: Vector3 = Railsize(Resolved)
+			var RTransform: Transform3D = Railtransform(Resolved)
+			if Collisionhelpers.Testsphererotatedbox(Center, Radius, RTransform, RSize):
+				HitRails.append(Resolved)
 
-		if node is Path3D:
-			var local_center = node.to_local(center)
-			var closest = node.curve.get_closest_point(local_center)
-			if local_center.distance_to(closest) <= (radius / player.p.scale):
-				hit_rails.append(node)
-		elif CollisionHelpers.TestSphereRotatedBox(center, radius, r_transform, r_size):
-			hit_rails.append(node)
+	return HitRails
 
-	if hit_rails.size() == 0 and rails_in_group.size() > 0:
-		pass
+static func Touchingrail(Player):
+	var Radius: float = Player.P.rad * 2.0 * Player.P.scale
+	var Center: Vector3 = Player.Pos + Player.Upvec() * (Player.P.height * 0.5 * Player.P.scale)
+	var Rails = Railsinregion(Player, Center, Radius)
+	var BestRail = null
+	var BestDistSq: float = INF
+	for V in Rails:
+		if Isvalidpathrail(V):
+			var ClosestWorld: Vector3 = V.to_global(V.curve.get_closest_point(V.to_local(Center)))
+			var Pad: float = V.Topoffset() if V.has_method("Topoffset") else 0.2
+			var DSq: float = Center.distance_squared_to(ClosestWorld)
+			if DSq <= (Radius + Pad) * (Radius + Pad) and DSq < BestDistSq:
+				BestDistSq = DSq
+				BestRail = V
+		elif not (V is Path3D):
+			var Size: Vector3 = Railsize(V)
+			var Rt: Transform3D = Railtransform(V)
+			if Collisionhelpers.Testsphererotatedbox(Center, Radius, Rt, Size):
+				var DSq: float = Center.distance_squared_to(Rt.origin)
+				if DSq < BestDistSq:
+					BestDistSq = DSq
+					BestRail = V
+	return BestRail
 
-	return hit_rails
+static func Getangle(Player):
+	if Player.Rail != null and is_instance_valid(Player.Rail):
+		if Isvalidpathrail(Player.Rail):
+			var Frame: Dictionary = Pathworldframe(Player.Rail, Player.RailPathOffset)
+			var Fwd: Vector3 = Frame.forward
+			var Up: Vector3 = Frame.up
+			var Right: Vector3 = Frame.right
+			var PathBasis: Basis = Basis(Right, Up, -Fwd).orthonormalized()
+			if Player.RailDir < 0.0:
+				PathBasis = (PathBasis * Basis(Vector3.UP, PI)).orthonormalized()
+			return Player.Anglefromrbx(PathBasis)
 
-# get touching rail
-static func GetTouchingRail(player):
-	var radius: float = player.p.rad * 2.0 * player.p.scale
-	var center: Vector3 = player.pos + player.GetUp() * (player.p.height * 0.5 * player.p.scale)
-	var rails = GetRailsInRegion(player, center, radius)
-	var hit = null
-	for v in rails:
-		var size = _get_rail_size(v)
-		if v is Path3D:
-			hit = v
-			break
-		if CollisionHelpers.TestSphereRotatedBox(center, radius, _get_rail_transform(v), size):
-			hit = v
-			break
-	return hit
+		var RailT: Transform3D = Railtransform(Player.Rail)
+		var LocalBasis: Basis = RailT.basis.orthonormalized()
+		if Player.RailDir < 0.0:
+			LocalBasis = LocalBasis * Basis(Vector3.UP, PI)
+		return Player.Anglefromrbx(LocalBasis)
+	return Player.Ang
 
-# get rail angle
-static func GetAngle(player):
-	if player.rail != null:
-		if player.rail is Path3D:
-			var curve = player.rail.curve
-			var local_pos = player.rail.to_local(player.pos)
-			var offset = curve.get_closest_offset(local_pos)
+static func Position(Player) -> Vector3:
+	if not is_instance_valid(Player.Rail):
+		return Player.Pos
+	if Isvalidpathrail(Player.Rail):
+		var Frame: Dictionary = Pathworldframe(Player.Rail, Player.RailPathOffset)
+		return Frame.origin
 
-			var tangent: Vector3
-			if offset + 0.1 < curve.get_baked_length():
-				tangent = (curve.sample_baked(offset + 0.1) - curve.sample_baked(offset)).normalized()
-			else:
-				tangent = (curve.sample_baked(offset) - curve.sample_baked(offset - 0.1)).normalized()
+	var RailT: Transform3D = Railtransform(Player.Rail)
+	var Size: Vector3 = Railsize(Player.Rail)
+	var LocalPos: Vector3 = RailT.affine_inverse() * Player.Pos
+	return RailT * Vector3(0.0, Size.y / 2.0, LocalPos.z)
 
-			var up = curve.sample_baked_up_vector(offset, true)
-			if up.length() < 0.01:
-				up = Vector3.UP
+static func Raillookat(Rail, WorldPos: Vector3) -> Vector3:
+	if Isvalidpathrail(Rail):
+		var Off: float = Rail.curve.get_closest_offset(Rail.to_local(WorldPos))
+		var Frame: Dictionary = Pathworldframe(Rail, Off)
+		return Frame.forward
+	var RailT: Transform3D = Railtransform(Rail)
+	return -RailT.basis.z.normalized()
 
-			var path_basis = Basis.looking_at(tangent, up)
-			if player.rail_dir < 0:
-				path_basis = path_basis * Basis(Vector3.UP, PI)
-			return player.AngleFromRbx(path_basis)
+static func Railrightat(Rail, WorldPos: Vector3) -> Vector3:
+	if Isvalidpathrail(Rail):
+		var Off: float = Rail.curve.get_closest_offset(Rail.to_local(WorldPos))
+		var Frame: Dictionary = Pathworldframe(Rail, Off)
+		return Frame.right
+	var RailT: Transform3D = Railtransform(Rail)
+	return RailT.basis.x.normalized()
 
-		var rail_t = _get_rail_transform(player.rail)
-		var basis  = rail_t.basis.orthonormalized()
-		if player.rail_dir < 0:
-			basis = basis * Basis(Vector3.UP, PI)
-		return player.AngleFromRbx(basis)
-	return player.ang
-
-# get position on rail
-static func GetPosition(player) -> Vector3:
-	if player.rail is Path3D:
-		var path_local_pos = player.rail.to_local(player.pos)
-		return player.rail.to_global(player.rail.curve.get_closest_point(path_local_pos))
-
-	var rail_t   = _get_rail_transform(player.rail)
-	var size     = _get_rail_size(player.rail)
-	var local_pos: Vector3 = rail_t.inverse() * player.pos
-	return rail_t * Vector3(0, size.y / 2.0, local_pos.z)
-
-# set player rail
-static func SetRail(player, rail) -> void:
-	if rail != null:
-		if player.rail == rail:
+static func Setrail(Player, Rail, IsSwitch: bool = false) -> void:
+	if Player == null or Player.State == Constants.State.Dead or Player.IsFatalHurt or Player.DeathFreeze:
+		return
+	if Rail != null:
+		Rail = Resolverailnode(Rail)
+		if not is_instance_valid(Rail) or Player.Rail == Rail:
 			return
-		var rail_t = _get_rail_transform(rail)
-		var look: Vector3 = -rail_t.basis.z.normalized()
-		var dir_dot: float = player.GetLook().dot(look)
-		var spd_dot: float = player.ToGlobal(player.spd).dot(look)
-		var rail_dir: float = sign(dir_dot) if dir_dot != 0 else (sign(spd_dot) if spd_dot != 0 else 1.0)
+		var Look: Vector3 = Raillookat(Rail, Player.Pos)
+		var DirDot: float = Player.Heading().dot(Look)
+		var SpdDot: float = Player.Worldvec(Player.Spd).dot(Look)
+		# Use actual travel direction when entering a rail. Facing can lag behind
+		# velocity during a slow landing or a change of rails.
+		var RailDir: float = sign(SpdDot) if absf(SpdDot) > 0.001 else (sign(DirDot) if absf(DirDot) > 0.001 else 1.0)
+		var NewPathOffset: float = 0.0
+		if Isvalidpathrail(Rail):
+			NewPathOffset = Rail.curve.get_closest_offset(Rail.to_local(Player.Pos))
 
-		if player.rail == null:
-			player.ResetObjectState()
-			player.Land()
-			player.state = Constants.State.rail
-			player.rail_debounce    = 15
+		if Player.Rail == null:
+			Player.Disengage()
+			Player.Land()
+			Player.State = Constants.State.Rail
+			Player.RailDebounce = 15
 
-			player.rail             = rail
-			player.rail_dir         = rail_dir
-			player.rail_balance     = 0.0
-			player.rail_tgt_balance = 0.0
-			player.rail_balance_fail= 0.0
-			player.rail_off         = Vector3.ZERO
-			player.rail_trick       = 0.0
-			player.rail_snd         = false
-			player.rail_grace       = null
-			player.rail_bonus_time  = 0
+			Player.Rail = Rail
+			Player.RailDir = RailDir
+			Player.RailPathOffset = NewPathOffset
+			Player.RailBalance = 0.0
+			Player.RailTgtBalance = 0.0
+			Player.RailBalanceFail = 0.0
+			Player.RailOff = Vector3.ZERO
+			Player.RailTrick = 0.0
+			Player.RailSnd = false
+			Player.RailGrace = null
+			Player.RailBonusTime = 0
 
-			var prev_pos: Vector3 = player.pos
-			var prev_spd: Vector3 = player.ToGlobal(player.spd)
-			player.SetAngle(GetAngle(player))
-			player.spd = player.ToLocal(prev_spd) * Vector3(1, 0, 0)
+			var PrevPos: Vector3 = Player.Pos
+			var PrevSpd: Vector3 = Player.Worldvec(Player.Spd)
+			Player.Setangle(Getangle(Player))
+			Player.Spd = Player.Localvec(PrevSpd) * Vector3(1.0, 0.0, 0.0)
+			if Player.Spd.x < 0.0:
+				Player.RailDir = -Player.RailDir
+				Player.Setangle(Getangle(Player))
+				Player.Spd.x = absf(Player.Spd.x)
 
-			var vertical_spd = player.ToLocal(prev_spd).y
-			if vertical_spd < -1.5:
-				player.animation = "RailLand"
-				SoundManager.PlaySound(player, "GrindLand")
+			var VerticalSpd: float = Player.Localvec(PrevSpd).y
+			if VerticalSpd < -1.5:
+				Player.AnimName = "RailLand"
+				Soundmanager.Sound(Player, "GrindLand")
 			else:
-				player.animation = "Rail"
-				if vertical_spd < 0.0:
-					SoundManager.PlaySound(player, "GrindLand")
+				Player.AnimName = "Rail"
+				if VerticalSpd < 0.0:
+					Soundmanager.Sound(Player, "GrindLand")
 
-			player.pos = GetPosition(player)
+			Player.Pos = Position(Player)
+			Player.PrevPos = Player.Pos
 
-			player.rail_switch_lerp = 0.0
-			player.rail_switch_visual_off = prev_pos - player.pos
-			player.rail_switch_visual_off_start = prev_pos - player.pos
-			player.rail_is_switching = false
+			Player.RailSwitchLerp = 0.0
+			Player.RailSwitchVisualOff = PrevPos - Player.Pos
+			Player.RailSwitchVisualOffStart = PrevPos - Player.Pos
+			Player.RailIsSwitching = false
 
-		elif player.rail != rail:
-			var old_t   = _get_rail_transform(player.rail)
-			var dot: float = clamp(old_t.basis.x.normalized().dot(look), -0.999, 0.999)
+		elif Player.Rail != Rail:
+			var OldRight: Vector3 = Railrightat(Player.Rail, Player.Pos)
+			var Dot: float = clampf(OldRight.dot(Look), -0.999, 0.999)
 
-			var prev_pos = player.pos
-			var prev_ang_q = player.ang.get_rotation_quaternion()
+			var PrevPos: Vector3 = Player.Pos
+			var VisualNow: Vector3 = Player.Pos + Player.RailSwitchVisualOff
+			var PrevAngQ: Quaternion = Player.Ang.get_rotation_quaternion()
 
-			player.rail     = rail
-			player.rail_dir = rail_dir
-			var balance: float = asin(dot) * (player.spd.x / 10.0)
-			player.rail_balance     = clamp(player.rail_balance     - balance * 1.625, deg_to_rad(-80), deg_to_rad(80))
-			player.rail_tgt_balance = clamp(player.rail_tgt_balance + balance * 1.125, deg_to_rad(-70), deg_to_rad(70))
+			Player.Rail = Rail
+			Player.RailDir = RailDir
+			Player.RailPathOffset = NewPathOffset
+			var Balance: float = asin(Dot) * (Player.Spd.x / 10.0)
+			Player.RailBalance = clampf(Player.RailBalance - Balance * 1.625, deg_to_rad(-80), deg_to_rad(80))
+			Player.RailTgtBalance = clampf(Player.RailTgtBalance + Balance * 1.125, deg_to_rad(-70), deg_to_rad(70))
 
-			player.SetAngle(GetAngle(player))
-			player.pos = GetPosition(player)
+			Player.Setangle(Getangle(Player))
+			Player.Pos = Position(Player)
 
-			player.rail_switch_pos_from = prev_pos
-			player.rail_switch_pos_to = player.pos
-			player.rail_switch_ang_from = prev_ang_q
-			player.rail_switch_ang_to = player.ang.get_rotation_quaternion()
-			player.rail_switch_lerp = 0.0
-			player.rail_switch_visual_off = prev_pos - player.pos
-			player.rail_switch_visual_off_start = prev_pos - player.pos
-			player.rail_is_switching = true
+			if IsSwitch:
+				Player.PrevPos = Player.Pos
+				Player.RailSwitchPosFrom = PrevPos
+				Player.RailSwitchPosTo = Player.Pos
+				Player.RailSwitchAngFrom = PrevAngQ
+				Player.RailSwitchAngTo = Player.Ang.get_rotation_quaternion()
+				Player.RailSwitchLerp = 0.0
+				Player.RailSwitchVisualOff = VisualNow - Player.Pos
+				Player.RailSwitchVisualOffStart = Player.RailSwitchVisualOff
+				Player.RailIsSwitching = true
+			elif not Player.RailIsSwitching:
+				Player.RailSwitchVisualOff = (PrevPos - Player.Pos) + Player.RailSwitchVisualOff
+				Player.RailSwitchVisualOffStart = Player.RailSwitchVisualOff
+				Player.PrevPos = Player.Pos
 		else:
 			return
 
-		if rail.get_parent() and rail.get_parent().has_node("Balance"):
-			player.rail_do_balance = rail.get_parent().get_node("Balance").value
+		if Rail is Railpath:
+			Player.RailDoBalance = Rail.DoBalance
+		elif Rail.get_parent() and Rail.get_parent().has_node("Balance"):
+			Player.RailDoBalance = Rail.get_parent().get_node("Balance").value
 		else:
-			player.rail_do_balance = false
+			Player.RailDoBalance = false
 
-	elif player.rail != null:
-		player.rail         = null
-		player.rail_debounce = 15
-		SoundManager.StopSound(player, "Grind")
+	elif Player.Rail != null:
+		Player.Rail = null
+		Player.RailPathOffset = 0.0
+		Player.RailDebounce = 15
+		Soundmanager.Stopsfx(Player, "Grind")
 
-# check rail collision
-static func CollideRails(player) -> bool:
-	if player.rail_debounce <= 0:
-		var rail = GetTouchingRail(player)
-		if rail != null:
-			SetRail(player, rail)
-	return player.state == Constants.State.rail
-
-# active grind check
-static func GrindActive(player) -> bool:
-	return player.state == Constants.State.rail and player.rail_switch_lerp >= 1.0
-
-# camera stick x
-static func _get_cam_stick_x(player) -> float:
-	if not player.has_node("CameraPivot/SpringArm3D/Camera3D"):
-		return player.input.get("stick_x", 0.0)
-	var cam = player.camera_node
-	var cam_fwd   = Vector3(-cam.global_basis.z.x, 0.0, -cam.global_basis.z.z)
-	var cam_right = Vector3( cam.global_basis.x.x, 0.0,  cam.global_basis.x.z)
-	if cam_fwd.length()   > 0.0: cam_fwd   = cam_fwd.normalized()
-	if cam_right.length() > 0.0: cam_right = cam_right.normalized()
-	var sx: float = player.input.get("stick_x", 0.0)
-	var sy: float = player.input.get("stick_y", 0.0)
-	var world = cam_right * sx + cam_fwd * -sy
-	var pr = player.ang.z
-	pr.y = 0.0
-	if pr.length() > 0.0: pr = pr.normalized()
-	return world.dot(pr)
-
-static func CheckSwitch(player) -> bool:
-	if player.get("rail_switch_cooldown") != null and player.rail_switch_cooldown > 0.0:
+static func Colliderails(Player) -> bool:
+	if Player == null or Player.State == Constants.State.Dead or Player.IsFatalHurt or Player.DeathFreeze:
 		return false
-	var cam_stick: float = _get_cam_stick_x(player)
-	if player.rail != null and abs(cam_stick) > 0.675 and player.spd.x != 0:
-		var dir: float = sign(cam_stick) * sign(player.spd.x) * player.rail_dir
-		var rail_t    = _get_rail_transform(player.rail)
-		var local_pos: Vector3 = rail_t.inverse() * player.pos
-		var along_pos: Vector3 = rail_t * Vector3(0.0, 0.0, local_pos.z)
-		var switch_dir: Vector3 = rail_t.basis.x.normalized() * dir
-		var hit_result = CollisionHelpers.Raycast(
-			player.get_world_3d().direct_space_state,
-			along_pos + switch_dir,
-			switch_dir * 9.0,
+	if Player.RailDebounce <= 0:
+		var Rail = Touchingrail(Player)
+		if Rail != null:
+			Setrail(Player, Rail)
+	return Player.State == Constants.State.Rail
+
+static func Grindactive(Player) -> bool:
+	return Player.State == Constants.State.Rail and Player.RailSwitchLerp >= 1.0
+
+static func Camstickx(Player) -> float:
+	if not Player.has_node("CameraPivot/SpringArm3D/Camera3D"):
+		return Player.AppInput.get("stick_x", 0.0)
+	var Cam = Player.CameraNode
+	if Cam == null:
+		return Player.AppInput.get("stick_x", 0.0)
+	var CamFwd: Vector3 = Vector3(-Cam.global_basis.z.x, 0.0, -Cam.global_basis.z.z)
+	var CamRight: Vector3 = Vector3(Cam.global_basis.x.x, 0.0, Cam.global_basis.x.z)
+	if CamFwd.length() > 0.0:
+		CamFwd = CamFwd.normalized()
+	if CamRight.length() > 0.0:
+		CamRight = CamRight.normalized()
+	var Sx: float = Player.AppInput.get("stick_x", 0.0)
+	var Sy: float = Player.AppInput.get("stick_y", 0.0)
+	var World: Vector3 = CamRight * Sx + CamFwd * -Sy
+	var Pr: Vector3 = Player.Ang.z
+	Pr.y = 0.0
+	if Pr.length() > 0.0:
+		Pr = Pr.normalized()
+	return World.dot(Pr)
+
+static func Findswitchtarget(Player, Origin: Vector3, SwitchDir: Vector3):
+	var SpaceState: PhysicsDirectSpaceState3D = Player.get_world_3d().direct_space_state
+	if SpaceState != null:
+		var HitResult = Collisionhelpers.Raycast(
+			SpaceState,
+			Origin + SwitchDir * 0.85,
+			SwitchDir * 9.0,
 			4,
 			true
 		)
-		if hit_result.has("hit"):
-			var prev_pos: Vector3 = player.pos
-			SetRail(player, hit_result.hit)
-			player.rail_grace = null
-			player.rail_off   = prev_pos - player.pos
-			player.rail_switch_cooldown = 0.15
-			player.reset_anim = true
-			var switch_right: bool = (dir * sign(player.rail_dir)) > 0
-			if switch_right:
-				player.animation = "RailSwitchRight"
+		if HitResult.has("hit") and is_instance_valid(HitResult.hit):
+			var Resolved = Resolverailnode(HitResult.hit)
+			if is_instance_valid(Resolved) and Resolved != Player.Rail:
+				return Resolved
+
+	var BestPath = null
+	var BestLat: float = 9.8
+	var RailsInGroup = Player.get_tree().get_nodes_in_group("Rails")
+	for LocalNode in RailsInGroup:
+		var Resolved = Resolverailnode(LocalNode)
+		if not Isvalidpathrail(Resolved) or Resolved == Player.Rail:
+			continue
+		var ClosestOff: float = Resolved.curve.get_closest_offset(Resolved.to_local(Origin))
+		var Frame: Dictionary = Pathworldframe(Resolved, ClosestOff)
+		var Delta: Vector3 = Frame.center - Origin
+		var Lat: float = Delta.dot(SwitchDir)
+		if Lat < 0.85 or Lat > BestLat:
+			continue
+		var PerpDist: float = (Delta - SwitchDir * Lat).length()
+		if PerpDist <= 2.4:
+			BestLat = Lat
+			BestPath = Resolved
+	return BestPath
+
+static func Checkswitch(Player) -> bool:
+	if Player.RailIsSwitching:
+		return false
+	if Player.get("RailSwitchCooldown") != null and Player.RailSwitchCooldown > 0.0:
+		return false
+	var CamStick: float = Camstickx(Player)
+	if Player.Rail != null and absf(CamStick) > 0.675 and Player.Spd.x != 0.0:
+		var AlongPos: Vector3
+		var SwitchDir: Vector3
+		var SwitchRight: bool
+		if Isvalidpathrail(Player.Rail):
+			var Frame: Dictionary = Pathworldframe(Player.Rail, Player.RailPathOffset)
+			AlongPos = Frame.center
+			var LateralSign: float = sign(CamStick) * sign(Player.Spd.x)
+			SwitchDir = Player.Ang.z.normalized() * LateralSign
+			SwitchRight = LateralSign > 0.0
+		else:
+			var Dir: float = sign(CamStick) * sign(Player.Spd.x) * Player.RailDir
+			var RailT: Transform3D = Railtransform(Player.Rail)
+			var LocalPos: Vector3 = RailT.affine_inverse() * Player.Pos
+			AlongPos = RailT * Vector3(0.0, 0.0, LocalPos.z)
+			SwitchDir = RailT.basis.x.normalized() * Dir
+			SwitchRight = (Dir * sign(Player.RailDir)) > 0.0
+
+		var TargetRail = Findswitchtarget(Player, AlongPos, SwitchDir)
+		if TargetRail != null:
+			var PrevPos: Vector3 = Player.Pos
+			Setrail(Player, TargetRail, true)
+			Player.RailGrace = null
+			Player.RailOff = PrevPos - Player.Pos
+			Player.RailSwitchCooldown = 0.0
+			if SwitchRight:
+				Player.AnimName = "RailSwitchRight"
 			else:
-				player.animation = "RailSwitchLeft"
-			if abs(player.spd.x) >= 8.0:
-				player.GiveScore(200)
+				Player.AnimName = "RailSwitchLeft"
+			Player.ResetAnim = true
+			if absf(Player.Spd.x) >= 8.0:
+				Player.Award(200)
 			return true
 	return false
 
-# check rail trick
-static func CheckTrick(player) -> bool:
-	if (player.spd.x * player.rail_dir) > 0 and player.rail != null:
-		var trick: float
-		if player.rail.has_meta("Trick"):
-			trick = player.rail.get_meta("Trick")
+static func Checktrick(Player) -> bool:
+	if (Player.Spd.x * Player.RailDir) > 0.0 and Player.Rail != null:
+		var Trick: float = 0.0
+		if Player.Rail is Railpath and Player.Rail.TrickPower > 0.0:
+			Trick = Player.Rail.TrickPower
+		elif Player.Rail.has_meta("Trick"):
+			Trick = Player.Rail.get_meta("Trick")
 		else:
 			return false
 
-		trick = min((trick * abs(player.spd.x) / 15.0) - 0.5, 1.0)
-		if trick < 0:
+		Trick = minf((Trick * absf(Player.Spd.x) / 15.0) - 0.5, 1.0)
+		if Trick < 0.0:
 			return false
 
-		player.GiveScore(min(500 + int(floor(trick * 300)) * 10, 3500))
+		Player.Award(mini(500 + int(floor(Trick * 300.0)) * 10, 3500))
 
-		if   trick > 0.675: player.animation = "TrickRail1"
-		elif trick > 0.425: player.animation = "TrickRail2"
-		elif trick > 0.1:   player.animation = "TrickRail3"
-		else:               player.animation = "TrickRail4"
-		player.rail_trick = 0.35 + trick * 1.125
+		if Trick > 0.675:
+			Player.AnimName = "TrickRail1"
+		elif Trick > 0.425:
+			Player.AnimName = "TrickRail2"
+		elif Trick > 0.1:
+			Player.AnimName = "TrickRail3"
+		else:
+			Player.AnimName = "TrickRail4"
+		Player.RailTrick = 0.35 + Trick * 1.125
 
-		SetRail(player, null)
-		player.rail_debounce = 30
-		player.state         = Constants.State.airborne
-		player.flag.air_kick = true
-		if player.spd.x < 0:
-			player.Turn(PI)
-			player.spd *= -1.0
-		player.spd *= (1.0 + player.rail_trick * 0.35)
+		Setrail(Player, null)
+		Player.RailDebounce = 30
+		Player.State = Constants.State.Airborne
+		Player.Flag.air_kick = true
+		if Player.Spd.x < 0.0:
+			Player.Turn(PI)
+			Player.Spd *= -1.0
+		Player.Spd *= (1.0 + Player.RailTrick * 0.35)
 		return true
 	return false
 
-# rail movement
-static func Movement(player) -> bool:
-	if player.rail == null:
+static func Findnextpathrail(Player, EndCenter: Vector3, TravelDir: Vector3, Visited: Array):
+	var SpaceState: PhysicsDirectSpaceState3D = Player.get_world_3d().direct_space_state
+	if SpaceState != null:
+		var HitResult = Collisionhelpers.Raycast(
+			SpaceState,
+			EndCenter + TravelDir * 0.25,
+			TravelDir * 2.25,
+			4,
+			true
+		)
+		if HitResult.has("hit") and is_instance_valid(HitResult.hit):
+			var Resolved = Resolverailnode(HitResult.hit)
+			if is_instance_valid(Resolved) and Resolved != Player.Rail and not Visited.has(Resolved):
+				return Resolved
+
+	var BestNext = null
+	var BestDist: float = 2.0
+	var RailsInGroup = Player.get_tree().get_nodes_in_group("Rails")
+	for LocalNode in RailsInGroup:
+		var Resolved = Resolverailnode(LocalNode)
+		if not Isvalidpathrail(Resolved) or Resolved == Player.Rail or Visited.has(Resolved):
+			continue
+		var Off: float = Resolved.curve.get_closest_offset(Resolved.to_local(EndCenter))
+		var Frame: Dictionary = Pathworldframe(Resolved, Off)
+		var D: float = EndCenter.distance_to(Frame.center)
+		if D < BestDist and (Frame.center - EndCenter).dot(TravelDir) >= -0.25:
+			BestDist = D
+			BestNext = Resolved
+	return BestNext
+
+static func Checkwall(Player, FromPos: Vector3, MoveVec: Vector3) -> Dictionary:
+	if Player == null or Player.SpaceState == null:
+		return {}
+	var Dist: float = MoveVec.length()
+	if Dist <= 0.001:
+		return {}
+	var Dir: Vector3 = MoveVec / Dist
+	var Rad: float = Player.P.rad * Player.P.scale
+	var Hit = Collisionhelpers.Raycast(Player.SpaceState, FromPos, Dir * (Dist + Rad + 0.35), 1, false, true, "rail_wall")
+	if not Hit.has("hit"):
+		return {}
+	var Nor: Vector3 = Hit.normal
+	if absf(Nor.dot(Dir)) < 0.35:
+		return {}
+	return Hit
+
+# Reverse direction and push slightly off the wall normal so grinding never clips through solid walls
+static func Bouncewall(Player, WallHit: Dictionary, PathScale: float = 0.0, BakedLen: float = 0.0) -> void:
+	var Nor: Vector3 = WallHit.normal
+	var Rad: float = Player.P.rad * Player.P.scale
+	Player.Pos = Vector3(WallHit.position.x + Nor.x * (Rad + 0.12), Player.Pos.y, WallHit.position.z + Nor.z * (Rad + 0.12))
+	Player.RailDir = -Player.RailDir
+	var BounceSpd: float = maxf(absf(Player.Spd.x) * 0.75, Player.P.jog_speed)
+	Player.Spd.x = BounceSpd
+	Player.Setangle(Getangle(Player))
+	if PathScale > 0.001 and BakedLen > 0.001:
+		var PushOff: float = (BounceSpd * Player.P.scale * Player.RailDir) / PathScale
+		Player.RailPathOffset = clampf(Player.RailPathOffset + PushOff, 0.0, BakedLen)
+		Player.Pos = Position(Player)
+		Player.Ang = Getangle(Player)
+
+static func Movement(Player) -> bool:
+	if Player.Rail == null or not is_instance_valid(Player.Rail):
+		Setrail(Player, null)
 		return true
 
-	if player.rail is Path3D:
-		var curve = player.rail.curve
-		var local_pos = player.rail.to_local(player.pos)
-		var offset = curve.get_closest_offset(local_pos)
+	var Crouch: bool = bool(Player.get("IsBoosting"))
 
-		var path_weight: float = player.p.weight * 0.45 if player.flag.underwater else player.p.weight
-		var gravity_vec = player.ToLocal(player.gravity)
-		var tangent = curve.sample_baked_with_rotation(offset).basis.z
-		var local_tangent = player.rail.global_transform.basis.inverse() * tangent
-		var gravity_force = gravity_vec.dot(local_tangent) * path_weight
+	var Weight: float = Player.P.weight * 0.45 if Player.Flag.underwater else Player.P.weight
+	var Gravity: float = (Player.Localvec(Player.Gravity) * Weight).x
 
-		player.spd.x += gravity_force
-		player.spd.x *= 0.998
+	if sign(Gravity) == sign(Player.Spd.x):
+		Gravity *= (1.125 + (absf(Player.Spd.x) / 8.0))
+	else:
+		Gravity *= (0.5 / (1.0 + (absf(Player.Spd.x) / 3.5))) * (0.75 if Crouch else 1.0)
 
-		offset += player.spd.x * player.p.scale
+	var Off: float = Player.RailBalance - Player.RailTgtBalance
+	Player.RailTgtBalance *= 0.875
 
-		while true:
-			player.pos = player.rail.to_global(curve.sample_baked(offset))
-			player.SetAngle(GetAngle(player))
+	var DragFactor: float
+	if Player.RailDoBalance:
+		DragFactor = 0.5 + (1.0 - cos(clampf(Off, -PI / 2.0, PI / 2.0))) * 3.125
+	else:
+		DragFactor = 0.95
 
-			if not curve.closed and (offset <= 0 or offset >= curve.get_baked_length()):
-				var rail_t = _get_rail_transform(player.rail)
-				var dir = player.rail_dir * sign(player.spd.x)
-				var ray_start = rail_t.origin
-				var ray_dir = -rail_t.basis.z.normalized() * ((player.rail.curve.get_baked_length() / 2.0) + 1.0) * dir
+	Player.Spd.x += Gravity
+	Player.Spd.x += Player.Spd.x * Player.P.air_resist * (0.675 if Crouch else 0.875) * DragFactor
 
-				var hit_result = CollisionHelpers.Raycast(
-					player.get_world_3d().direct_space_state,
-					ray_start,
-					ray_dir,
-					4,
-					true
-				)
+	if absf(Player.Dotp) > 0.95:
+		Player.Spd.x = maxf(Player.Spd.x, Player.P.jog_speed)
+	else:
+		Player.Spd.x = maxf(Player.Spd.x, Player.P.jog_speed * 0.85)
 
-				if hit_result.has("hit") and hit_result.hit != player.rail:
-					SetRail(player, hit_result.hit)
-					player.rail_is_switching = false
-					player.rail_switch_lerp = 1.0
-				else:
-					player.rail_grace = 1 + int(floor(abs(player.spd.x) / 3.5))
-					break
+	if absf(Player.Spd.x) >= 8.0:
+		Player.RailBonusTime += 1
+		if Player.RailBonusTime >= 60:
+			Player.Award(1000 if (Player.Spd.x < 0.0) else 700)
+			Player.RailBonusTime = 0
+	else:
+		Player.RailBonusTime = maxi(Player.RailBonusTime - 2, 0)
+
+	var StickX: float = Camstickx(Player)
+	if Grindactive(Player) and Player.RailDoBalance:
+		var BalDrag: float = Lerp(cos(Player.RailTgtBalance), 1.0, 0.25)
+		Player.RailBalance *= Lerp(1.0, 0.9675 if Crouch else 0.825, BalDrag)
+
+		var AdjustForce: float
+		if sign(Player.RailBalance) == sign(StickX):
+			AdjustForce = cos(Player.RailBalance) * 1.2125
+		else:
+			AdjustForce = 1.6125 + absf(Player.RailBalance / 1.35)
+		AdjustForce *= 0.8975 if Crouch else 1.0
+
+		Player.RailBalance += StickX * AdjustForce * deg_to_rad(3.5 + absf(Player.Spd.x) / 2.825)
+		if sign(StickX) == sign(Player.RailTgtBalance):
+			var BalOff: float = Player.RailTgtBalance - Player.RailBalance
+			Player.RailBalance += BalOff * absf(StickX) * absf(sin(Player.RailTgtBalance)) * 0.15
+	else:
+		Player.RailBalance = Lerp(Player.RailBalance, StickX * deg_to_rad(35.0), 0.1)
+
+	Player.RailOff *= 0.95
+
+	if absf(Player.RailBalance - Player.RailTgtBalance) >= deg_to_rad(25.0):
+		Player.RailBalanceFail = minf(Player.RailBalanceFail + 0.1, 1.0)
+	else:
+		Player.RailBalanceFail = maxf(Player.RailBalanceFail - 0.04, 0.0)
+
+	var NewSnd: bool = Grindactive(Player)
+	if NewSnd:
+		if not Player.RailSnd:
+			Soundmanager.Sound(Player, "Grind")
+	else:
+		if Player.RailSnd:
+			Soundmanager.Stopsfx(Player, "Grind")
+	Player.RailSnd = NewSnd
+
+	if Player.AnimName == "RailSwitchLeft" or Player.AnimName == "RailSwitchRight":
+		if Player.ResetAnim or (Animationmanager.Currentanim(Player) == Player.AnimName and not Animationmanager.Isclipfinished(Player, 0.02)):
+			pass
+		else:
+			Player.RailSwitchLerp = 1.0
+			Player.RailIsSwitching = false
+			Player.AnimName = "RailCrouch" if Crouch else "Rail"
+			Player.AnimSpeed = Player.Spd.x
+	elif Grindactive(Player) or not Player.RailIsSwitching:
+		if Player.AnimName != "RailLand":
+			if Crouch:
+				Player.AnimName = "RailCrouch"
+				Player.AnimSpeed = Player.Spd.x
+			elif Player.RailBalanceFail >= 0.3 and Player.RailDoBalance:
+				Player.AnimName = "RailBalance"
 			else:
-				break
+				Player.AnimName = "Rail"
+				Player.AnimSpeed = Player.Spd.x
+	else:
+		var LocOff: Vector3 = Player.Angletorbx(Player.Ang).inverse() * Player.RailSwitchVisualOffStart
+		var SwitchX: float = LocOff.x * sign(Player.RailDir)
+		if SwitchX > 0.0:
+			Player.AnimName = "RailSwitchRight"
+		elif SwitchX < 0.0:
+			Player.AnimName = "RailSwitchLeft"
 
-		if player.rail_grace != null:
-			player.rail_grace = max(player.rail_grace - 1, 0)
-			if player.rail_grace <= 0:
-				SetRail(player, null)
+	if Isvalidpathrail(Player.Rail):
+		var PathNode: Path3D = Player.Rail
+		var PathCurve: Curve3D = PathNode.curve
+		var BakedLen: float = PathCurve.get_baked_length()
+		var PathScale: float = Pathscale(PathNode)
+
+		if Player.RailGrace != null:
+			var GraceMoveVec: Vector3 = Player.Worldvec(Player.Spd) * Player.P.scale
+			var GraceWallHit: Dictionary = Checkwall(Player, Player.Pos + Player.Upvec() * (Player.P.height * Player.P.scale), GraceMoveVec)
+			if GraceWallHit.has("hit"):
+				Bouncewall(Player, GraceWallHit)
+				return false
+			Player.Pos += GraceMoveVec
+			Player.RailGrace = max(Player.RailGrace - 1, 0)
+			if Player.RailGrace <= 0:
+				Setrail(Player, null)
 				return true
+			return false
 
-		if not player.rail_snd:
-			SoundManager.PlaySound(player, "Grind")
-			player.rail_snd = true
+		var StepDist: float = (Player.Spd.x * Player.P.scale * Player.RailDir) / PathScale
+		var TravelVec: Vector3 = (Player.Heading() * sign(Player.Spd.x)) * absf(Player.Spd.x * Player.P.scale)
+		var WallHit: Dictionary = Checkwall(Player, Player.Pos + Player.Upvec() * (Player.P.height * Player.P.scale), TravelVec)
+		if WallHit.has("hit"):
+			Bouncewall(Player, WallHit, PathScale, BakedLen)
+			return false
+		Player.RailPathOffset += StepDist
+
+		if PathCurve.closed:
+			Player.RailPathOffset = fposmod(Player.RailPathOffset, BakedLen)
+			Player.Pos = Position(Player)
+			Player.Ang = Getangle(Player)
+			return false
+
+		if Player.RailPathOffset < 0.0 or Player.RailPathOffset > BakedLen:
+			var Overflow: float = -Player.RailPathOffset if Player.RailPathOffset < 0.0 else (Player.RailPathOffset - BakedLen)
+			var EndOff: float = 0.0 if Player.RailPathOffset < 0.0 else BakedLen
+			Player.RailPathOffset = EndOff
+			var EndFrame: Dictionary = Pathworldframe(PathNode, EndOff)
+			Player.Pos = EndFrame.origin
+			Player.Ang = Getangle(Player)
+			var TravelDir: Vector3 = (Player.Heading() * sign(Player.Spd.x)).normalized()
+			var Visited: Array = [Player.Rail]
+			var NextRail = Findnextpathrail(Player, EndFrame.center, TravelDir, Visited)
+			if NextRail != null:
+				Setrail(Player, NextRail, false)
+				if Isvalidpathrail(Player.Rail):
+					var NextScale: float = Pathscale(Player.Rail)
+					var NextLen: float = Player.Rail.curve.get_baked_length()
+					var Extra: float = (Overflow * PathScale * sign(Player.Spd.x) * Player.RailDir) / NextScale
+					Player.RailPathOffset = clampf(Player.RailPathOffset + Extra, 0.0, NextLen)
+					Player.Pos = Position(Player)
+					Player.Ang = Getangle(Player)
+			else:
+				if Checktrick(Player):
+					return true
+				Player.Pos += TravelDir * (Overflow * PathScale)
+				Player.RailGrace = 1 + int(floor(absf(Player.Spd.x) / 3.5))
+		else:
+			Player.Pos = Position(Player)
+			Player.Ang = Getangle(Player)
 
 		return false
 
-	var crouch: bool = player.input.button.get("roll", false)
+	var BoxMoveVec: Vector3 = Player.Worldvec(Player.Spd) * Player.P.scale
+	var BoxWallHit: Dictionary = Checkwall(Player, Player.Pos + Player.Upvec() * (Player.P.height * Player.P.scale), BoxMoveVec)
+	if BoxWallHit.has("hit"):
+		Bouncewall(Player, BoxWallHit)
+		return false
 
-	var weight: float = player.p.weight * 0.45 if player.flag.underwater else player.p.weight
-	var gravity: float = (player.ToLocal(player.gravity) * weight).x
+	Player.Pos += BoxMoveVec
 
-	if sign(gravity) == sign(player.spd.x):
-		gravity *= (1.125 + (abs(player.spd.x) / 8.0))
-	else:
-		gravity *= (0.5 / (1.0 + (abs(player.spd.x) / 3.5))) * (0.75 if crouch else 1.0)
-
-	var off: float = player.rail_balance - player.rail_tgt_balance
-	player.rail_tgt_balance *= 0.875
-
-	var drag_factor: float
-	if player.rail_do_balance:
-		drag_factor = 0.5 + (1.0 - cos(clamp(off, -PI / 2.0, PI / 2.0))) * 3.125
-	else:
-		drag_factor = 0.95
-
-	player.spd.x += gravity
-	player.spd.x += player.spd.x * player.p.air_resist * (0.675 if crouch else 0.875) * drag_factor
-
-	if player.spd.x == 0:
-		player.spd.x = player.p.jog_speed
-	elif abs(player.dotp) > 0.95:
-		player.spd.x = max(abs(player.spd.x), player.p.jog_speed) * sign(player.spd.x)
-
-	if abs(player.spd.x) >= 8.0:
-		player.rail_bonus_time += 1
-		if player.rail_bonus_time >= 60:
-			player.GiveScore(1000 if (player.spd.x < 0) else 700)
-			player.rail_bonus_time = 0
-	else:
-		player.rail_bonus_time = max(player.rail_bonus_time - 2, 0)
-
-	var stick_x: float = _get_cam_stick_x(player)
-	if GrindActive(player) and player.rail_do_balance:
-		var bal_drag: float = _lerp(cos(player.rail_tgt_balance), 1.0, 0.25)
-		player.rail_balance *= _lerp(1.0, 0.9675 if crouch else 0.825, bal_drag)
-
-		var adjust_force: float
-		if sign(player.rail_balance) == sign(stick_x):
-			adjust_force = cos(player.rail_balance) * 1.2125
-		else:
-			adjust_force = 1.6125 + abs(player.rail_balance / 1.35)
-		adjust_force *= 0.8975 if crouch else 1.0
-
-		player.rail_balance += stick_x * adjust_force * deg_to_rad(3.5 + abs(player.spd.x) / 2.825)
-		if sign(stick_x) == sign(player.rail_tgt_balance):
-			var bal_off: float = player.rail_tgt_balance - player.rail_balance
-			player.rail_balance += bal_off * abs(stick_x) * abs(sin(player.rail_tgt_balance)) * 0.15
-	else:
-		player.rail_balance = _lerp(player.rail_balance, stick_x * deg_to_rad(35), 0.1)
-
-	player.pos += player.ToGlobal(player.spd) * player.p.scale
-	player.rail_off *= 0.95
-
-	if abs(player.rail_balance - player.rail_tgt_balance) >= deg_to_rad(25):
-		player.rail_balance_fail = min(player.rail_balance_fail + 0.1,  1.0)
-	else:
-		player.rail_balance_fail = max(player.rail_balance_fail - 0.04, 0.0)
-
-	var new_snd: bool = GrindActive(player)
-	if new_snd:
-		if not player.rail_snd:
-			SoundManager.PlaySound(player, "Grind")
-	else:
-		if player.rail_snd:
-			SoundManager.StopSound(player, "Grind")
-	player.rail_snd = new_snd
-
-	if player.animation == "RailSwitchLeft" or player.animation == "RailSwitchRight":
-		if player.anim_player.is_playing() and player.anim_player.current_animation_position < player.anim_player.current_animation_length - 0.05:
-			pass
-		else:
-			player.animation = "RailCrouch" if crouch else "Rail"
-			player.anim_speed = player.spd.x
-	elif GrindActive(player) or not player.rail_is_switching:
-		if player.animation != "RailLand":
-			if player.rail_balance_fail >= 0.3 and player.rail_do_balance:
-				player.animation = "RailBalance"
-			else:
-				player.animation   = "RailCrouch" if crouch else "Rail"
-				player.anim_speed  = player.spd.x
-	else:
-		var loc_off: Vector3 = player.AngleToRbx(player.ang).inverse() * player.rail_switch_visual_off_start
-		var switch_x: float = loc_off.x * sign(player.rail_dir)
-		if   switch_x > 0: player.animation = "RailSwitchRight"
-		elif switch_x < 0: player.animation = "RailSwitchLeft"
-
-	if player.rail_grace != null:
-		player.rail_grace = max(player.rail_grace - 1, 0)
-		if player.rail_grace <= 0:
-			SetRail(player, null)
+	if Player.RailGrace != null:
+		Player.RailGrace = max(Player.RailGrace - 1, 0)
+		if Player.RailGrace <= 0:
+			Setrail(Player, null)
 			return true
 	else:
-		while true:
-			player.pos = GetPosition(player)
-			player.ang = GetAngle(player)
+		var VisitedBoxRails: Array = [Player.Rail]
+		var BoxSteps: int = 0
+		var MaxBoxSteps: int = 8
 
-			var dir: float = player.rail_dir * sign(player.spd.x)
-			var rail_t     = _get_rail_transform(player.rail)
-			var size       = _get_rail_size(player.rail)
-			var local_pos: Vector3 = rail_t.inverse() * player.pos
+		while BoxSteps < MaxBoxSteps:
+			BoxSteps += 1
+			if not is_instance_valid(Player.Rail):
+				Setrail(Player, null)
+				return true
+			if Isvalidpathrail(Player.Rail):
+				break
 
-			if player.spd.x != 0 and (local_pos.z * -dir) > size.z / 2.0:
-				var ray_start: Vector3 = rail_t.origin
-				var ray_dir: Vector3   = -rail_t.basis.z.normalized() * ((size.z / 2.0) + 1.0) * dir
-				var hit_result = CollisionHelpers.Raycast(
-					player.get_world_3d().direct_space_state,
-					ray_start,
-					ray_dir,
+			Player.Pos = Position(Player)
+			Player.Ang = Getangle(Player)
+
+			var Dir: float = Player.RailDir * sign(Player.Spd.x)
+			var RailT: Transform3D = Railtransform(Player.Rail)
+			var Size: Vector3 = Railsize(Player.Rail)
+			var LocalPos: Vector3 = RailT.affine_inverse() * Player.Pos
+
+			if Player.Spd.x != 0.0 and (LocalPos.z * -Dir) > Size.z / 2.0:
+				var RayStart: Vector3 = RailT.origin
+				var RayDir: Vector3 = -RailT.basis.z.normalized() * ((Size.z / 2.0) + 1.0) * Dir
+				var HitResult = Collisionhelpers.Raycast(
+					Player.get_world_3d().direct_space_state,
+					RayStart,
+					RayDir,
 					4,
 					true
 				)
-				if hit_result.has("hit") and hit_result.hit != player.rail:
-					SetRail(player, hit_result.hit)
-					player.rail_is_switching = false
-					player.rail_switch_lerp = 1.0
-				else:
-					player.rail_grace = 1 + int(floor(abs(player.spd.x) / 3.5))
-					break
+				if HitResult.has("hit") and is_instance_valid(HitResult.hit):
+					var Resolved = Resolverailnode(HitResult.hit)
+					if is_instance_valid(Resolved) and Resolved != Player.Rail and not VisitedBoxRails.has(Resolved):
+						VisitedBoxRails.append(Resolved)
+						Setrail(Player, Resolved, false)
+						continue
+				Player.RailGrace = 1 + int(floor(absf(Player.Spd.x) / 3.5))
+				break
 			else:
 				break
 

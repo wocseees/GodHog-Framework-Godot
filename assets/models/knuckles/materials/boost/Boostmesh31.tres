@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" uid="uid://63m4nt611ka0" path="res://assets/models/boost/Boostmesh71diff.png" id="1_45ecf"]
+[ext_resource type="Texture2D" uid="uid://cbrfjrfqia321" path="res://assets/models/boost/Boostmesh31emap.png" id="2_immdt"]
+
+[resource]
+resource_name = "Boostmesh31Mtl"
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.95, 0.16, 0.16, 1)
+albedo_texture = ExtResource("1_45ecf")
+emission_enabled = true
+emission = Color(0.95, 0.16, 0.16, 1)
+emission_energy_multiplier = 2.0
+emission_texture = ExtResource("2_immdt")

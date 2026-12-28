@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dj6hcclf0ymus"]
+
+[ext_resource type="Script" uid="uid://b0iakjemvwt56" path="res://scripts/objects/Railpath.gd" id="1_railpath"]
+
+[sub_resource type="Curve3D" id="Curve3D_xhl0w"]
+bake_interval = 0.25
+_data = {
+"points": PackedVector3Array(0, 0, 0, 1.8249027e-07, 0, 2.0874455, -5.793342e-07, 0, -5.8460617, -1.8249027e-07, 0, -2.0874455, 0, 0, 0, 5.793342e-07, 0, 7.4075603),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="RailPath" type="Path3D" unique_id=834313795 groups=["Rails"]]
+curve = SubResource("Curve3D_xhl0w")
+script = ExtResource("1_railpath")
+
+[node name="Point1" type="Marker3D" parent="." unique_id=539201423]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.793342e-07, 0, -5.8460617)
+gizmo_extents = 0.85
+
+[node name="Point2" type="Marker3D" parent="." unique_id=438413525]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.793342e-07, 0, 7.4075603)
+gizmo_extents = 0.85

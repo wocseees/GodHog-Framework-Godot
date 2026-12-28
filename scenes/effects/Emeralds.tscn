@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ci7aggq8rmcup"]
+
+[ext_resource type="PackedScene" uid="uid://ctyth0mtpyuyu" path="res://assets/models/super_sonic/Chaosemeralds.glb" id="1_glb"]
+[ext_resource type="Material" uid="uid://b8lm02gbe1p1u" path="res://assets/models/super_sonic/materials/emeralds/Emeraldblue.tres" id="2_blue"]
+[ext_resource type="Shader" uid="uid://3hk10bqpcuwv" path="res://assets/shaders/Jumpball.gdshader" id="2_f52ja"]
+[ext_resource type="Material" uid="uid://3n58qqww066g" path="res://assets/models/super_sonic/materials/emeralds/Emeraldcyan.tres" id="3_cyan"]
+[ext_resource type="Material" uid="uid://br4fea7jdnk5e" path="res://assets/models/super_sonic/materials/emeralds/Emeraldgreen.tres" id="4_green"]
+[ext_resource type="Material" uid="uid://bxahoqous104u" path="res://assets/models/super_sonic/materials/emeralds/Emeraldpurple.tres" id="5_purple"]
+[ext_resource type="Material" uid="uid://b4w4gfpykw51w" path="res://assets/models/super_sonic/materials/emeralds/Emeraldred.tres" id="6_red"]
+[ext_resource type="Material" uid="uid://cg7qcarreyyvx" path="res://assets/models/super_sonic/materials/emeralds/Emeraldwhite.tres" id="7_white"]
+[ext_resource type="Material" uid="uid://dr0oegvul17w7" path="res://assets/models/super_sonic/materials/emeralds/Emeraldyellow.tres" id="8_yellow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s82tm"]
+render_priority = 0
+shader = ExtResource("2_f52ja")
+shader_parameter/fresnel_color = Color(1, 1, 1, 1)
+shader_parameter/fresnel_power = 8.0
+shader_parameter/fresnel_intensity = 3.0
+
+[node name="ChaosEmeralds" unique_id=980667727 instance=ExtResource("1_glb")]
+
+[node name="Skeleton3D" parent="EmeraldRig" parent_id_path=PackedInt32Array(1917448276) index="0" unique_id=1496817619]
+bones/1/position = Vector3(19.212175, -21.429863, 1.0364028)
+bones/2/position = Vector3(27.818663, 0.00014073215, -7.214145)
+bones/3/position = Vector3(13.270716, 23.491472, -9.831889)
+bones/4/position = Vector3(-23.448092, -13.398002, 10.237543)
+bones/5/position = Vector3(-26.582924, 10.240707, 4.5195765)
+bones/6/position = Vector3(-3.3177118, -27.328949, 8.707876)
+bones/7/position = Vector3(-10.43254, 26.461006, -4.3051105)
+
+[node name="ChaosEmeralds_Mesh" parent="EmeraldRig/Skeleton3D" index="0" unique_id=1421783862]
+transform = Transform3D(1.84, 0, 0, 0, 1.84, 0, 0, 0, 1.84, 0, -0.9034364, 0)
+material_overlay = SubResource("ShaderMaterial_s82tm")
+surface_material_override/0 = ExtResource("2_blue")
+surface_material_override/1 = ExtResource("3_cyan")
+surface_material_override/2 = ExtResource("4_green")
+surface_material_override/3 = ExtResource("5_purple")
+surface_material_override/4 = ExtResource("6_red")
+surface_material_override/5 = ExtResource("7_white")
+surface_material_override/6 = ExtResource("8_yellow")

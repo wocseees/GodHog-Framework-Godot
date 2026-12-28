@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bim4xw4dfybqc"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/boost/meshes/A1.res" id="1_0g7dp"]
+[ext_resource type="Material" uid="uid://cfo2t8pxieeir" path="res://assets/models/boost/materials/A1.tres" id="2_qv8av"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boost/meshes/Boostmesh21.res" id="3_ojf1i"]
+[ext_resource type="Material" uid="uid://d1kbi78h10ay2" path="res://assets/models/boost/materials/Boostmesh21.tres" id="4_pantm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boost/meshes/Boostmesh31.res" id="5_3v8tm"]
+[ext_resource type="Material" uid="uid://mrpmy74jq3ti" path="res://assets/models/boost/materials/Boostmesh31.tres" id="6_ntena"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boost/meshes/Boostmesh41.res" id="7_dl6a1"]
+[ext_resource type="Material" uid="uid://dpks0katklgwt" path="res://assets/models/boost/materials/Boostmesh41.tres" id="8_fnmsj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boost/meshes/Boostmesh51.res" id="9_0dy2m"]
+[ext_resource type="Material" uid="uid://cefqkba0pbbph" path="res://assets/models/boost/materials/Boostmesh51.tres" id="10_j4puv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boost/meshes/Boostmesh71.res" id="11_kg08g"]
+[ext_resource type="Material" uid="uid://c3wtporwnteao" path="res://assets/models/boost/materials/Boostmesh71.tres" id="12_v7bhy"]
+
+[node name="BoostAura" type="Node3D" unique_id=817959524]
+
+[node name="A1" type="MeshInstance3D" parent="." unique_id=1242159955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, -0.07, 0)
+cast_shadow = 0
+mesh = ExtResource("1_0g7dp")
+surface_material_override/0 = ExtResource("2_qv8av")
+
+[node name="Boostmesh21" type="MeshInstance3D" parent="." unique_id=1161244547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, -0.07, 0)
+cast_shadow = 0
+mesh = ExtResource("3_ojf1i")
+surface_material_override/0 = ExtResource("4_pantm")
+
+[node name="Boostmesh31" type="MeshInstance3D" parent="." unique_id=1100716208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, -0.07, 0)
+cast_shadow = 0
+mesh = ExtResource("5_3v8tm")
+surface_material_override/0 = ExtResource("6_ntena")
+
+[node name="Boostmesh41" type="MeshInstance3D" parent="." unique_id=920251881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, -0.07, 0)
+cast_shadow = 0
+mesh = ExtResource("7_dl6a1")
+surface_material_override/0 = ExtResource("8_fnmsj")
+
+[node name="Boostmesh51" type="MeshInstance3D" parent="." unique_id=97280684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, -0.07, 0)
+cast_shadow = 0
+mesh = ExtResource("9_0dy2m")
+surface_material_override/0 = ExtResource("10_j4puv")
+
+[node name="Boostmesh71" type="MeshInstance3D" parent="." unique_id=2109519208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, -0.07, 0)
+cast_shadow = 0
+mesh = ExtResource("11_kg08g")
+surface_material_override/0 = ExtResource("12_v7bhy")
+
+[node name="BoostLight" type="OmniLight3D" parent="." unique_id=1894512345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+light_color = Color(0.15, 0.7, 1, 1)
+light_energy = 4.6
+light_indirect_energy = 1.8
+omni_range = 11.5
+omni_attenuation = 1.35

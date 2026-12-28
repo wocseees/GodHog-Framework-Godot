@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dla4sbsqrtewj"]
+
+[ext_resource type="Script" uid="uid://bpgmnb1kuw56f" path="res://scripts/objects/Panel.gd" id="1_script"]
+[ext_resource type="ArrayMesh" uid="uid://ccbhdvxwwdei4" path="res://assets/models/dashpanel/Dashpanel.obj" id="2_3ra0k"]
+[ext_resource type="Texture2D" uid="uid://hon1ykvlx7s3" path="res://assets/models/dashpanel/Cmnmetalmsdashbeltdif.png" id="3_uwill"]
+[ext_resource type="Texture2D" uid="uid://dm4arn5jefde1" path="res://assets/models/dashpanel/Cmnmetalmsdashpaneldif.png" id="4_vujcg"]
+[ext_resource type="Texture2D" uid="uid://5sk3yjuv7801" path="res://assets/models/dashpanel/Cmnobjpanelarrow01difhd.png" id="5_m2cb6"]
+
+[sub_resource type="Animation" id="Animation_idle"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_dash"]
+resource_name = "Touch"
+length = 0.3
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dash"]
+_data = {
+&"RESET": SubResource("Animation_idle"),
+&"Touch": SubResource("Animation_dash")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwill"]
+albedo_texture = ExtResource("3_uwill")
+metallic = 0.48
+metallic_specular = 0.85
+roughness = 0.26
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lo8b1"]
+albedo_texture = ExtResource("4_vujcg")
+metallic = 0.45
+metallic_specular = 0.85
+roughness = 0.24
+clearcoat_enabled = true
+clearcoat = 0.35
+clearcoat_roughness = 0.14
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xynw5"]
+albedo_texture = ExtResource("5_m2cb6")
+metallic_specular = 0.65
+roughness = 0.28
+texture_filter = 5
+
+[node name="DashPanel" type="Node3D" unique_id=163872746 groups=["DSE_Object"]]
+script = ExtResource("1_script")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=218714766]
+libraries/ = SubResource("AnimationLibrary_dash")
+
+[node name="DashPanel" type="MeshInstance3D" parent="." unique_id=674531888]
+transform = Transform3D(4.5896957e-09, 0, -0.035, 0, 0.035, 0, 0.035, 0, 4.5896957e-09, 0, 0, 0)
+mesh = ExtResource("2_3ra0k")
+surface_material_override/0 = SubResource("StandardMaterial3D_uwill")
+surface_material_override/1 = SubResource("StandardMaterial3D_lo8b1")
+surface_material_override/2 = SubResource("StandardMaterial3D_xynw5")

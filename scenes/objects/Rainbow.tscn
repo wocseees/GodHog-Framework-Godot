@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://cc86h7w3pasb2"]
+
+[ext_resource type="Script" uid="uid://ca1ssm2kqs6qx" path="res://scripts/objects/Rainbow.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cc1w6swt64bsx" path="res://assets/models/rainbowring/Cmnobjrainbowringdifsd.png" id="2_56nfp"]
+[ext_resource type="ArrayMesh" uid="uid://7es8gnlddevf" path="res://assets/models/rainbowring/Rainbowring.obj" id="3_cio8u"]
+
+[sub_resource type="Animation" id="Animation_k0xif"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RingMesh:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.075, 0.075, 0.075)]
+}
+
+[sub_resource type="Animation" id="Animation_cio8u"]
+resource_name = "Touch"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 6.2831855)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RingMesh:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.075, 0.075, 0.075), Vector3(0.085, 0.085, 0.085), Vector3(0.075, 0.075, 0.075)]
+}
+
+[sub_resource type="Animation" id="Animation_lfijf"]
+resource_name = "new_animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 6.2831855)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ad3st"]
+_data = {
+&"RESET": SubResource("Animation_k0xif"),
+&"Touch": SubResource("Animation_cio8u"),
+&"new_animation": SubResource("Animation_lfijf")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y8hl2"]
+albedo_texture = ExtResource("2_56nfp")
+emission_enabled = true
+emission_texture = ExtResource("2_56nfp")
+
+[node name="RainbowRing" type="Node3D" unique_id=533705456 groups=["DSE_Object"]]
+script = ExtResource("1_script")
+Power = 85.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1390333877]
+light_color = Color(1, 0.07450981, 0.5411765, 1)
+omni_range = 4.566
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=90469030]
+libraries/ = SubResource("AnimationLibrary_ad3st")
+autoplay = &"new_animation"
+
+[node name="RingMesh" type="MeshInstance3D" parent="." unique_id=289611561]
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_y8hl2")
+mesh = ExtResource("3_cio8u")

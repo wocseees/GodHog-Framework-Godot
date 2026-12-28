@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dvjh8gmjkngsi"]
+
+[ext_resource type="Texture2D" uid="uid://bq7yu531ln286" path="res://assets/models/super_sonic/Eyes.jpg" id="1_8bstu"]
+[ext_resource type="Texture2D" uid="uid://dyp4fooxqy5b8" path="res://assets/models/super_sonic/Supersonicchrsoniceyedif.png" id="1_xvgbx"]
+[ext_resource type="Texture2D" uid="uid://dapoeh2btdeq3" path="res://assets/models/super_sonic/Supersonicchrsoniceyenrm.png" id="2_8bstu"]
+
+[resource]
+resource_name = "sonic_gm_eyeL"
+albedo_texture = ExtResource("1_8bstu")
+roughness = 0.15
+emission = Color(1, 0.25, 0.1, 1)
+emission_energy_multiplier = 0.25
+emission_operator = 1
+emission_texture = ExtResource("1_xvgbx")
+normal_enabled = true
+normal_texture = ExtResource("2_8bstu")

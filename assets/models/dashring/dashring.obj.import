@@ -3,15 +3,15 @@
 importer="wavefront_obj"
 importer_version=1
 type="Mesh"
-uid="uid://d2xvykqo3h4n7"
-path="res://.godot/imported/dashring.obj-59dbd045d7ee2ce1b531b056ef79fa95.mesh"
+uid="uid://cvge5uxyohgap"
+path="res://.godot/imported/Dashring.obj-0a67b6a8c0c08f4ecf66a95adc7618dd.mesh"
 
 [deps]
 
-files=["res://.godot/imported/dashring.obj-59dbd045d7ee2ce1b531b056ef79fa95.mesh"]
+files=["res://.godot/imported/Dashring.obj-0a67b6a8c0c08f4ecf66a95adc7618dd.mesh"]
 
-source_file="res://assets/models/dashring/dashring.obj"
-dest_files=["res://.godot/imported/dashring.obj-59dbd045d7ee2ce1b531b056ef79fa95.mesh", "res://.godot/imported/dashring.obj-59dbd045d7ee2ce1b531b056ef79fa95.mesh"]
+source_file="res://assets/models/dashring/Dashring.obj"
+dest_files=["res://.godot/imported/Dashring.obj-0a67b6a8c0c08f4ecf66a95adc7618dd.mesh", "res://.godot/imported/Dashring.obj-0a67b6a8c0c08f4ecf66a95adc7618dd.mesh"]
 
 [params]
 

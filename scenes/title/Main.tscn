@@ -1,0 +1,880 @@
+[gd_scene format=3 uid="uid://c8m6f1vy2ptl8"]
+
+[ext_resource type="Script" uid="uid://cuqkrssug0rca" path="res://scripts/title/Main.gd" id="1_title"]
+[ext_resource type="FontFile" uid="uid://seixmjbkdrc2" path="res://assets/textures/HUD/Fonts/Vipnagorgiallabdit.otf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://cmtxqbokwlyer" path="res://assets/textures/HUD/Mainlogo.png" id="3_logo"]
+[ext_resource type="PackedScene" uid="uid://cb5i88e58g2lm" path="res://scenes/menu/Env.tscn" id="4_env_scene"]
+
+[sub_resource type="Shader" id="Shader_sky_sunbreak"]
+code = "shader_type canvas_item;
+void fragment() {
+	vec2 sun_uv = UV - vec2(0.5, 0.95);
+	float dist = length(vec2(sun_uv.x * 0.85, sun_uv.y * 1.6));
+	float warm = smoothstep(0.72, 0.0, dist);
+	warm = pow(warm, 1.5) * 0.38;
+	float edge_light = max(0.0, 1.0 - smoothstep(0.3, 1.1, length(UV - vec2(0.5, 0.5))));
+	vec3 col = mix(vec3(0.55, 0.78, 1.0), vec3(1.0, 0.95, 0.72), warm + edge_light * 0.15);
+	float alpha = clamp(warm + edge_light * 0.18, 0.0, 0.52);
+	COLOR = vec4(col, alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky_sunbreak"]
+shader = SubResource("Shader_sky_sunbreak")
+
+[sub_resource type="Shader" id="Shader_logo_shimmer"]
+code = "shader_type canvas_item;
+uniform float shimmer_speed : hint_range(0.1, 3.0) = 0.52;
+uniform float shimmer_width : hint_range(0.05, 0.6) = 0.2;
+uniform float shimmer_intensity : hint_range(0.0, 2.0) = 0.7;
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float sweep = fract(TIME * shimmer_speed) * 2.4 - 0.7;
+	float diag = (UV.x * 0.72 + UV.y * 0.42) - sweep;
+	float band = exp(-(diag * diag) / (shimmer_width * shimmer_width));
+	float irid = 0.5 + 0.5 * sin(TIME * 2.1 + UV.x * 7.0 + UV.y * 3.5);
+	vec3 tint = mix(vec3(0.78, 0.96, 1.0), vec3(1.0, 0.95, 0.75), irid * 0.4);
+	vec3 col = tex.rgb + tint * (band * shimmer_intensity * tex.a);
+	COLOR = vec4(col, tex.a) * COLOR;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_logo_shimmer"]
+shader = SubResource("Shader_logo_shimmer")
+shader_parameter/shimmer_speed = 0.52
+shader_parameter/shimmer_width = 0.2
+shader_parameter/shimmer_intensity = 0.7
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.86, 0.89, 0.92, 0.9)
+
+[sub_resource type="Shader" id="Shader_frosted_mist"]
+code = "shader_type canvas_item;
+void fragment() {
+	float v = 0.87 + 0.04 * sin(UV.x * 6.0 + UV.y * 4.0) * cos(UV.y * 5.0 - UV.x * 3.0);
+	float center = 1.0 - smoothstep(0.15, 0.9, length((UV - vec2(0.5, 0.45)) * vec2(1.0, 1.3)));
+	vec3 col = vec3(v - 0.02, v, v + 0.02) + vec3(0.06) * center;
+	COLOR = vec4(col, 0.9);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_frosted_mist"]
+shader = SubResource("Shader_frosted_mist")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_box"]
+bg_color = Color(0.97, 0.98, 1, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.76, 0.94, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.22, 0.44, 0.6, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.82, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_active"]
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 3
+border_color = Color(0.24, 0.72, 0.96, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_inactive"]
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 1
+border_color = Color(0.55, 0.6, 0.66, 0.45)
+
+[node name="TitleScreen" type="Control" unique_id=1534366290]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_title")
+
+[node name="MenuEnvironment" parent="." unique_id=147917148 instance=ExtResource("4_env_scene")]
+
+[node name="SunBreakOverlay" type="ColorRect" parent="." unique_id=199010101]
+material = SubResource("ShaderMaterial_sky_sunbreak")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VersionLabel" type="Label" parent="." unique_id=1383949571]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 28.0
+offset_right = -48.0
+offset_bottom = 52.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 0.85)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+text = "2.0.0"
+horizontal_alignment = 2
+
+[node name="CopyrightLabel" type="Label" parent="." unique_id=199010103]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -52.0
+offset_right = 340.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 0.85)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+text = "© GODHOG FRAMEWORK"
+
+[node name="TitleView" type="Control" parent="." unique_id=205651007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LogoContainer" type="Control" parent="TitleView" unique_id=1649285000]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -220.0
+offset_right = 620.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LogoRect" type="TextureRect" parent="TitleView/LogoContainer" unique_id=1100086801]
+material = SubResource("ShaderMaterial_logo_shimmer")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_right = -91.35718
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PromptLabel" type="Label" parent="TitleView" unique_id=1783974262]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -150.0
+offset_right = 280.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 0.92)
+theme_override_colors/font_shadow_color = Color(0.1, 0.25, 0.45, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "PRESS ANY BUTTON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuView" type="Control" parent="." unique_id=2032328617]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FrontiersLogoSmall" type="TextureRect" parent="MainMenuView" unique_id=1200304789]
+material = SubResource("ShaderMaterial_logo_shimmer")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -652.0
+offset_top = 192.0
+offset_right = 68.0
+offset_bottom = 452.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuButtons" type="VBoxContainer" parent="MainMenuView" unique_id=576368625]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = 18.0
+offset_right = -90.0
+offset_bottom = 278.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="BtnNewGame" type="Button" parent="MainMenuView/MenuButtons" unique_id=1499482497]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+focus_neighbor_top = NodePath("../BtnQuit")
+focus_neighbor_bottom = NodePath("../BtnCharacters")
+theme_override_colors/font_color = Color(0.8, 0.84, 0.88, 0.72)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "New Game"
+alignment = 0
+
+[node name="BtnCharacters" type="Button" parent="MainMenuView/MenuButtons" unique_id=517608924]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+focus_neighbor_top = NodePath("../BtnNewGame")
+focus_neighbor_bottom = NodePath("../BtnOptions")
+theme_override_colors/font_color = Color(0.8, 0.84, 0.88, 0.72)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Character Select"
+alignment = 0
+
+[node name="BtnOptions" type="Button" parent="MainMenuView/MenuButtons" unique_id=616783337]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+focus_neighbor_top = NodePath("../BtnCharacters")
+focus_neighbor_bottom = NodePath("../BtnCredits")
+theme_override_colors/font_color = Color(0.8, 0.84, 0.88, 0.72)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Options"
+alignment = 0
+
+[node name="BtnCredits" type="Button" parent="MainMenuView/MenuButtons" unique_id=1406001544]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+focus_neighbor_top = NodePath("../BtnOptions")
+focus_neighbor_bottom = NodePath("../BtnQuit")
+theme_override_colors/font_color = Color(0.8, 0.84, 0.88, 0.72)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Credits"
+alignment = 0
+
+[node name="BtnQuit" type="Button" parent="MainMenuView/MenuButtons" unique_id=1481417777]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+focus_neighbor_top = NodePath("../BtnCredits")
+focus_neighbor_bottom = NodePath("../BtnNewGame")
+theme_override_colors/font_color = Color(0.8, 0.84, 0.88, 0.72)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Quit the game"
+alignment = 0
+
+[node name="CharSelectView" type="Control" parent="." unique_id=331460648]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="CharSelectView" unique_id=1184409440]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.52
+anchor_top = 0.08
+anchor_right = 0.96
+anchor_bottom = 0.92
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MistBackdrop" type="ColorRect" parent="CharSelectView/Panel" unique_id=199010104]
+material = SubResource("ShaderMaterial_frosted_mist")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="CharSelectView/Panel" unique_id=775039623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 220.0
+offset_top = 64.0
+offset_right = -220.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="CharSelectView/Panel/VBox" unique_id=988320314]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.64, 0.92, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "Character Select"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="CharSelectView/Panel/VBox" unique_id=199010105]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.55, 0.6, 0.66, 0.45)
+
+[node name="CharNav" type="HBoxContainer" parent="CharSelectView/Panel/VBox" unique_id=1173189907]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="BtnPrevChar" type="Button" parent="CharSelectView/Panel/VBox/CharNav" unique_id=1673985213]
+custom_minimum_size = Vector2(48, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "<"
+
+[node name="CharNameLabel" type="Label" parent="CharSelectView/Panel/VBox/CharNav" unique_id=407876405]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "SONIC THE HEDGEHOG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnNextChar" type="Button" parent="CharSelectView/Panel/VBox/CharNav" unique_id=479440330]
+custom_minimum_size = Vector2(48, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = ">"
+
+[node name="StatsGrid" type="VBoxContainer" parent="CharSelectView/Panel/VBox" unique_id=2080397899]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Spacer" type="Control" parent="CharSelectView/Panel/VBox" unique_id=73579212]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnCharBack" type="Button" parent="CharSelectView/Panel/VBox" unique_id=1106985354]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Back"
+
+[node name="SettingsPanel" type="Panel" parent="." unique_id=2069759]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MistBackdrop" type="ColorRect" parent="SettingsPanel" unique_id=199010106]
+material = SubResource("ShaderMaterial_frosted_mist")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel" unique_id=1359134356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = 42.0
+offset_right = -200.0
+offset_bottom = -115.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="SettingsPanel/VBox" unique_id=91132335]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.64, 0.92, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "Options"
+horizontal_alignment = 1
+
+[node name="Tabs" type="HBoxContainer" parent="SettingsPanel/VBox" unique_id=1565278550]
+layout_mode = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="GraphicsTabBtn" type="Button" parent="SettingsPanel/VBox/Tabs" unique_id=1629641716]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_active")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tab_active")
+text = "Graphics"
+
+[node name="ControlsTabBtn" type="Button" parent="SettingsPanel/VBox/Tabs" unique_id=296538044]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.42, 0.48, 0.82)
+theme_override_colors/font_hover_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_inactive")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_inactive")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tab_inactive")
+text = "Controls"
+
+[node name="Divider" type="ColorRect" parent="SettingsPanel/VBox" unique_id=199010107]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.55, 0.6, 0.66, 0.45)
+
+[node name="GraphicsContent" type="VBoxContainer" parent="SettingsPanel/VBox" unique_id=1868440815]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PresetRow" type="HBoxContainer" parent="SettingsPanel/VBox/GraphicsContent" unique_id=922335043]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsPanel/VBox/GraphicsContent/PresetRow" unique_id=1790197218]
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.18, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "  Quality preset"
+vertical_alignment = 1
+
+[node name="PresetBtn" type="Button" parent="SettingsPanel/VBox/GraphicsContent/PresetRow" unique_id=1084205572]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "High"
+
+[node name="ScaleRow" type="HBoxContainer" parent="SettingsPanel/VBox/GraphicsContent" unique_id=806498640]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsPanel/VBox/GraphicsContent/ScaleRow" unique_id=378445358]
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.18, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "  Resolution scale"
+vertical_alignment = 1
+
+[node name="ScaleBtn" type="Button" parent="SettingsPanel/VBox/GraphicsContent/ScaleRow" unique_id=740967123]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "100%"
+
+[node name="BlurRow" type="HBoxContainer" parent="SettingsPanel/VBox/GraphicsContent" unique_id=262609486]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsPanel/VBox/GraphicsContent/BlurRow" unique_id=702730441]
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.18, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "  Motion blur"
+vertical_alignment = 1
+
+[node name="BlurBtn" type="Button" parent="SettingsPanel/VBox/GraphicsContent/BlurRow" unique_id=1598226155]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "ON"
+
+[node name="VsyncRow" type="HBoxContainer" parent="SettingsPanel/VBox/GraphicsContent" unique_id=408073497]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsPanel/VBox/GraphicsContent/VsyncRow" unique_id=1963414887]
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.18, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "  V-Sync"
+vertical_alignment = 1
+
+[node name="VsyncBtn" type="Button" parent="SettingsPanel/VBox/GraphicsContent/VsyncRow" unique_id=1429226031]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "ON"
+
+[node name="MsaaRow" type="HBoxContainer" parent="SettingsPanel/VBox/GraphicsContent" unique_id=2102570056]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsPanel/VBox/GraphicsContent/MsaaRow" unique_id=1803011796]
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.18, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "  Anti-Aliasing"
+vertical_alignment = 1
+
+[node name="MsaaBtn" type="Button" parent="SettingsPanel/VBox/GraphicsContent/MsaaRow" unique_id=1215298712]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "4x"
+
+[node name="ControlsContent" type="VBoxContainer" parent="SettingsPanel/VBox" unique_id=2011769822]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DeviceRow" type="HBoxContainer" parent="SettingsPanel/VBox/ControlsContent" unique_id=1731732940]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsPanel/VBox/ControlsContent/DeviceRow" unique_id=2096725839]
+custom_minimum_size = Vector2(280, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.18, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 19
+text = "  Active device"
+vertical_alignment = 1
+
+[node name="DeviceLabel" type="Label" parent="SettingsPanel/VBox/ControlsContent/DeviceRow" unique_id=1985677158]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.56, 0.85, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "PC (KEYBOARD)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeybindContainer" type="VBoxContainer" parent="SettingsPanel/VBox/ControlsContent" unique_id=48739924]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResetKeysBtn" type="Button" parent="SettingsPanel/VBox/ControlsContent" unique_id=638816333]
+custom_minimum_size = Vector2(240, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Reset to defaults"
+
+[node name="Spacer" type="Control" parent="SettingsPanel/VBox" unique_id=555193095]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SettingsDescLabel" type="Label" parent="SettingsPanel/VBox" unique_id=199010108]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.34, 0.4, 0.92)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "Adjusts display and graphics quality settings."
+horizontal_alignment = 1
+
+[node name="FooterDivider" type="ColorRect" parent="SettingsPanel/VBox" unique_id=199010109]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.55, 0.6, 0.66, 0.45)
+
+[node name="FooterBar" type="HBoxContainer" parent="SettingsPanel/VBox" unique_id=199010110]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="SettingsPanel/VBox/FooterBar" unique_id=199010111]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FooterPrompts" type="Label" parent="SettingsPanel/VBox/FooterBar" unique_id=199010112]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.22, 0.26, 0.9)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+text = "Enter  Select     Esc  Back     R  Reset to default"
+vertical_alignment = 1
+
+[node name="SettingsBackBtn" type="Button" parent="SettingsPanel/VBox" unique_id=460448303]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Back"
+
+[node name="CreditsPanel" type="Panel" parent="." unique_id=865536143]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MistBackdrop" type="ColorRect" parent="CreditsPanel" unique_id=199010113]
+material = SubResource("ShaderMaterial_frosted_mist")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="CreditsPanel" unique_id=1078023888]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 220.0
+offset_top = 64.0
+offset_right = -220.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="CreditsPanel/VBox" unique_id=1731404164]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.64, 0.92, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="CreditsPanel/VBox" unique_id=199010114]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.55, 0.6, 0.66, 0.45)
+
+[node name="CreditsList" type="VBoxContainer" parent="CreditsPanel/VBox" unique_id=1834950099]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Cred1" type="Label" parent="CreditsPanel/VBox/CreditsList" unique_id=1130132177]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "FoxEL - Owner Main Developer"
+horizontal_alignment = 1
+
+[node name="Cred2" type="Label" parent="CreditsPanel/VBox/CreditsList" unique_id=1727910200]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "CoolJJGamer - Scripter, Developer"
+horizontal_alignment = 1
+
+[node name="Cred3" type="Label" parent="CreditsPanel/VBox/CreditsList" unique_id=39479952]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "bobby025414 - Fix Audio Bug"
+horizontal_alignment = 1
+
+[node name="Cred4" type="Label" parent="CreditsPanel/VBox/CreditsList" unique_id=1531358170]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "LOLDude - Logo"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CreditsPanel/VBox" unique_id=1276638628]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CreditsCloseBtn" type="Button" parent="CreditsPanel/VBox" unique_id=1278874002]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.14, 0.17, 0.22, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_box")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Close"
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=406629732]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2064243621]
+volume_db = -3.0

@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://lfov6x36wgdm"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ra021fhqtweb"]
 
-[ext_resource type="Texture2D" uid="uid://cunepj8lth0oq" path="res://assets/models/itembox/fine_sky_ref.png" id="1_5w48l"]
+[ext_resource type="Texture2D" uid="uid://dvlkxk6koabq3" path="res://assets/models/itembox/Fineskyref.png" id="1_5w48l"]
 
 [resource]
 transparency = 1
@@ -15,3 +15,4 @@ albedo_texture = ExtResource("1_5w48l")
 metallic = 1.0
 metallic_specular = 1.0
 roughness = 0.0
+texture_filter = 5

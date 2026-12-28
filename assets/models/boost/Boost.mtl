@@ -1,0 +1,138 @@
+newmtl A1Mtl
+Material Color
+Ka 0.373615 0.368591 0.383775
+Kd 0.373615 0.368591 0.383775
+Ke 1 1 1
+Ks 0.0322335 0.0318 0.03311 
+
+d 0.352941
+
+Ns 255
+
+map_Ka A1diff.png
+map_Kd A1diff.png
+map_d A1diff.png
+
+map_Ns A1_spec.png
+
+map_Ke A1emap.png
+
+rbx_doublesided 1
+
+rbx_alphamode transparent
+
+newmtl Boostmesh71Mtl
+Material Color
+Ka 0.373615 0.368591 0.383775
+Kd 0.373615 0.368591 0.383775
+Ke 1 1 1
+Ks 0.0322335 0.0318 0.03311 
+
+d 0.0509804
+
+Ns 255
+
+map_Ka Boostmesh71diff.png
+map_Kd Boostmesh71diff.png
+map_d Boostmesh71diff.png
+
+map_Ns Boostmesh71_spec.png
+
+map_Ke Boostmesh71emap.png
+
+rbx_doublesided 1
+
+rbx_alphamode transparent
+
+newmtl Boostmesh51Mtl
+Material Color
+Ka 0.373615 0.368591 0.383775
+Kd 0.373615 0.368591 0.383775
+Ke 1 1 1
+Ks 0.0322335 0.0318 0.03311 
+
+d 0.0509804
+
+Ns 255
+
+map_Ka Boostmesh71diff.png
+map_Kd Boostmesh71diff.png
+map_d Boostmesh71diff.png
+
+map_Ns Boostmesh71_spec.png
+
+map_Ke Boostmesh51emap.png
+
+rbx_doublesided 1
+
+rbx_alphamode transparent
+
+newmtl Boostmesh41Mtl
+Material Color
+Ka 0.373615 0.368591 0.383775
+Kd 0.373615 0.368591 0.383775
+Ke 1 1 1
+Ks 0.0322335 0.0318 0.03311 
+
+d 0.101961
+
+Ns 255
+
+map_Ka Boostmesh71diff.png
+map_Kd Boostmesh71diff.png
+map_d Boostmesh71diff.png
+
+map_Ns Boostmesh71_spec.png
+
+map_Ke Boostmesh41emap.png
+
+rbx_doublesided 1
+
+rbx_alphamode transparent
+
+newmtl Boostmesh31Mtl
+Material Color
+Ka 0.373615 0.368591 0.383775
+Kd 0.373615 0.368591 0.383775
+Ke 1 1 1
+Ks 0.0322335 0.0318 0.03311 
+
+d 0.101961
+
+Ns 255
+
+map_Ka Boostmesh71diff.png
+map_Kd Boostmesh71diff.png
+map_d Boostmesh71diff.png
+
+map_Ns Boostmesh71_spec.png
+
+map_Ke Boostmesh31emap.png
+
+rbx_doublesided 1
+
+rbx_alphamode transparent
+
+newmtl Boostmesh21Mtl
+Material Color
+Ka 0.373615 0.368591 0.383775
+Kd 0.373615 0.368591 0.383775
+Ke 1 1 1
+Ks 0.0322335 0.0318 0.03311 
+
+d 0.25098
+
+Ns 255
+
+map_Ka Boostmesh71diff.png
+map_Kd Boostmesh71diff.png
+map_d Boostmesh71diff.png
+
+map_Ns Boostmesh71_spec.png
+
+map_Ke Boostmesh21emap.png
+
+rbx_doublesided 1
+
+rbx_alphamode transparent
+

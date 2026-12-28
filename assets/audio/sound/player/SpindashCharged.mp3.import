@@ -2,13 +2,13 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-uid="uid://5q074dyvxbco"
-path="res://.godot/imported/SpindashCharged.mp3-0b5b4b2d7d20d03f4f8b7f6d0d49c426.mp3str"
+uid="uid://daagbpvmf25k8"
+path="res://.godot/imported/Spindashcharged.mp3-f14771e232817963e08a31962f8bf63d.mp3str"
 
 [deps]
 
-source_file="res://assets/audio/sound/player/SpindashCharged.mp3"
-dest_files=["res://.godot/imported/SpindashCharged.mp3-0b5b4b2d7d20d03f4f8b7f6d0d49c426.mp3str"]
+source_file="res://assets/audio/sound/player/Spindashcharged.mp3"
+dest_files=["res://.godot/imported/Spindashcharged.mp3-f14771e232817963e08a31962f8bf63d.mp3str"]
 
 [params]
 

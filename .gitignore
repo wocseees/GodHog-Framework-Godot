@@ -1,25 +1,54 @@
-# Godot-specific ignores
+# Godot 4 cache & generated files
 .godot/
+.nomedia
 /android/
 export_presets.cfg
+override.cfg
 
-# Mono-specific ignores
+# Godot Mono / C# artifacts
 .mono/
 data_*/
 mono_project.csproj
 mono_project.sln
+*.csproj
+*.sln
 
-# General build/export outputs
+# Build & export outputs
 build/
 dist/
+export/
 *.exe
 *.apk
 *.aab
 *.ipa
+*.pck
 *.zip
+*.7z
+*.rar
 
-# System/OS files
-.DS_Store
-Thumbs.db
+# Local secrets & user settings
+.env
+.env.*
+*.key
+*.pem
+*.keystore
+*.jks
+settings.cfg
+
+# Backups, scratch & temporary files
+*.bak
 *.log
 *.tmp
+*.swp
+*~
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# IDE files
+.vscode/
+.idea/

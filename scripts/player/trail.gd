@@ -1,183 +1,221 @@
 extends Node3D
-class_name PlayerTrail
+class_name Playertrail
 
-@export var trail_lifetime: float = 0.35
-@export var trail_brightness: float = 0.6
-@export var trail_alpha: float = 0.9
-@export var trail_fade_time: float = 0.25
+@export var TrailLifetime: float = 0.35
+@export var TrailBrightness: float = 0.75
+@export var TrailAlpha: float = 0.9
+@export var TrailFadeTime: float = 0.25
 
-var mat: StandardMaterial3D
-var _history: Array = []
-var _trail_mesh: MeshInstance3D
-var _imesh: ImmediateMesh
-var _trail_active := false
-var _trail_order: Array[int] = []
-var _base_color: Color = Color.WHITE
-var _old_trails: Array = []
+var Mat: StandardMaterial3D
+var History: Array = []
+var TrailMesh: MeshInstance3D
+var Imesh: ImmediateMesh
+var TrailActive: bool = false
+var TrailOrder: Array[int] = []
+var BaseColor: Color = Color(0.25, 0.75, 1.0, 1.0)
+var Segments: Array = []
+var MarkerCount: int = 0
 
-func _ready():
-	_imesh = ImmediateMesh.new()
-	_trail_mesh = MeshInstance3D.new()
-	_trail_mesh.mesh = _imesh
-	_trail_mesh.top_level = true
-	add_child(_trail_mesh)
+func _ready() -> void:
+	Imesh = ImmediateMesh.new()
+	TrailMesh = MeshInstance3D.new()
+	TrailMesh.mesh = Imesh
+	TrailMesh.top_level = true
+	TrailMesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(TrailMesh)
 
-	mat = StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.vertex_color_use_as_albedo = true
-	mat.albedo_color = Color(1.0, 1.0, 1.0)
-	mat.no_depth_test = false
+	Mat = StandardMaterial3D.new()
+	Mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	Mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	Mat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+	Mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	Mat.vertex_color_use_as_albedo = true
+	Mat.albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+	Mat.no_depth_test = false
+	Mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 
-	_trail_mesh.material_override = mat
+	TrailMesh.material_override = Mat
+	TrailMesh.visible = false
 
-func setup_markers(count: int) -> void:
-	_history.clear()
-	_trail_order.clear()
-	for i in range(count):
-		_history.append([])
-		_trail_order.append(i)
-	if count > 2:
-		_trail_order.append(0)
+func Setupmarkers(Count: int) -> void:
+	MarkerCount = Count
+	History.clear()
+	TrailOrder.clear()
+	for I in range(Count):
+		History.append([])
+		TrailOrder.append(I)
+	if Count > 2:
+		TrailOrder.append(0)
 
-func setup_color(c: Color):
-	_base_color = c
-	mat.albedo_color = Color(1.0, 1.0, 1.0)
+func Setupcolor(C: Color) -> void:
+	BaseColor = C
+	if Mat:
+		Mat.albedo_color = Color(1.0, 1.0, 1.0, 1.0)
 
-func add_points(positions: Array) -> void:
-	if positions.is_empty():
+func Addpoints(Positions: Array) -> void:
+	if Positions.is_empty():
 		return
-	if _history.size() != positions.size():
-		setup_markers(positions.size())
-	var now = Time.get_ticks_msec() / 1000.0
-	if not _trail_active:
-		_save_old_trail()
-		for i in range(_history.size()):
-			_history[i].clear()
-	_trail_active = true
-	for i in range(positions.size()):
-		_history[i].append({"pos": positions[i], "t": now})
+	if History.size() != Positions.size():
+		Setupmarkers(Positions.size())
+	var Now: float = Time.get_ticks_msec() * 0.001
+	if not TrailActive:
+		Archivecurrentsegment(Now)
+		for I in range(History.size()):
+			History[I].clear()
+	TrailActive = true
+	for I in range(Positions.size()):
+		History[I].append({"Pos": Positions[I], "t": Now})
 
-func stop_trail() -> void:
-	_trail_active = false
+func Stoptrail() -> void:
+	if TrailActive:
+		TrailActive = false
+		Archivecurrentsegment(Time.get_ticks_msec() * 0.001)
+		for I in range(History.size()):
+			History[I].clear()
 
-func clear() -> void:
-	_trail_active = false
-	for i in range(_history.size()):
-		_history[i].clear()
-	if _imesh:
-		_imesh.clear_surfaces()
-	_clear_old_trails()
+func Clear() -> void:
+	TrailActive = false
+	for I in range(History.size()):
+		History[I].clear()
+	Segments.clear()
+	if Imesh:
+		Imesh.clear_surfaces()
+	if TrailMesh:
+		TrailMesh.visible = false
 
-func _save_old_trail() -> void:
-	if _imesh and _trail_mesh and _imesh.get_surface_count() > 0:
-		var old_mesh = _imesh.duplicate()
-		var old_mesh_inst = MeshInstance3D.new()
-		old_mesh_inst.mesh = old_mesh
-		old_mesh_inst.top_level = true
-		old_mesh_inst.material_override = mat.duplicate()
-		add_child(old_mesh_inst)
-		_old_trails.append({"mesh": old_mesh_inst, "time": Time.get_ticks_msec() / 1000.0})
-
-func _clear_old_trails() -> void:
-	for trail_data in _old_trails:
-		if trail_data.mesh and is_instance_valid(trail_data.mesh):
-			trail_data.mesh.queue_free()
-	_old_trails.clear()
-
-func _process(delta: float) -> void:
-	if not _imesh or not _trail_mesh or _history.size() == 0:
+func Archivecurrentsegment(Now: float) -> void:
+	if History.is_empty():
 		return
-	_update_trail()
-	_update_old_trails(delta)
-
-func _update_old_trails(_delta: float) -> void:
-	var now = Time.get_ticks_msec() / 1000.0
-	var to_remove = []
-
-	for i in range(_old_trails.size()):
-		var trail_data = _old_trails[i]
-		var elapsed = now - trail_data.time
-		var alpha = 1.0 - (elapsed / trail_fade_time)
-
-		if alpha <= 0:
-			to_remove.append(i)
-		elif trail_data.mesh and trail_data.mesh.material_override:
-			trail_data.mesh.material_override.albedo_color = Color(1.0, 1.0, 1.0, maxf(alpha, 0.0))
-
-	for i in range(to_remove.size() - 1, -1, -1):
-		var idx = to_remove[i]
-		if _old_trails[idx].mesh and is_instance_valid(_old_trails[idx].mesh):
-			_old_trails[idx].mesh.queue_free()
-		_old_trails.remove_at(idx)
-
-func _update_trail() -> void:
-	var now := Time.get_ticks_msec() / 1000.0
-	var count := _history.size()
-
-	for i in range(count):
-		while _history[i].size() > 0 and now - _history[i][0]["t"] > trail_lifetime:
-			_history[i].pop_front()
-
-	var min_len := 9999
-	for i in range(count):
-		min_len = mini(min_len, _history[i].size())
-
-	_imesh.clear_surfaces()
-	if min_len < 2:
-		if not _trail_active and min_len == 0:
-			_trail_mesh.visible = false
+	var MinPts: int = 9999
+	for LocalRing in History:
+		MinPts = mini(MinPts, LocalRing.size())
+	if MinPts < 2:
 		return
+	var RingsCopy: Array = []
+	for LocalRing in History:
+		RingsCopy.append(LocalRing.duplicate())
+	Segments.append({"Rings": RingsCopy, "stop_t": Now})
+	if Segments.size() > 5:
+		Segments.pop_front()
 
-	_trail_mesh.visible = true
-	_imesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+func _process(_Delta: float) -> void:
+	if not Imesh or not TrailMesh or MarkerCount == 0:
+		return
+	Updatetrail()
 
-	for k in range(_trail_order.size() - 1):
-		var idx_a: int = _trail_order[k]
-		var idx_b: int = _trail_order[k+1]
-		if idx_a >= count or idx_b >= count or idx_a < 0 or idx_b < 0:
+func Prunerings(Rings: Array, Count: int, Now: float) -> bool:
+	if Rings.size() < Count or Count <= 0:
+		return false
+	var MinLen: int = 9999
+	for I in range(Count):
+		while Rings[I].size() > 0 and Now - Rings[I][0]["t"] > TrailLifetime:
+			Rings[I].pop_front()
+		MinLen = mini(MinLen, Rings[I].size())
+	if MinLen < 2 or TrailOrder.size() < 2:
+		return false
+	for K in range(TrailOrder.size() - 1):
+		var IdxA: int = TrailOrder[K]
+		var IdxB: int = TrailOrder[K + 1]
+		if IdxA >= 0 and IdxB >= 0 and IdxA < Count and IdxB < Count:
+			return true
+	return false
+
+func Drawringsegment(Rings: Array, Count: int, Now: float, FadeMult: float) -> bool:
+	if not Prunerings(Rings, Count, Now):
+		return false
+
+	var Emitted := false
+	for K in range(TrailOrder.size() - 1):
+		var IdxA: int = TrailOrder[K]
+		var IdxB: int = TrailOrder[K + 1]
+		if IdxA >= Count or IdxB >= Count or IdxA < 0 or IdxB < 0:
 			continue
 
-		var hist_a: Array = _history[idx_a]
-		var hist_b: Array = _history[idx_b]
-		var pts := mini(hist_a.size(), hist_b.size())
+		var HistA: Array = Rings[IdxA]
+		var HistB: Array = Rings[IdxB]
+		var Pts: int = mini(HistA.size(), HistB.size())
 
-		for j in range(pts - 1):
-			var age0: float = clampf((now - hist_a[j]["t"]) / trail_lifetime, 0.0, 1.0)
-			var age1: float = clampf((now - hist_a[j+1]["t"]) / trail_lifetime, 0.0, 1.0)
+		for J in range(Pts - 1):
+			Emitted = true
+			var Age0: float = clampf((Now - HistA[J]["t"]) / TrailLifetime, 0.0, 1.0)
+			var Age1: float = clampf((Now - HistA[J + 1]["t"]) / TrailLifetime, 0.0, 1.0)
 
-			var col0 := Color(
-				_base_color.r * trail_brightness,
-				_base_color.g * trail_brightness,
-				_base_color.b * trail_brightness,
-				trail_alpha * (1.0 - age0)
+			var Head0: float = clampf(Age0 / 0.08, 0.35, 1.0)
+			var Head1: float = clampf(Age1 / 0.08, 0.35, 1.0)
+			var A0Alpha: float = TrailAlpha * pow(1.0 - Age0, 1.35) * Head0 * FadeMult
+			var A1Alpha: float = TrailAlpha * pow(1.0 - Age1, 1.35) * Head1 * FadeMult
+
+			var Col0 := Color(
+				clampf(BaseColor.r * TrailBrightness, 0.0, 1.0),
+				clampf(BaseColor.g * TrailBrightness, 0.0, 1.0),
+				clampf(BaseColor.b * TrailBrightness, 0.0, 1.0),
+				A0Alpha
 			)
-			var col1 := Color(
-				_base_color.r * trail_brightness,
-				_base_color.g * trail_brightness,
-				_base_color.b * trail_brightness,
-				trail_alpha * (1.0 - age1)
+			var Col1 := Color(
+				clampf(BaseColor.r * TrailBrightness, 0.0, 1.0),
+				clampf(BaseColor.g * TrailBrightness, 0.0, 1.0),
+				clampf(BaseColor.b * TrailBrightness, 0.0, 1.0),
+				A1Alpha
 			)
 
-			var a0: Vector3 = hist_a[j]["pos"]
-			var a1: Vector3 = hist_a[j+1]["pos"]
-			var b0: Vector3 = hist_b[j]["pos"]
-			var b1: Vector3 = hist_b[j+1]["pos"]
+			var A0: Vector3 = HistA[J]["Pos"]
+			var A1: Vector3 = HistA[J + 1]["Pos"]
+			var B0: Vector3 = HistB[J]["Pos"]
+			var B1: Vector3 = HistB[J + 1]["Pos"]
 
-			_imesh.surface_set_color(col0)
-			_imesh.surface_add_vertex(a0)
-			_imesh.surface_set_color(col1)
-			_imesh.surface_add_vertex(a1)
-			_imesh.surface_set_color(col0)
-			_imesh.surface_add_vertex(b0)
+			Imesh.surface_set_color(Col0)
+			Imesh.surface_add_vertex(A0)
+			Imesh.surface_set_color(Col1)
+			Imesh.surface_add_vertex(A1)
+			Imesh.surface_set_color(Col0)
+			Imesh.surface_add_vertex(B0)
 
-			_imesh.surface_set_color(col1)
-			_imesh.surface_add_vertex(a1)
-			_imesh.surface_set_color(col1)
-			_imesh.surface_add_vertex(b1)
-			_imesh.surface_set_color(col0)
-			_imesh.surface_add_vertex(b0)
+			Imesh.surface_set_color(Col1)
+			Imesh.surface_add_vertex(A1)
+			Imesh.surface_set_color(Col1)
+			Imesh.surface_add_vertex(B1)
+			Imesh.surface_set_color(Col0)
+			Imesh.surface_add_vertex(B0)
 
-	_imesh.surface_end()
+	return Emitted
+
+func Updatetrail() -> void:
+	var Now: float = Time.get_ticks_msec() * 0.001
+	var Count: int = History.size()
+
+	Imesh.clear_surfaces()
+	if Count == 0 or TrailOrder.size() < 2:
+		TrailMesh.visible = false
+		return
+
+	var HasActive := false
+	if TrailActive:
+		HasActive = Prunerings(History, Count, Now)
+
+	var AliveSegments: Array = []
+	for Seg in Segments:
+		var Elapsed: float = Now - float(Seg["stop_t"])
+		var FadeMult: float = 1.0 - (Elapsed / maxf(TrailFadeTime, 0.01))
+		if FadeMult > 0.0 and Prunerings(Seg["Rings"], Count, Now):
+			AliveSegments.append(Seg)
+	Segments = AliveSegments
+
+	if not HasActive and Segments.is_empty():
+		TrailMesh.visible = false
+		return
+
+	TrailMesh.visible = true
+	Imesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	if HasActive:
+		Drawringsegment(History, Count, Now, 1.0)
+
+	var Kept: Array = []
+	for Seg in Segments:
+		var Elapsed: float = Now - float(Seg["stop_t"])
+		var FadeMult: float = clampf(1.0 - (Elapsed / maxf(TrailFadeTime, 0.01)), 0.0, 1.0)
+		if FadeMult > 0.0 and Drawringsegment(Seg["Rings"], Count, Now, FadeMult):
+			Kept.append(Seg)
+	Segments = Kept
+
+	Imesh.surface_end()

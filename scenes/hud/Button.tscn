@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://di5i1q85enf2"]
+
+[ext_resource type="Script" uid="uid://m6mb7vimesce" path="res://scripts/player/Button.gd" id="1_btn"]
+[ext_resource type="FontFile" uid="uid://seixmjbkdrc2" path="res://assets/textures/HUD/Fonts/Vipnagorgiallabdit.otf" id="1_uijuy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.49621612, 0.49621612, 0.49621612, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.27509058, 0.27509058, 0.2750905, 1)
+corner_radius_top_left = 65
+corner_radius_top_right = 65
+corner_radius_bottom_right = 65
+corner_radius_bottom_left = 65
+shadow_size = 12
+
+[node name="MobileButton" type="Button" unique_id=1304174175]
+custom_minimum_size = Vector2(130, 130)
+offset_right = 130.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_fonts/font = ExtResource("1_uijuy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+text = "BUTTON"
+script = ExtResource("1_btn")

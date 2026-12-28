@@ -1,0 +1,498 @@
+[gd_scene format=3 uid="uid://crdqskkk04kt1"]
+
+[ext_resource type="Script" uid="uid://bqmsy1ii4uf36" path="res://scripts/hud/Results.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cw4diskpev3o" path="res://assets/textures/HUD/results/Resultsheader.png" id="2_header"]
+[ext_resource type="Texture2D" uid="uid://3vfr8iw7nb1s" path="res://assets/textures/HUD/results/Barbluesolid.png" id="3_bar_blue"]
+[ext_resource type="Texture2D" uid="uid://b1hhkigpi26py" path="res://assets/textures/HUD/results/Bartotalbg.png" id="4_bar_total"]
+[ext_resource type="Texture2D" uid="uid://b2a5t2m0dpd1h" path="res://assets/textures/HUD/results/Tagtime.png" id="5_tag_time"]
+[ext_resource type="Texture2D" uid="uid://cvjfexfubcins" path="res://assets/textures/HUD/results/Tagrings.png" id="6_tag_rings"]
+[ext_resource type="Texture2D" uid="uid://cp4vc0bli1ad5" path="res://assets/textures/HUD/results/Tagtotal.png" id="7_tag_total"]
+[ext_resource type="Texture2D" uid="uid://dqagihi4otg3y" path="res://assets/textures/HUD/results/Labelscore.png" id="8_lbl_score"]
+[ext_resource type="Texture2D" uid="uid://bdjehbg81ijp7" path="res://assets/textures/HUD/results/Labelrank.png" id="9_lbl_rank"]
+[ext_resource type="Texture2D" uid="uid://bobejxuby3nef" path="res://assets/textures/HUD/results/Labelnewrecord.png" id="10_lbl_rec"]
+[ext_resource type="Texture2D" uid="uid://3qgqyqxa1400" path="res://assets/textures/HUD/results/Ranks.png" id="11_rank_s"]
+[ext_resource type="FontFile" uid="uid://seixmjbkdrc2" path="res://assets/textures/HUD/Fonts/Vipnagorgiallabdit.otf" id="13_font"]
+[ext_resource type="Texture2D" uid="uid://dgh1o2qaw5510" path="res://assets/textures/effects/Efinvinciblestar.png" id="13_rwrcy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6raio"]
+font_size = 28
+
+[sub_resource type="StyleBoxEmpty" id="Style_btn_empty"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="Style_btn_hover"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[node name="ResultsUI" type="CanvasLayer" unique_id=1217157272]
+layer = 40
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="." unique_id=1061949600]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBar" type="Control" parent="Root" unique_id=358325313]
+anchors_preset = 0
+offset_top = 34.0
+offset_right = 680.0
+offset_bottom = 104.0
+
+[node name="Ribbon" type="TextureRect" parent="Root/HeaderBar" unique_id=1678676051]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -31.0
+offset_top = -1.0
+offset_right = -31.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_header")
+expand_mode = 1
+
+[node name="HeaderFlare" type="TextureRect" parent="Root/HeaderBar" unique_id=2102241806]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -379.0
+offset_top = -70.0
+offset_right = -253.0
+offset_bottom = 54.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("13_rwrcy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Control" parent="Root" unique_id=2096116048]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -730.0
+offset_top = 132.0
+offset_bottom = -168.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Rows" type="Control" parent="Root/Stats" unique_id=108588154]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TimeRow" type="Control" parent="Root/Stats/Rows" unique_id=1340843772]
+anchors_preset = 0
+offset_left = 96.0
+offset_right = 730.0
+offset_bottom = 52.0
+
+[node name="Bg" type="TextureRect" parent="Root/Stats/Rows/TimeRow" unique_id=70489867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bar_blue")
+expand_mode = 1
+
+[node name="Tag" type="TextureRect" parent="Root/Stats/Rows/TimeRow" unique_id=379544384]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 2.0
+offset_right = 158.0
+offset_bottom = 50.0
+texture = ExtResource("5_tag_time")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Root/Stats/Rows/TimeRow" unique_id=456593057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_right = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.16, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 28
+text = "00:00:00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TimeBonusRow" type="Control" parent="Root/Stats/Rows" unique_id=744373672]
+anchors_preset = 0
+offset_left = 72.0
+offset_top = 66.0
+offset_right = 730.0
+offset_bottom = 118.0
+
+[node name="Bg" type="TextureRect" parent="Root/Stats/Rows/TimeBonusRow" unique_id=1776437678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bar_blue")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Root/Stats/Rows/TimeBonusRow" unique_id=935906574]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 270.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.16, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 20
+text = "TIME BONUS"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Root/Stats/Rows/TimeBonusRow" unique_id=2077750663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_right = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.16, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 26
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RingsRow" type="Control" parent="Root/Stats/Rows" unique_id=620518284]
+anchors_preset = 0
+offset_left = 48.0
+offset_top = 132.0
+offset_right = 730.0
+offset_bottom = 184.0
+
+[node name="Bg" type="TextureRect" parent="Root/Stats/Rows/RingsRow" unique_id=156189910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bar_blue")
+expand_mode = 1
+
+[node name="Tag" type="TextureRect" parent="Root/Stats/Rows/RingsRow" unique_id=1478168855]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 2.0
+offset_right = 158.0
+offset_bottom = 50.0
+texture = ExtResource("6_tag_rings")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Root/Stats/Rows/RingsRow" unique_id=120844194]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_right = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.16, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 28
+text = "000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RingBonusRow" type="Control" parent="Root/Stats/Rows" unique_id=1301147362]
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 198.0
+offset_right = 730.0
+offset_bottom = 250.0
+
+[node name="Bg" type="TextureRect" parent="Root/Stats/Rows/RingBonusRow" unique_id=364343291]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bar_blue")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Root/Stats/Rows/RingBonusRow" unique_id=1094061057]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 270.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.16, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 20
+text = "RING BONUS"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Root/Stats/Rows/RingBonusRow" unique_id=1083434547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_right = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.16, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 26
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ScoreRow" type="Control" parent="Root/Stats/Rows" unique_id=1073877889]
+anchors_preset = 0
+offset_top = 264.0
+offset_right = 730.0
+offset_bottom = 316.0
+
+[node name="Bg" type="TextureRect" parent="Root/Stats/Rows/ScoreRow" unique_id=754159378]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bar_blue")
+expand_mode = 1
+
+[node name="Tag" type="TextureRect" parent="Root/Stats/Rows/ScoreRow" unique_id=1579533054]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 13.0
+offset_right = 178.0
+offset_bottom = 39.0
+texture = ExtResource("8_lbl_score")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Root/Stats/Rows/ScoreRow" unique_id=445759645]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 220.0
+offset_right = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.16, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 28
+text = "00000000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TotalBar" type="Control" parent="Root" unique_id=1554835437]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -152.0
+offset_right = -24.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Bg" type="TextureRect" parent="Root/TotalBar" unique_id=1718840068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -586.0
+offset_top = -19.0
+offset_right = -586.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bar_total")
+expand_mode = 1
+
+[node name="Tag" type="TextureRect" parent="Root/TotalBar" unique_id=252513183]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 330.0
+offset_top = -70.0
+offset_right = 556.0
+offset_bottom = -22.0
+grow_vertical = 2
+texture = ExtResource("7_tag_total")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NewRecord" type="TextureRect" parent="Root/TotalBar" unique_id=224590955]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 356.0
+offset_top = -24.0
+offset_right = 496.0
+offset_bottom = 14.0
+grow_vertical = 2
+texture = ExtResource("10_lbl_rec")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Root/TotalBar" unique_id=538187064]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1426.0
+offset_top = -31.0
+offset_right = -1181.0
+offset_bottom = 11.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.12, 0.08, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 34
+text = "00000000"
+label_settings = SubResource("LabelSettings_6raio")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RankHolder" type="Control" parent="Root" unique_id=1616869495]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 86.0
+offset_top = -268.0
+offset_right = 396.0
+offset_bottom = -32.0
+grow_vertical = 0
+
+[node name="RankLabel" type="TextureRect" parent="Root/RankHolder" unique_id=1975541354]
+layout_mode = 0
+offset_left = -73.0
+offset_top = 122.0
+offset_right = 69.0
+offset_bottom = 156.0
+texture = ExtResource("9_lbl_rank")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RankFlare" type="TextureRect" parent="Root/RankHolder" unique_id=1403512504]
+z_index = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = -128.0
+offset_right = -68.0
+offset_bottom = 67.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("13_rwrcy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RankBadge" type="TextureRect" parent="Root/RankHolder" unique_id=731261499]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 19.0
+offset_right = 236.0
+offset_bottom = 179.0
+texture = ExtResource("11_rank_s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Buttons" type="HBoxContainer" parent="Root" unique_id=1871491171]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 599.0
+offset_top = -58.0
+offset_right = 956.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="RetryBtn" type="Button" parent="Root/Buttons" unique_id=1327750289]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_btn_empty")
+theme_override_styles/pressed = SubResource("Style_btn_hover")
+theme_override_styles/hover = SubResource("Style_btn_hover")
+text = "[R] RETRY"
+
+[node name="MenuBtn" type="Button" parent="Root/Buttons" unique_id=1776708358]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("13_font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_btn_empty")
+theme_override_styles/pressed = SubResource("Style_btn_hover")
+theme_override_styles/hover = SubResource("Style_btn_hover")
+text = "[ESC] MENU"

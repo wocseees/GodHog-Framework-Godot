@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://d4jgel4x7jgcn"
-path="res://.godot/imported/SpeedShoes.wav-6c573149500daa00737be7f87d7df011.sample"
+uid="uid://y7ll8k1takyw"
+path="res://.godot/imported/Speedshoes.wav-32f09bf4e1e049fe67bbaf9895049a39.sample"
 
 [deps]
 
-source_file="res://assets/audio/music/SpeedShoes.wav"
-dest_files=["res://.godot/imported/SpeedShoes.wav-6c573149500daa00737be7f87d7df011.sample"]
+source_file="res://assets/audio/music/Speedshoes.wav"
+dest_files=["res://.godot/imported/Speedshoes.wav-32f09bf4e1e049fe67bbaf9895049a39.sample"]
 
 [params]
 

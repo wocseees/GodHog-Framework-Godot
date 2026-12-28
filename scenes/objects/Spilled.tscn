@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://beils7uo5o785"]
+
+[ext_resource type="Script" uid="uid://wfe3xvqkh1qq" path="res://scripts/objects/Spilled.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/Efstarsparkle.png" id="2_crkhn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xs67x"]
+albedo_color = Color(1, 0.8039216, 0, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.16
+clearcoat_enabled = true
+clearcoat = 0.6
+clearcoat_roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 0.82, 0.15, 1)
+metallic = 0.9
+roughness = 0.15
+emission_enabled = true
+emission = Color(1, 0.82, 0.2, 1)
+emission_energy_multiplier = 3.0
+rim_enabled = true
+rim = 0.8
+clearcoat_enabled = true
+clearcoat_roughness = 0.05
+
+[sub_resource type="TorusMesh" id="TorusMesh_1"]
+material = SubResource("StandardMaterial3D_1")
+inner_radius = 0.4
+outer_radius = 0.54
+rings = 48
+ring_segments = 24
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.7
+
+[sub_resource type="Animation" id="Animation_eg8t3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xs67x"]
+resource_name = "new_animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0), Vector3(-1.5707964, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6kc18"]
+_data = {
+&"RESET": SubResource("Animation_eg8t3"),
+&"new_animation": SubResource("Animation_xs67x")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kc18"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(2.2, 1.95, 0.5, 1)
+albedo_texture = ExtResource("2_crkhn")
+albedo_texture_force_srgb = true
+texture_filter = 5
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_1xolg"]
+material = SubResource("StandardMaterial3D_6kc18")
+size = Vector2(0.52, 0.52)
+
+[sub_resource type="Curve" id="Curve_3r2g4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3, 1.1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_dfscj"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(2.2, 2, 0.6, 1, 1.8, 1.4, 0.2, 0.9, 1.4, 0.8, 0.1, 0.5, 1.2, 0.5, 0.05, 0)
+
+[node name="SpilledRing" type="Node3D" unique_id=1468754130 groups=["DSE_Object"]]
+script = ExtResource("1_script")
+
+[node name="RingMesh" type="MeshInstance3D" parent="." unique_id=1217717149]
+transform = Transform3D(0.99999976, 0, 0, 0, -4.3711385e-08, 0.99999976, 0, -0.9999999, -4.3711378e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_xs67x")
+mesh = SubResource("TorusMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1134899228]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_1")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1505551810]
+libraries/ = SubResource("AnimationLibrary_6kc18")
+autoplay = &"new_animation"
+
+[node name="Effects" type="Node3D" parent="." unique_id=430451970]
+
+[node name="Particle1" type="CPUParticles3D" parent="Effects" unique_id=754826984]
+cast_shadow = 0
+emitting = false
+amount = 22
+lifetime = 0.52
+one_shot = true
+explosiveness = 0.95
+randomness = 0.2
+lifetime_randomness = 0.35
+mesh = SubResource("QuadMesh_1xolg")
+emission_shape = 1
+emission_sphere_radius = 0.42
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -2.5, 0)
+initial_velocity_min = 1.4
+initial_velocity_max = 3.5
+angular_velocity_min = -90.0
+angular_velocity_max = 90.0
+damping_min = 1.5
+damping_max = 3.0
+scale_amount_min = 0.65
+scale_amount_max = 1.3
+scale_amount_curve = SubResource("Curve_3r2g4")
+color_ramp = SubResource("Gradient_dfscj")

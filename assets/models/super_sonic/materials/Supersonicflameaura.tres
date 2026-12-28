@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/Supersonicflameaura.gdshader" id="1_cnktr"]
+
+[resource]
+resource_name = "super_sonic_flame_aura"
+render_priority = 0
+shader = ExtResource("1_cnktr")
+shader_parameter/core_color = null
+shader_parameter/rim_color = null
+shader_parameter/aura_intensity = null
+shader_parameter/rise_speed = null
+shader_parameter/noise_scale = null
+shader_parameter/flame_wobble = null

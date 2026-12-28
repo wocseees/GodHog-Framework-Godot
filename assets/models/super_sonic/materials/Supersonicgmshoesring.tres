@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://beaqw6kky0gfn"]
+
+[ext_resource type="Texture2D" uid="uid://cwelgs1nrnh31" path="res://assets/models/super_sonic/Supersonicchrsonicshoesdif.png" id="1_gwo75"]
+
+[resource]
+resource_name = "super_sonic_gm_shoes_ring"
+albedo_texture = ExtResource("1_gwo75")
+metallic = 0.85
+roughness = 0.22
+emission = Color(1, 0.8, 0.2, 1)
+emission_energy_multiplier = 0.25

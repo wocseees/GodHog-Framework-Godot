@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/Gate.gd" id="1_gate"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_gate"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.98, 0.78, 0.16, 0.28)
+
+[sub_resource type="BoxMesh" id="Box_gate"]
+resource_local_to_scene = true
+size = Vector3(8, 8, 3)
+
+[node name="Gate" type="Node3D" groups=["SectionGate"]]
+script = ExtResource("1_gate")
+
+[node name="EditorGate" type="MeshInstance3D" parent="."]
+material_override = SubResource("Mat_gate")
+cast_shadow = 0
+mesh = SubResource("Box_gate")

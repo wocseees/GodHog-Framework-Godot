@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dhyc5dibhxaut"
-path="res://.godot/imported/LoseRings.wav-f7a595a407522d9628b85a26d27182eb.sample"
+uid="uid://dnt020klxs3us"
+path="res://.godot/imported/Loserings.wav-647f4cac22f8617f5320e4b8b105be0a.sample"
 
 [deps]
 
-source_file="res://assets/audio/sound/objects/ring/LoseRings.wav"
-dest_files=["res://.godot/imported/LoseRings.wav-f7a595a407522d9628b85a26d27182eb.sample"]
+source_file="res://assets/audio/sound/objects/ring/Loserings.wav"
+dest_files=["res://.godot/imported/Loserings.wav-647f4cac22f8617f5320e4b8b105be0a.sample"]
 
 [params]
 

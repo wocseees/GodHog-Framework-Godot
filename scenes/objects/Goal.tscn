@@ -1,0 +1,313 @@
+[gd_scene format=3 uid="uid://cilfx6exjmdnn"]
+
+[ext_resource type="Script" uid="uid://sbvpha5oj46y" path="res://scripts/objects/Goal.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://7jb6uowew3lh" path="res://assets/models/goalring/Goalring.glb" id="2_model"]
+[ext_resource type="Texture2D" uid="uid://b1huu8vdp5ae2" path="res://assets/textures/effects/Efhitflash.png" id="4_b00y2"]
+[ext_resource type="Texture2D" uid="uid://dgh1o2qaw5510" path="res://assets/textures/effects/Efinvinciblestar.png" id="5_iwqrj"]
+[ext_resource type="Texture2D" uid="uid://4vmqdtgjvjhp" path="res://assets/textures/effects/Efshockwavering.png" id="5_shock"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_halo"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1.5, 1.25, 0.35, 0.48)
+albedo_texture = ExtResource("5_shock")
+
+[sub_resource type="QuadMesh" id="Mesh_halo"]
+material = SubResource("Mat_halo")
+size = Vector2(7, 7)
+
+[sub_resource type="StandardMaterial3D" id="Mat_halo_outer"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1.25, 0.78, 0.22, 0.32)
+albedo_texture = ExtResource("5_shock")
+
+[sub_resource type="QuadMesh" id="Mesh_halo_outer"]
+material = SubResource("Mat_halo_outer")
+size = Vector2(10.5, 10.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ambient_spark"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(2.4, 2, 0.6, 1)
+albedo_texture = ExtResource("4_b00y2")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Mesh_ambient_spark"]
+material = SubResource("Mat_ambient_spark")
+size = Vector2(0.9, 0.9)
+
+[sub_resource type="Gradient" id="Grad_ambient_spark"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.98, 0.65, 1, 1, 0.8, 0.2, 0.75, 1, 0.55, 0.05, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_burst_spark"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(2.8, 2.3, 0.85, 1)
+albedo_texture = ExtResource("5_iwqrj")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Mesh_burst_spark"]
+material = SubResource("Mat_burst_spark")
+size = Vector2(1.25, 1.25)
+
+[sub_resource type="Animation" id="Anim_goal_idle"]
+resource_name = "Idle"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoalLight:light_energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.5, 2.25, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.8, 4.0, 2.6, 3.8, 2.8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RingPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7666667, 1.4666667, 2.266667, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1.0352635, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0), Vector3(0, 3.1415927, 0), Vector3(0, 4.712389, 0), Vector3(0, 6.2831855, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RingPivot/Halo:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.53999984, 0.6, 0.9999998), Vector3(0.645, 0.722, 1.191), Vector3(0.53999984, 0.6, 0.9999998)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RingPivot/OuterHalo:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.01, 1.5, 3.01),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.58319986, 0.64800006, 1.0799997), Vector3(0.645, 0.722, 1.191), Vector3(0.58319986, 0.64800006, 1.0799997)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RingPivot/OuterHalo:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3.057096e-14, 0, 6.2831855)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("RingPivot/Halo:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3.0570964e-14, 0, 6.2831855)]
+}
+
+[sub_resource type="Animation" id="Animation_b00y2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RingPivot/Halo:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.53999984, 0.6, 0.9999998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RingPivot/OuterHalo:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.58319986, 0.64800006, 1.0799997)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RingPivot/OuterHalo:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RingPivot/Halo:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("RingPivot:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.99999994, 1, 0.99999994)]
+}
+
+[sub_resource type="Animation" id="Animation_iwqrj"]
+resource_name = "Touch"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RingPivot:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.99999994, 1, 0.99999994), Vector3(1.825, 1.825, 1.825), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_goal"]
+_data = {
+&"Idle": SubResource("Anim_goal_idle"),
+&"RESET": SubResource("Animation_b00y2"),
+&"Touch": SubResource("Animation_iwqrj")
+}
+
+[node name="GoalRing" type="Node3D" unique_id=1408035983 groups=["DSE_Object"]]
+process_priority = 1000
+process_physics_priority = 1000
+script = ExtResource("1_script")
+HomingTarget = true
+
+[node name="RingPivot" type="Node3D" parent="." unique_id=912462718]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0, 2.65, 0)
+
+[node name="Model" parent="RingPivot" unique_id=1869993768 instance=ExtResource("2_model")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Halo" type="MeshInstance3D" parent="RingPivot" unique_id=1364241819]
+transform = Transform3D(0.53999984, 0, 0, 0, 0.6, 0, 0, 0, 0.9999998, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_halo")
+
+[node name="OuterHalo" type="MeshInstance3D" parent="RingPivot" unique_id=1224377781]
+transform = Transform3D(0.58319986, 0, 0, 0, 0.64800006, 0, 0, 0, 1.0799997, 0, 0, -0.019999992)
+cast_shadow = 0
+mesh = SubResource("Mesh_halo_outer")
+
+[node name="AmbientSparkles" type="CPUParticles3D" parent="RingPivot" unique_id=516021245]
+cast_shadow = 0
+amount = 36
+lifetime = 1.5
+randomness = 0.4
+mesh = SubResource("Mesh_ambient_spark")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.4
+emission_ring_radius = 2.6
+emission_ring_inner_radius = 1.9
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0.35, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.4
+color_ramp = SubResource("Grad_ambient_spark")
+
+[node name="ClearBurst" type="CPUParticles3D" parent="." unique_id=305280749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+cast_shadow = 0
+emitting = false
+amount = 80
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("Mesh_burst_spark")
+emission_shape = 1
+emission_sphere_radius = 1.2
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -4.5, 0)
+initial_velocity_min = 7.0
+initial_velocity_max = 18.0
+color_ramp = SubResource("Grad_ambient_spark")
+
+[node name="GoalLight" type="OmniLight3D" parent="." unique_id=702111803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 0)
+light_color = Color(1, 0.84, 0.28, 1)
+light_energy = 2.8
+omni_range = 17.0
+
+[node name="PlayerMarker" type="Marker3D" parent="." unique_id=91005667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -2.5)
+gizmo_extents = 0.8
+
+[node name="CameraMarker" type="Marker3D" parent="." unique_id=456685369]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.4, 1.25, -6.7)
+gizmo_extents = 0.8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=962827476]
+libraries/ = SubResource("AnimLib_goal")

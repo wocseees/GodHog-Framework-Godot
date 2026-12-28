@@ -3,15 +3,15 @@
 importer="wavefront_obj"
 importer_version=1
 type="Mesh"
-uid="uid://jeoqqe5qxvld"
-path="res://.godot/imported/rainbowring.obj-f8bde7eb5938dceffe745bd388722d3c.mesh"
+uid="uid://7es8gnlddevf"
+path="res://.godot/imported/Rainbowring.obj-e7dc2462872fb2d69dcd57f32ad2cc35.mesh"
 
 [deps]
 
-files=["res://.godot/imported/rainbowring.obj-f8bde7eb5938dceffe745bd388722d3c.mesh"]
+files=["res://.godot/imported/Rainbowring.obj-e7dc2462872fb2d69dcd57f32ad2cc35.mesh"]
 
-source_file="res://assets/models/rainbowring/rainbowring.obj"
-dest_files=["res://.godot/imported/rainbowring.obj-f8bde7eb5938dceffe745bd388722d3c.mesh", "res://.godot/imported/rainbowring.obj-f8bde7eb5938dceffe745bd388722d3c.mesh"]
+source_file="res://assets/models/rainbowring/Rainbowring.obj"
+dest_files=["res://.godot/imported/Rainbowring.obj-e7dc2462872fb2d69dcd57f32ad2cc35.mesh", "res://.godot/imported/Rainbowring.obj-e7dc2462872fb2d69dcd57f32ad2cc35.mesh"]
 
 [params]
 

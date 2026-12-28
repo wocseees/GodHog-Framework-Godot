@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dgermtcvas8gv"
-path="res://.godot/imported/ItemBox.wav-b668a83b61a6c4fc90bc07404850cd1e.sample"
+uid="uid://b08ruhs5sxei4"
+path="res://.godot/imported/Itembox.wav-146a3e3bac651bdbe153fecaac3ebdbe.sample"
 
 [deps]
 
-source_file="res://assets/audio/sound/objects/itembox/ItemBox.wav"
-dest_files=["res://.godot/imported/ItemBox.wav-b668a83b61a6c4fc90bc07404850cd1e.sample"]
+source_file="res://assets/audio/sound/objects/itembox/Itembox.wav"
+dest_files=["res://.godot/imported/Itembox.wav-146a3e3bac651bdbe153fecaac3ebdbe.sample"]
 
 [params]
 

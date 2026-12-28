@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://d3k7mx2v8q1np"]
+
+[ext_resource type="Script" uid="uid://bogb41sntkub7" path="res://scripts/effects/Shockwave.gd" id="1_ring_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/Efshockwavering.png" id="2_shock_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/Efsparkstreak.png" id="3_spark_tex"]
+
+[sub_resource type="Shader" id="Shader_wind_refraction"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+uniform float fade : hint_range(0.0, 1.0) = 1.0;
+uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
+uniform float refract_strength : hint_range(0.0, 0.25) = 0.13;
+
+void fragment() {
+	float v = UV.y;
+	float angle = UV.x * 6.283185;
+
+	// Irregular curved ring thickness so the silhouette itself reads like crooked wind-glass
+	float ring_wobble = sin(angle * 2.0 + 0.9) * 0.05 + cos(angle * 3.0 - 1.4) * 0.035;
+	float v_band = clamp(v + ring_wobble, 0.0, 1.0);
+	float ring_profile = smoothstep(0.0, 0.09, v_band) * (1.0 - smoothstep(0.36, 0.72, v_band));
+
+	float sweep = 0.5 + 0.5 * cos(angle * 2.0 + v * 3.8);
+	float tear_wipe = smoothstep(dissolve * 1.15 - 0.30, dissolve * 1.15 + 0.14, (1.0 - v * 0.65) + sweep * 0.26);
+
+	// Crooked multi-harmonic surface normal bending for uneven glass refraction & reflection
+	vec3 base_n = normalize(NORMAL);
+	vec3 view_dir = normalize(VIEW);
+	float warp_x = sin(angle * 2.0 + v * 5.5 - TIME * 6.5) * 0.32 + cos(angle * 4.0 - v * 7.2 + TIME * 4.5) * 0.20;
+	float warp_y = cos(angle * 3.0 + v * 6.8 - TIME * 5.5) * 0.28 + sin(angle * 5.0 - v * 4.5) * 0.16;
+	vec3 n = normalize(base_n + vec3(warp_x, warp_y, warp_x * 0.25) * (0.45 + 0.55 * ring_profile));
+
+	float ndv = abs(dot(n, view_dir));
+	float fresnel = pow(clamp(1.0 - ndv, 0.0, 1.0), 1.55);
+
+	// Crooked clear-glass background distortion (zero artificial color)
+	vec2 dir_xy = n.xy * refract_strength * fade * (0.55 + 0.95 * ring_profile);
+	vec3 refracted;
+	refracted.r = textureLod(screen_tex, clamp(SCREEN_UV + dir_xy * 1.05, vec2(0.002), vec2(0.998)), fresnel * 0.6 * fade).r;
+	refracted.g = textureLod(screen_tex, clamp(SCREEN_UV + dir_xy, vec2(0.002), vec2(0.998)), fresnel * 0.6 * fade).g;
+	refracted.b = textureLod(screen_tex, clamp(SCREEN_UV + dir_xy * 0.95, vec2(0.002), vec2(0.998)), fresnel * 0.6 * fade).b;
+
+	// Neutral colorless environment reflection bent by crooked glass normals
+	vec3 refl_view = reflect(-view_dir, n);
+	vec3 refl_world = normalize((INV_VIEW_MATRIX * vec4(refl_view, 0.0)).xyz);
+	float refl_band = smoothstep(-0.22, 0.65, refl_world.y);
+	float horizon_glare = exp(-abs(refl_world.y + warp_y * 0.35) * 6.5);
+	float sky_lum = mix(0.24, 0.86, refl_band) + horizon_glare * 0.35;
+	vec3 env_neutral = vec3(clamp(sky_lum, 0.0, 1.0));
+
+	float spec_a = pow(clamp(dot(refl_view, normalize(vec3(0.45, 0.85, 0.35))), 0.0, 1.0), 52.0);
+	float spec_b = pow(clamp(dot(refl_view, normalize(vec3(-0.62, 0.45, 0.55))), 0.0, 1.0), 26.0);
+	float gloss_band = smoothstep(0.40, 0.88, spec_a + spec_b * 0.72 + horizon_glare * fresnel * 0.70);
+
+	// Classic clear glass ring contrast: dark refractive bevel rim + crooked bright neutral glass specular
+	vec3 dark_glass = refracted * 0.18;
+	float dark_rim = smoothstep(0.18, 0.54, fresnel) * (1.0 - smoothstep(0.68, 0.94, fresnel));
+	vec3 glass_col = mix(refracted, env_neutral * 0.92 + refracted * 0.25, clamp(fresnel * 0.32 * ring_profile, 0.0, 0.45));
+	glass_col = mix(glass_col, dark_glass, dark_rim * 0.78 * ring_profile);
+	glass_col = mix(glass_col, vec3(1.0), clamp(gloss_band * 0.82 * ring_profile, 0.0, 0.88));
+
+	float alpha = clamp((fresnel * 0.78 + gloss_band * 0.52 + 0.14) * ring_profile * tear_wipe * fade, 0.0, 1.0);
+	ALBEDO = glass_col;
+	ALPHA = alpha;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind_refraction"]
+render_priority = 2
+shader = SubResource("Shader_wind_refraction")
+shader_parameter/fade = 1.0
+shader_parameter/dissolve = 0.0
+shader_parameter/refract_strength = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 0.82, 0.15, 1)
+metallic = 0.9
+roughness = 0.15
+emission_enabled = true
+emission = Color(1, 0.82, 0.2, 1)
+emission_energy_multiplier = 3.0
+rim_enabled = true
+rim = 0.8
+clearcoat_enabled = true
+clearcoat_roughness = 0.05
+
+[sub_resource type="TorusMesh" id="TorusMesh_7b83w"]
+material = SubResource("StandardMaterial3D_1")
+inner_radius = 0.4
+outer_radius = 0.54
+rings = 48
+ring_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sonicboom"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.55, 1.55, 2.2, 0.95)
+albedo_texture = ExtResource("2_shock_tex")
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="QuadMesh_sonicboom"]
+size = Vector2(3.8, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boomspark"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.4, 2.2, 2.8, 1)
+albedo_texture = ExtResource("3_spark_tex")
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="QuadMesh_boomspark"]
+material = SubResource("StandardMaterial3D_boomspark")
+size = Vector2(0.09, 0.95)
+
+[sub_resource type="Gradient" id="Gradient_boomspark"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.95, 0.98, 1, 1, 0.3, 0.82, 1, 0.75, 0.1, 0.5, 1, 0)
+
+[node name="BoostShockwaveRing" type="Node3D" unique_id=144453651]
+script = ExtResource("1_ring_script")
+
+[node name="WindRing" type="MeshInstance3D" parent="." unique_id=1632424664]
+transform = Transform3D(3.66, 0, 0, 0, -1.5998368e-07, 3.66, 0, -3.66, -1.5998368e-07, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_wind_refraction")
+mesh = SubResource("TorusMesh_7b83w")
+
+[node name="SonicBoomRing" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_sonicboom")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sonicboom")
+
+[node name="BoomLight" type="OmniLight3D" parent="."]
+light_color = Color(0.28, 0.78, 1, 1)
+light_energy = 9.0
+omni_range = 12.0
+
+[node name="BoomSparks" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.32
+one_shot = true
+explosiveness = 0.96
+mesh = SubResource("QuadMesh_boomspark")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.1
+emission_ring_radius = 1.2
+emission_ring_inner_radius = 0.85
+particle_flag_align_y = true
+direction = Vector3(0, 0, 1)
+spread = 48.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 13.5
+color_ramp = SubResource("Gradient_boomspark")

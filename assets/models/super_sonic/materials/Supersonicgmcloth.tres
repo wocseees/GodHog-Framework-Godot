@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://rrx6sudyjgqq"]
+
+[ext_resource type="Texture2D" uid="uid://do7dlxqmw04al" path="res://assets/models/super_sonic/Supersonicchrsonicclothdif.png" id="1_yuclh"]
+[ext_resource type="Texture2D" uid="uid://tl5k5g8ad66o" path="res://assets/models/Rig/Chrsonicclothnrm.png" id="2_yuclh"]
+
+[resource]
+resource_name = "super_sonic_gm_cloth"
+albedo_texture = ExtResource("1_yuclh")
+normal_enabled = true
+normal_texture = ExtResource("2_yuclh")

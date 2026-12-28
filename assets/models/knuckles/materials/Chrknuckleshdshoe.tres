@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bowfpmc2wpq7u"]
+
+[ext_resource type="Texture2D" uid="uid://ch3afgancgcd5" path="res://assets/models/knuckles/Knuckleschrknucklesshoesdifhd.png" id="1_7304u"]
+
+[resource]
+resource_name = "chr_Knuckles_HD_shoe"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_7304u")
+metadata/_gltf_primary_texture_coord = 0

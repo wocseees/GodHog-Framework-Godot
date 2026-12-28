@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/knuckles/Knuckleschrknucklesbodydifhd.png" id="1_v5i2e"]
+
+[resource]
+resource_name = "chr_Knuckles_HD_nose"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_v5i2e")
+metallic = 0.05
+roughness = 0.35
+metadata/_gltf_primary_texture_coord = 0

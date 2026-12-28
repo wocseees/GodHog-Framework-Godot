@@ -1,23 +1,19 @@
 [gd_scene format=3 uid="uid://by8nbokmujvut"]
 
-[ext_resource type="Script" uid="uid://bryo1np2mwjh8" path="res://scripts/hud/hud.gd" id="1_0bx4p"]
-[ext_resource type="Texture2D" uid="uid://clk7qo4hyhguh" path="res://assets/textures/HUD/HudFrame.png" id="1_37p78"]
-[ext_resource type="Texture2D" uid="uid://dlaa0qp8ke881" path="res://assets/textures/HUD/LivesFrame.png" id="2_7u7h5"]
-[ext_resource type="Texture2D" uid="uid://tw3wonkf8u80" path="res://assets/textures/HUD/RingIcon.png" id="3_hkl3l"]
-[ext_resource type="Texture2D" uid="uid://7wkkttvfiafc" path="res://assets/textures/HUD/RingFlash.png" id="6_mq0y1"]
-[ext_resource type="FontFile" uid="uid://seixmjbkdrc2" path="res://assets/textures/HUD/Fonts/Vipnagorgialla Bd It.otf" id="7_mq0y1"]
-[ext_resource type="Texture2D" uid="uid://d2widp84xprjc" path="res://assets/textures/HUD/Reticle.png" id="9_reticle"]
+[ext_resource type="Script" uid="uid://bryo1np2mwjh8" path="res://scripts/hud/Hud.gd" id="1_0bx4p"]
+[ext_resource type="FontFile" uid="uid://seixmjbkdrc2" path="res://assets/textures/HUD/Fonts/Vipnagorgiallabdit.otf" id="2_font"]
+[ext_resource type="Script" uid="uid://b7w0153bpc2c6" path="res://scripts/hud/Reticle.gd" id="3_reticle"]
+[ext_resource type="Script" uid="uid://i45v467rs33s" path="res://scripts/hud/Boost.gd" id="4_boost_gauge"]
+[ext_resource type="Texture2D" uid="uid://d0mq5crc3tywh" path="res://assets/textures/HUD/hd/Timeframe.png" id="5_time_tex"]
+[ext_resource type="Texture2D" uid="uid://bpe1e654j8l73" path="res://assets/textures/HUD/hd/Ringsframe.png" id="6_rings_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/HUD/hd/Ringicon.png" id="10_ring_icon"]
+[ext_resource type="Texture2D" uid="uid://k6e0nv7w4dk3" path="res://assets/textures/HUD/hd/Livesframe.png" id="7_lives_tex"]
+[ext_resource type="Texture2D" uid="uid://mc1fiup1wir0" path="res://assets/textures/HUD/hd/Boostbg.png" id="8_boost_bg"]
+[ext_resource type="Texture2D" uid="uid://dw6s0m5c0h84" path="res://assets/textures/HUD/hd/Boostfill.png" id="9_boost_fill"]
+[ext_resource type="Texture2D" uid="uid://b6qp7cw4k82vq" path="res://assets/textures/HUD/hd/Boostframe.png" id="10_boost_frame"]
+[ext_resource type="Texture2D" uid="uid://cqmaqxlwy8sjg" path="res://assets/textures/HUD/hd/icons/Iconsonic.png" id="11_icon_sonic"]
 
-[sub_resource type="GDScript" id="GDScript_n56i7"]
-script/source = "extends CanvasLayer
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-#	pass
-"
-
-[sub_resource type="Shader" id="Shader_n56i7"]
+[sub_resource type="Shader" id="Shader_q6mn5"]
 code = "shader_type canvas_item;
 uniform vec4 top_color : source_color = vec4(1.0);
 uniform vec4 bottom_color : source_color = vec4(0.8, 0.8, 0.8, 1.0);
@@ -44,175 +40,331 @@ void fragment() {
 	COLOR = tex * final_color;
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mq0y1"]
-shader = SubResource("Shader_n56i7")
-shader_parameter/top_color = Color(0.87058824, 0.87058824, 0.87058824, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8nkf1"]
+shader = SubResource("Shader_q6mn5")
+shader_parameter/top_color = Color(1, 1, 1, 1)
+shader_parameter/bottom_color = Color(0.84, 0.94, 1, 1)
+shader_parameter/rotation = 0.0
+shader_parameter/offset = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_time"]
+font = ExtResource("2_font")
+font_size = 36
+outline_size = 2
+outline_color = Color(0.07, 0.11, 0.15, 0.95)
+shadow_size = 0
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_558d4"]
+shader = SubResource("Shader_q6mn5")
+shader_parameter/top_color = Color(1, 1, 1, 1)
 shader_parameter/bottom_color = Color(1, 1, 1, 1)
 shader_parameter/rotation = 0.0
 shader_parameter/offset = 0.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_mgtrf"]
-font = ExtResource("7_mq0y1")
-font_size = 3496
-outline_size = 300
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_rings"]
+font = ExtResource("2_font")
+font_size = 38
+outline_size = 2
+outline_color = Color(0.07, 0.11, 0.15, 0.95)
 shadow_size = 0
 shadow_offset = Vector2(0, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_go0ap"]
-shader = SubResource("Shader_n56i7")
-shader_parameter/top_color = Color(0.86898494, 0.8689849, 0.8689849, 1)
-shader_parameter/bottom_color = Color(1, 1, 1, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_lives"]
+font = ExtResource("2_font")
+font_size = 36
+outline_size = 2
+outline_color = Color(0.07, 0.11, 0.15, 0.95)
+shadow_size = 0
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4m1a1"]
+shader = SubResource("Shader_q6mn5")
+shader_parameter/top_color = Color(1, 1, 1, 1)
+shader_parameter/bottom_color = Color(0.84, 0.94, 1, 1)
 shader_parameter/rotation = 0.0
 shader_parameter/offset = 0.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_v7mo4"]
-font = ExtResource("7_mq0y1")
-font_size = 3496
-outline_size = 300
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font = ExtResource("2_font")
+font_size = 26
+outline_size = 2
+outline_color = Color(0.07, 0.11, 0.15, 0.95)
 shadow_size = 0
 shadow_offset = Vector2(0, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nhd55"]
-shader = SubResource("Shader_n56i7")
-shader_parameter/top_color = Color(0.87058824, 0.87058824, 0.87058824, 1)
-shader_parameter/bottom_color = Color(1, 1, 1, 1)
-shader_parameter/rotation = 0.0
-shader_parameter/offset = 0.0
+[sub_resource type="Shader" id="Shader_boost_energy"]
+code = "shader_type canvas_item;
+uniform float progress_ratio : hint_range(0.0, 1.0) = 1.0;
+uniform float boost_active : hint_range(0.0, 1.0) = 0.0;
+uniform float gain_flash : hint_range(0.0, 1.0) = 0.0;
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	vec4 col = tex * COLOR;
+	if (progress_ratio <= 0.001) {
+		col.a = 0.0;
+	} else {
+		float active_cut = step(progress_ratio, 0.99);
+		float slant_x = progress_ratio - clamp(UV.y - 0.15, 0.0, 1.0) * 0.068 * active_cut;
+		float edge_mask = step(UV.x, slant_x);
+		float lead_slash = step(slant_x - 0.008, UV.x) * step(UV.x, slant_x) * active_cut;
+		col.rgb = mix(col.rgb, vec3(1.0), clamp(lead_slash + gain_flash * 0.5, 0.0, 1.0));
+		col.a *= mix(1.0, edge_mask, active_cut);
+	}
+	COLOR = col;
+}"
 
-[sub_resource type="LabelSettings" id="LabelSettings_n56i7"]
-font = ExtResource("7_mq0y1")
-font_size = 3496
-outline_size = 300
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 0
-shadow_offset = Vector2(0, 0)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_boost_energy"]
+shader = SubResource("Shader_boost_energy")
+shader_parameter/progress_ratio = 1.0
+shader_parameter/boost_active = 0.0
+shader_parameter/gain_flash = 0.0
 
 [node name="HUD" type="CanvasLayer" unique_id=73087115]
-scale = Vector2(0.7, 0.7)
-transform = Transform2D(0.7, 0, 0, 0.7, 0, 0)
-script = SubResource("GDScript_n56i7")
 
-[node name="Reticle" type="Sprite2D" parent="." unique_id=1220460456]
+[node name="Reticle" type="Node2D" parent="." unique_id=1220460456]
 visible = false
-scale = Vector2(0.107407406, 0.10740741)
-texture = ExtResource("9_reticle")
+scale = Vector2(0.17, 0.17)
+script = ExtResource("3_reticle")
 
 [node name="Control" type="Control" parent="." unique_id=2073083319]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1052.0
-offset_bottom = 545.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=635940321]
-layout_mode = 0
-offset_left = 53.0
-offset_top = 16.0
-offset_right = 117.0
-offset_bottom = 80.0
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
-
-[node name="Holder" type="ReferenceRect" parent="Control/MarginContainer" unique_id=1938244246]
-layout_mode = 2
+[node name="Holder" type="Control" parent="Control" unique_id=1938244246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-border_color = Color(0.9967784, 0, 0.14957425, 1)
 script = ExtResource("1_0bx4p")
-score_digits = 8
-time_separator = ":"
-ring_outline_size = 300
-ring_use_gradient = true
-ring_gradient_top = Color(0.87058824, 0.87058824, 0.87058824, 1)
-ring_gradient_bottom = Color(1, 1, 1, 1)
-time_outline_size = 300
-time_use_gradient = true
-time_gradient_top = Color(0.86898494, 0.8689849, 0.8689849, 1)
-time_gradient_bottom = Color(1, 1, 1, 1)
-score_outline_size = 300
-score_use_gradient = true
-score_gradient_top = Color(0.87058824, 0.87058824, 0.87058824, 1)
-score_gradient_bottom = Color(1, 1, 1, 1)
+ScoreDigits = 8
+RingOutlineColor = Color(0.07, 0.11, 0.15, 0.95)
+RingOutlineSize = 2
+RingUseGradient = true
+RingGradientBottom = Color(0.84, 0.94, 1, 1)
+TimeOutlineColor = Color(0.07, 0.11, 0.15, 0.95)
+TimeOutlineSize = 2
+TimeUseGradient = true
+TimeGradientBottom = Color(0.84, 0.94, 1, 1)
+ScoreOutlineColor = Color(0.07, 0.11, 0.15, 0.95)
+ScoreOutlineSize = 2
+ScoreUseGradient = true
+ScoreGradientBottom = Color(0.84, 0.94, 1, 1)
 
-[node name="HudFrame" type="TextureRect" parent="Control/MarginContainer/Holder" unique_id=980777897]
+[node name="TimeFrame" type="TextureRect" parent="Control/Holder" unique_id=980777897]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 1.0
-offset_right = 1999.0
-offset_bottom = 810.0
-scale = Vector2(0.37, 0.37)
-texture = ExtResource("1_37p78")
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 408.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("5_time_tex")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="LivesFrame" type="TextureRect" parent="Control/MarginContainer/Holder/HudFrame" unique_id=1262216409]
-layout_mode = 0
-offset_left = -652.50964
-offset_top = 45.173737
-offset_right = 2577.2495
-offset_bottom = 1435.135
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_7u7h5")
+[node name="TimeText" type="Label" parent="Control/Holder/TimeFrame" unique_id=2101395210]
+material = SubResource("ShaderMaterial_8nkf1")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.21
+anchor_top = 0.18
+anchor_right = 0.94
+anchor_bottom = 0.82
+grow_horizontal = 2
+grow_vertical = 2
+text = "00:00.00"
+label_settings = SubResource("LabelSettings_time")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+metadata/dse_unique_label_settings = true
 
-[node name="RingIcon" type="TextureRect" parent="Control/MarginContainer/Holder/HudFrame" unique_id=1349004445]
+[node name="RingsFrame" type="TextureRect" parent="Control/Holder" unique_id=1349004445]
 layout_mode = 0
-offset_left = 291.89188
-offset_top = 516.21625
-offset_right = 2623.9387
-offset_bottom = 2848.2632
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("3_hkl3l")
+offset_left = 40.0
+offset_top = 100.0
+offset_right = 276.0
+offset_bottom = 174.0
+mouse_filter = 2
+texture = ExtResource("6_rings_tex")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="RingFlash" type="TextureRect" parent="Control/MarginContainer/Holder/HudFrame" unique_id=2047936357]
-visible = false
-modulate = Color(18.892157, 18.892157, 18.892157, 1)
-layout_mode = 0
-offset_left = 63.0
-offset_top = 129.00003
-offset_right = 1143.0
-offset_bottom = 1209.0
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("6_mq0y1")
+[node name="RingIcon" type="TextureRect" parent="Control/Holder/RingsFrame" unique_id=2047936357]
+layout_mode = 1
+anchor_left = 0.025
+anchor_top = 0.05
+anchor_right = 0.295
+anchor_bottom = 0.95
+mouse_filter = 2
+texture = ExtResource("10_ring_icon")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="RingText" type="Label" parent="Control/MarginContainer/Holder/HudFrame" unique_id=1944976560]
-material = SubResource("ShaderMaterial_mq0y1")
-layout_mode = 0
-offset_left = 569.3694
-offset_top = 566.6666
-offset_right = 10019.369
-offset_bottom = 5426.3853
-scale = Vector2(0.05, 0.05)
-theme_override_font_sizes/font_size = 1000
+[node name="RingText" type="Label" parent="Control/Holder/RingsFrame" unique_id=1944976560]
+material = SubResource("ShaderMaterial_558d4")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.18
+anchor_right = 0.92
+anchor_bottom = 0.82
+grow_horizontal = 2
+grow_vertical = 2
 text = "000"
-label_settings = SubResource("LabelSettings_mgtrf")
+label_settings = SubResource("LabelSettings_rings")
+horizontal_alignment = 1
+vertical_alignment = 1
 uppercase = true
 metadata/dse_unique_label_settings = true
 
-[node name="TimeText" type="Label" parent="Control/MarginContainer/Holder/HudFrame" unique_id=2101395210]
-material = SubResource("ShaderMaterial_go0ap")
+[node name="LivesFrame" type="TextureRect" parent="Control/Holder" unique_id=1262216409]
 layout_mode = 0
-offset_left = 609.00903
-offset_top = 321.62164
-offset_right = 22435.01
-offset_bottom = 4707.6216
-scale = Vector2(0.05, 0.05)
-theme_override_font_sizes/font_size = 1000
-text = "00:00:00"
-label_settings = SubResource("LabelSettings_v7mo4")
-uppercase = true
+offset_left = 284.0
+offset_top = 100.0
+offset_right = 500.0
+offset_bottom = 174.0
+mouse_filter = 2
+texture = ExtResource("7_lives_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharIcon" type="TextureRect" parent="Control/Holder/LivesFrame" unique_id=1262216410]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.24
+anchor_right = 0.24
+anchor_bottom = 0.76
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_icon_sonic")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LivesText" type="Label" parent="Control/Holder/LivesFrame" unique_id=609039246]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34
+anchor_top = 0.18
+anchor_right = 0.92
+anchor_bottom = 0.82
+grow_horizontal = 2
+grow_vertical = 2
+text = "03"
+label_settings = SubResource("LabelSettings_lives")
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/dse_unique_label_settings = true
 
-[node name="ScoreText" type="Label" parent="Control/MarginContainer/Holder/HudFrame" unique_id=782637163]
-material = SubResource("ShaderMaterial_nhd55")
+[node name="ScoreText" type="Label" parent="Control/Holder" unique_id=782637163]
+visible = false
+material = SubResource("ShaderMaterial_4m1a1")
 layout_mode = 0
-offset_left = 708.10803
-offset_top = 70.27028
-offset_right = 29057.107
-offset_bottom = 4456.2705
-scale = Vector2(0.05, 0.05)
-theme_override_font_sizes/font_size = 1000
+offset_left = 34.0
+offset_top = 186.0
+offset_right = 340.0
+offset_bottom = 234.0
 text = "00000000"
-label_settings = SubResource("LabelSettings_n56i7")
+label_settings = SubResource("LabelSettings_score")
 uppercase = true
 metadata/dse_unique_label_settings = true
+
+[node name="BoostGauge" type="Control" parent="Control" unique_id=1554433221]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -132.0
+offset_right = 608.0
+offset_bottom = -36.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_boost_gauge")
+FillColor = Color(0.28, 0.65, 0.88, 1)
+UseCharacterColor = true
+
+[node name="VisualRoot" type="Control" parent="Control/BoostGauge" unique_id=1554433222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(56, 55.68)
+mouse_filter = 2
+
+[node name="Bg" type="TextureRect" parent="Control/BoostGauge/VisualRoot" unique_id=1554433223]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_right = 0.969828
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_boost_bg")
+expand_mode = 1
+
+[node name="Fill" type="TextureProgressBar" parent="Control/BoostGauge/VisualRoot" unique_id=1554433224]
+material = SubResource("ShaderMaterial_boost_energy")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_right = 0.969828
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+step = 0.01
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("9_boost_fill")
+tint_progress = Color(0.32, 0.72, 0.96, 1)
+
+[node name="Frame" type="TextureRect" parent="Control/BoostGauge/VisualRoot" unique_id=1554433225]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_boost_frame")
+expand_mode = 1
+
+[node name="GameOverRect" type="ColorRect" parent="Control" unique_id=1019789556]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85)
+
+[node name="GameOverLabel" type="Label" parent="Control/GameOverRect" unique_id=1999549183]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 110
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1

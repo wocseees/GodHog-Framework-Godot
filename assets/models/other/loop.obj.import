@@ -3,15 +3,15 @@
 importer="wavefront_obj"
 importer_version=1
 type="Mesh"
-uid="uid://cjr7f0g4tmbum"
-path="res://.godot/imported/loop.obj-e80a62975bd569e33a11c82d64bd27e4.mesh"
+uid="uid://co6pq0nrgvyab"
+path="res://.godot/imported/Loop.obj-47d477c7c9fa47b63d3c67e80ebae311.mesh"
 
 [deps]
 
-files=["res://.godot/imported/loop.obj-e80a62975bd569e33a11c82d64bd27e4.mesh"]
+files=["res://.godot/imported/Loop.obj-47d477c7c9fa47b63d3c67e80ebae311.mesh"]
 
-source_file="res://assets/models/other/loop.obj"
-dest_files=["res://.godot/imported/loop.obj-e80a62975bd569e33a11c82d64bd27e4.mesh", "res://.godot/imported/loop.obj-e80a62975bd569e33a11c82d64bd27e4.mesh"]
+source_file="res://assets/models/other/Loop.obj"
+dest_files=["res://.godot/imported/Loop.obj-47d477c7c9fa47b63d3c67e80ebae311.mesh", "res://.godot/imported/Loop.obj-47d477c7c9fa47b63d3c67e80ebae311.mesh"]
 
 [params]
 

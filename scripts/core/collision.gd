@@ -1,26 +1,25 @@
 class_name Collision
 
-# raycast against objects
-static func Raycast(collision_objects, from: Vector3, dir: Vector3):
-	if dir.length() < 0.0001:
+static func Raycast(CollisionObjects, From: Vector3, Dir: Vector3):
+	if Dir.length() < 0.0001:
 		return null
 
-	var space_state = null
-	for obj in collision_objects:
-		if obj and obj.has_method("get_world_3d"):
-			space_state = obj.get_world_3d().direct_space_state
+	var SpaceState = null
+	for Obj in CollisionObjects:
+		if Obj and Obj.has_method("get_world_3d"):
+			SpaceState = Obj.get_world_3d().direct_space_state
 			break
-		elif obj and obj.has_method("get_world_3d_direct_space_state"):
-			space_state = obj.get_world_3d_direct_space_state()
+		elif Obj and Obj.has_method("get_world_3d_direct_space_state"):
+			SpaceState = Obj.get_world_3d_direct_space_state()
 			break
 
-	if space_state == null:
+	if SpaceState == null:
 		return null
 
-	var query = PhysicsRayQueryParameters3D.create(from, from + dir, 1)
-	var result = space_state.intersect_ray(query)
+	var Query = PhysicsRayQueryParameters3D.create(From, From + Dir, 1)
+	var Result = SpaceState.intersect_ray(Query)
 
-	if result:
-		return result.collider
+	if Result:
+		return Result.collider
 	else:
 		return null

@@ -26,7 +26,7 @@ var fog_mesh: MeshInstance3D
 var sky_material: ShaderMaterial
 var cumulus_material: Material
 var fog_material: Material
-
+@export var manage_ambient: bool = true
 
 #####################
 ## Setup 
@@ -40,6 +40,8 @@ var environment: Environment:
 
 
 func _update_ambient_color() -> void:
+	if not manage_ambient:
+		return
 	if not environment or not _sun_light_node:
 		return
 	var factor: float = clampf(-_sun_transform.origin.y + 0.60, 0., 1.)

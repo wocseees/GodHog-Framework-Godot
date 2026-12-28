@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/Transform.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/effects/Emeralds.tscn" id="2_emeralds"]
+
+[node name="SuperTransformFX" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="EmeraldPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="ChaosEmeralds" parent="EmeraldPivot" instance=ExtResource("2_emeralds")]
+visible = false

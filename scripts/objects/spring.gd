@@ -1,64 +1,53 @@
-extends BaseObject
+extends Baseobject
 class_name Spring
 
-@export var power: float = 50.0
-@export var nocon_time: float = 0.5
+@export var Power: float = 50.0
+@export var NoconTime: float = 0.5
 
-var scripted: bool = false
-var debounce: int = 0
+var Scripted: bool = false
+var Debounce: int = 0
 
-# ready
 func _ready() -> void:
 	super._ready()
-	if power < 0:
-		power *= -1
-		scripted = true
+	if Power < 0.0:
+		Power *= -1.0
+		Scripted = true
 
-# physics process
-func _physics_process(_delta: float) -> void:
-	if debounce > 0:
-		debounce = max(debounce - 1, 0)
+func _physics_process(_Delta: float) -> void:
+	if Debounce > 0:
+		Debounce = maxi(Debounce - 1, 0)
 
-	if debounce <= 0:
-		var player = get_tree().get_first_node_in_group("Player")
-		if player:
-			_check_collision_with_player(player)
+func Radius() -> float:
+	return 2.1
 
-# collision with player
-func _check_collision_with_player(player) -> void:
-	var player_center = player.global_position
-	if player.has_method("GetMiddle"):
-		player_center = player.GetMiddle()
+func Center() -> Vector3:
+	return global_position
 
-	var dist = global_position.distance_to(player_center)
-	if dist <= 2.0:
-		touch_player(player)
+func Touch(Player) -> void:
+	if Debounce <= 0:
+		var UpVec: Vector3 = global_basis.y.normalized()
 
-# handle spring touch
-func touch_player(player) -> void:
-	if debounce <= 0:
-		var up_vec = global_basis.y.normalized()
+		Player.Setangle(Cframehelpers.Fromtorotation(Player.Upvec(), UpVec) * Player.Ang)
+		Player.Pos = global_position
+		Player.PrevPos = Player.Pos
+		Player.Spd = Vector3(0.0, (Power / Constants.Framerate) / Player.P.scale, 0.0)
 
-		player.SetAngle(CFrameHelpers.FromToRotation(player.GetUp(), up_vec) * player.ang)
-		player.pos = global_position
-		player.spd = Vector3(0, (power / Constants.FRAMERATE) / player.p.scale, 0)
+		Player.State = Constants.State.Airborne
+		Player.Flag.grounded = false
+		Player.Curl()
+		if Player.has_method("Uncurl"):
+			Player.Uncurl()
+		if Player.has_method("Disengage"):
+			Player.Disengage()
+		Player.Flag.air_kick = true
+		Player.SpringTimer = NoconTime * Constants.Framerate
+		Player.Flag.scripted_spring = Scripted
+		Player.AnimName = "SpringStart"
+		Player.ResetAnim = true
 
-		player.state = Constants.State.airborne
-		player.flag.grounded = false
-		player.EnterBall()
-		if player.has_method("ExitBall"):
-			player.ExitBall()
-		if player.has_method("ResetObjectState"):
-			player.ResetObjectState()
-		player.flag.air_kick = true
-		player.spring_timer = nocon_time * Constants.FRAMERATE
-		player.flag.scripted_spring = scripted
-		player.animation = "SpringStart"
-		player.reset_anim = true
-
-		SoundManager.PlaySound(player, "Spring")
+		Soundmanager.Sound(Player, "Spring")
 
 		if has_node("AnimationPlayer"):
 			$AnimationPlayer.play("Bounce")
 
-		debounce = 6
+		Debounce = 6

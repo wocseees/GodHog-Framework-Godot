@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dv1qslyply4hv"
-path="res://.godot/imported/nisesonic.ttf-211c1d6a7ae7ea8ada0e0758b4a3fe35.fontdata"
+uid="uid://c8kir1bs5clkt"
+path="res://.godot/imported/Nisesonic.ttf-f658c32b7cc79c8109b5ce0b17862552.fontdata"
 
 [deps]
 
-source_file="res://assets/textures/HUD/Fonts/nisesonic.ttf"
-dest_files=["res://.godot/imported/nisesonic.ttf-211c1d6a7ae7ea8ada0e0758b4a3fe35.fontdata"]
+source_file="res://assets/textures/HUD/Fonts/Nisesonic.ttf"
+dest_files=["res://.godot/imported/Nisesonic.ttf-f658c32b7cc79c8109b5ce0b17862552.fontdata"]
 
 [params]
 
@@ -22,7 +22,7 @@ msdf_size=48
 allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
-hinting=1
+hinting=3
 subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0

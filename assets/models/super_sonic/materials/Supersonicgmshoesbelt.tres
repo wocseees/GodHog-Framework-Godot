@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/super_sonic/Supersonicchrsonicshoesdif.png" id="1_276x8"]
+
+[resource]
+resource_name = "super_sonic_gm_shoes_belt"
+albedo_texture = ExtResource("1_276x8")
+roughness = 0.4

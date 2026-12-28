@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cfo2t8pxieeir"]
+
+[ext_resource type="Texture2D" uid="uid://djhflpd2swhvm" path="res://assets/models/boost/A1diff.png" id="1_q5qun"]
+[ext_resource type="Texture2D" uid="uid://dv2aqrhcnuofm" path="res://assets/models/boost/A1emap.png" id="2_khqwx"]
+
+[resource]
+resource_name = "A1Mtl"
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0, 0.26666668, 1, 0.8509804)
+albedo_texture = ExtResource("1_q5qun")
+emission_enabled = true
+emission = Color(0, 0.26666668, 1, 1)
+emission_energy_multiplier = 2.0
+emission_texture = ExtResource("2_khqwx")
