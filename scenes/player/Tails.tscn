@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://y06gv3grf5a7" path="res://assets/models/tails/Tails_chr_tails_shoe_dif_HD.png" id="12_crs0a"]
 [ext_resource type="Texture2D" uid="uid://pm7twgj5thyk" path="res://assets/models/tails/Tails_chr_tails_shoe_nrm_HD.png" id="14_2y63j"]
 [ext_resource type="Texture2D" uid="uid://bb7b3kywhgy70" path="res://assets/models/Balls/Untitledspike1diff.png" id="16_hxo72"]
-[ext_resource type="Shader" uid="uid://3hk10bqpcuwv" path="res://assets/shaders/jumpball.gdshader" id="17_vqqr3"]
+[ext_resource type="Shader" uid="uid://3hk10bqpcuwv" path="res://assets/shaders/Jumpball.gdshader" id="17_vqqr3"]
 [ext_resource type="Texture2D" uid="uid://bgfxf8y6rmf8s" path="res://assets/models/Balls/Untitledspike1emap.png" id="18_36d42"]
 [ext_resource type="Texture2D" uid="uid://0enfs7g6a54s" path="res://assets/models/Balls/Untitledspike1spec.png" id="19_bvi4p"]
 [ext_resource type="Texture2D" uid="uid://cmc5kqtjrx2a0" path="res://assets/models/Balls/Untitledjumpball1diff.png" id="20_fx05e"]
@@ -26,7 +26,7 @@
 [ext_resource type="Material" path="res://assets/models/tails/materials/boost/Boostmesh41.tres" id="29_hxo72"]
 [ext_resource type="Material" path="res://assets/models/tails/materials/boost/Boostmesh51.tres" id="31_36d42"]
 [ext_resource type="Material" path="res://assets/models/tails/materials/boost/Boostmesh71.tres" id="33_fx05e"]
-[ext_resource type="Shader" uid="uid://byuuqx0jr0bns" path="res://assets/shaders/airkick.gdshader" id="34_xrdwt"]
+[ext_resource type="Shader" uid="uid://byuuqx0jr0bns" path="res://assets/shaders/Airkick.gdshader" id="34_xrdwt"]
 [ext_resource type="Material" uid="uid://cja71tvpabkyi" path="res://assets/models/tails/materials/Chrtailshdcloth.tres" id="m_4"]
 [ext_resource type="Script" uid="uid://bxbw41xv6l305" path="res://scripts/player/Rig.gd" id="r_rig"]
 

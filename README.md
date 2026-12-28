@@ -44,13 +44,12 @@ A 3D Sonic-style momentum platformer framework for **Godot 4**, originally porte
 
 ## Requirements
 
-- **Godot Engine:** `4.7+` (tested on `4.7.2`, `Forward Plus` renderer).
-- **Git + Git LFS:** Required to pull large binary assets (`.res`, `.glb`, audio, textures).
+- **Godot Engine:** `4.7+` (tested on `4.7.2` and compatible with `4.8`, `Forward Plus` renderer).
+- **Git:** Optional — cloning or downloading the ZIP from GitHub works directly without Git LFS.
 
 ## Installation & Running
 
 ```bash
-git lfs install
 git clone https://github.com/wocseees/GodHog-Framework-Godot.git
 cd GodHog-Framework-Godot
 ```

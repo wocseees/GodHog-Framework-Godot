@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://clxw21ltt75no"]
 
 [ext_resource type="AnimationLibrary" uid="uid://4ueioww1q1i3" path="res://assets/models/super_sonic/Supersonicanimations.res" id="2_anims"]
-[ext_resource type="Shader" uid="uid://3hk10bqpcuwv" path="res://assets/shaders/jumpball.gdshader" id="2_drbk0"]
+[ext_resource type="Shader" uid="uid://3hk10bqpcuwv" path="res://assets/shaders/Jumpball.gdshader" id="2_drbk0"]
 [ext_resource type="Resource" uid="uid://q3uekyyjoweb" path="res://scenes/player/abilities/Super.tres" id="2_u8fb5"]
 [ext_resource type="Texture2D" uid="uid://bquikpuvxo8i3" path="res://assets/models/super_sonic/Supersonic_chr_supersonic_body01_dif.png" id="3_2u05l"]
 [ext_resource type="Material" uid="uid://dvjh8gmjkngsi" path="res://assets/models/super_sonic/materials/Sonicgmeyel.tres" id="3_eyeL"]
@@ -30,7 +30,7 @@
 [ext_resource type="Material" path="res://assets/models/super_sonic/materials/boost/Boostmesh41.tres" id="31_ncmy6"]
 [ext_resource type="Material" path="res://assets/models/super_sonic/materials/boost/Boostmesh51.tres" id="33_vsug2"]
 [ext_resource type="Material" path="res://assets/models/super_sonic/materials/boost/Boostmesh71.tres" id="35_kodiu"]
-[ext_resource type="Shader" uid="uid://byuuqx0jr0bns" path="res://assets/shaders/airkick.gdshader" id="36_c4brv"]
+[ext_resource type="Shader" uid="uid://byuuqx0jr0bns" path="res://assets/shaders/Airkick.gdshader" id="36_c4brv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rgrxm"]
 render_priority = 0
