@@ -1,5 +1,4 @@
 extends Node3D
-class_name Playertrail
 
 @export var TrailLifetime: float = 0.35
 @export var TrailBrightness: float = 0.75
