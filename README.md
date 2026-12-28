@@ -34,8 +34,8 @@ A 3D Sonic-style momentum platformer framework for **Godot 4**, originally porte
 ## Features
 
 - **Characters & Super Forms:** Sonic (`Sonic.tscn`), Tails (`Tails.tscn`), Knuckles (`Knuckles.tscn`), and Super Sonic (`Super.tscn`), each with Inspector-exposed parameters and directly editable `Jumpball`, `Spindashball`, `Boost`, `AirKick`, and `TrailsNode3D` child nodes.
-  - **Super Sonic:** free-flight `Super Fly` (with looping wind audio), faster `Super Boost`, golden rig swap.
-  - **Super Tails:** infinite flight with Boost and Ring magnet (ignores `GoalRing`, `DashRing`, `RainbowRing`).
+  - **Super Sonic:** free-flight `Super Fly`, faster `Super Boost`.
+  - **Super Tails:** infinite flight with Boost and Ring magnet.
   - **Super Knuckles:** Boost during Glide and a landing shockwave.
 - **Physics & Movement:** slope/wall/ceiling alignment, `Boost` and `Air Boost`, `Water Run` with vertex surface dip and wake foam, `Drift`, `Spindash`, `Homing Attack`, `Light Speed Dash`, and `Grind Rails` (with wall bounce/reverse).
 - **Stage Objects & Enemies:** Rings, Spilled Rings, Springs, Wide Springs, Dash Panels, Dash Ramps, Dash Rings, Rainbow Rings, Checkpoints, Item Boxes, Pulleys, Spikes, Automation zones, `2D.tscn` Path3D camera sections, `Efighter` and `Spinner` enemies, and `GoalRing` with marker-based finish camera and `S–E` rank Results screen.
