@@ -18,7 +18,6 @@ dest_files=["res://.godot/imported/Emedayef2nlensoutnrm.PNG-6b1126f7c48ac62e41bc
 
 compress/mode=2
 compress/high_quality=false
-compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -27,8 +26,6 @@ compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-mipmaps/preserve_alpha_test_coverage=false
-mipmaps/alpha_test_threshold=0.5
 roughness/mode=1
 roughness/src_normal="res://assets/models/enemies/efighter/em_eday_ef2n_lens_out_nrm.PNG"
 process/channel_remap/red=0

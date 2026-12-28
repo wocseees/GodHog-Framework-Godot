@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca7rihnpnjsa2"
-path.s3tc="res://.godot/imported/boxside1.png-8bad834ba39e8ca5445728197d9f99db.s3tc.ctex"
+path.s3tc="res://.godot/imported/Boxside1.png-04e01d81bb5d3a9142e0418eaa133cee.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,14 +11,13 @@ metadata={
 
 [deps]
 
-source_file="res://assets/models/itembox/boxside1.png"
-dest_files=["res://.godot/imported/boxside1.png-8bad834ba39e8ca5445728197d9f99db.s3tc.ctex"]
+source_file="res://assets/models/itembox/Boxside1.png"
+dest_files=["res://.godot/imported/Boxside1.png-04e01d81bb5d3a9142e0418eaa133cee.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
-compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -27,8 +26,6 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-mipmaps/preserve_alpha_test_coverage=false
-mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
